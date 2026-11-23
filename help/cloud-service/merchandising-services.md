@@ -1,6 +1,6 @@
 ---
-title: Modelli di dati di catalogo componibili e servizi di merchandising
-description: Scopri in che modo il modello dati del catalogo componibile cambia la consegna del catalogo in [!DNL Adobe Commerce as a Cloud Service] e cosa devono sapere i commercianti e i team di vetrina.
+title: Servizi di merchandising con il modello dati del catalogo componibile
+description: Scopri in che modo i servizi di merchandising con Composable Catalog Data Model modificano la consegna del catalogo in [!DNL Adobe Commerce as a Cloud Service] e cosa devono sapere i commercianti e i team di vetrina.
 feature: Catalog Management, Personalization, Saas
 role: Leader
 level: Beginner
@@ -61,13 +61,13 @@ topic_v2:
     internal-label: Reporting
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 0bda134570bb3bf2f43da545917dedc95394df5e
+source-git-commit: 71700f3fc10957ec2b1cccb7df12acd9840c35a1
 workflow-type: tm+mt
-source-wordcount: '947'
+source-wordcount: '998'
 ht-degree: 0%
 ---
 
-# Servizi di merchandising
+# Servizi di merchandising con il modello dati del catalogo componibile
 
 Adobe Commerce as a Cloud Service ora supporta il modello dati di catalogo componibile (CCDM) tramite Merchandising Services. Adobe Commerce Optimizer ha introdotto questo modello dati e il CCDM fornisce a entrambi i prodotti una base comune per fornire funzionalità di navigazione e merchandising dei cataloghi in vetrina, mentre Commerce Foundation continua a gestire prodotti, prezzi e transazioni.
 
@@ -75,7 +75,7 @@ In questo argomento vengono illustrate le modifiche apportate al modello CCDM, l
 
 ## Quali modifiche introduce il CCDM?
 
-Il modello di catalogo originale utilizza Catalog Service per fornire i dati dei prodotti agli store, con le funzionalità di ricerca, merchandising e consigli di Live Search e Product Recommendations. In questo modello, Commerce esegue la sincronizzazione utilizzando [Esportazione dati SaaS](https://experienceleague.adobe.com/it/docs/commerce/saas-data-export/overview).
+Il modello di catalogo originale utilizza [Catalog Service](https://experienceleague.adobe.com/it/docs/commerce/catalog-service/overview) per fornire i dati di prodotto alle vetrine, mentre Live Search e Product Recommendations forniscono funzionalità di ricerca, merchandising e consigli. In questo modello, Commerce sincronizza i dati con il livello servizi utilizzando [Esportazione dati SaaS](https://experienceleague.adobe.com/it/docs/commerce/saas-data-export/overview).
 
 Con CCDM, queste funzionalità funzionano sulla stessa base di catalogo che alimenta Adobe Commerce Optimizer. [Visualizzazioni catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view) e [Criteri](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/setup/policies) definiscono il contesto del catalogo disponibile per una vetrina. I criteri determinano l’assortimento di prodotti e le regole di merchandising possono essere applicate a tutte le visualizzazioni di catalogo o essere personalizzate per una visualizzazione specifica.
 
@@ -85,7 +85,7 @@ Commerce Foundation rimane la fonte canonica per prodotti e prezzi. I dati relat
 
 ## Licenze e provisioning
 
-I servizi di merchandising sono inclusi nello SKU Adobe Commerce as a Cloud Service esistente. Non si tratta di un secondo prodotto o abbonamento e non richiede un acquisto Adobe Commerce Optimizer separato, adesione o tenant.
+I servizi di merchandising con CCDM sono inclusi nello SKU Adobe Commerce as a Cloud Service esistente. Non si tratta di un secondo prodotto o abbonamento e non richiede un acquisto Adobe Commerce Optimizer separato, adesione o tenant.
 
 ## Panoramica dell’architettura
 
@@ -93,7 +93,7 @@ I servizi di merchandising sono inclusi nello SKU Adobe Commerce as a Cloud Serv
 
 Gli store front utilizzano i servizi di merchandising basati su CCDM per recuperare i dati e il contesto del catalogo per la navigazione, la ricerca, i consigli e il merchandising. Le richieste utilizzano il contesto del catalogo per recuperare prodotti e prezzi per il pubblico previsto. Si continua a gestire la configurazione di siti Web, store e store-view in [!DNL Commerce].
 
-Il diagramma seguente mostra la posizione dei servizi di merchandising nell’architettura Adobe Commerce as a Cloud Service più ampia.
+Il diagramma seguente mostra la posizione di Merchandising Services con CCDM nell’architettura Adobe Commerce as a Cloud Service più ampia.
 
 ![Architettura di Commerce che mostra il flusso di dati del catalogo in Merchandising Services](./assets/data-flow-ccdm.png){zoomable="yes"}
 
@@ -105,7 +105,7 @@ In Amministrazione è possibile configurare il contesto del catalogo con [!UICON
 
 ## Considerazioni prima dell’adozione
 
-Prima di adottare i servizi di merchandising, controlla in che modo il modello CCDM influisce sui flussi di lavoro relativi a licenze, integrazioni di cataloghi, vetrina e amministrazione.
+Prima di adottare i servizi di merchandising con CCDM, è necessario verificare in che modo il modello CCDM influisce sui flussi di lavoro relativi a licenze, integrazioni di cataloghi, vetrina e amministrazione.
 
 ### Gestione del catalogo e integrazioni
 
@@ -134,8 +134,12 @@ Il modello CCDM non modifica i limiti di Adobe Commerce as a Cloud Service. La c
 
 ## Disponibilità e migrazione
 
-Le organizzazioni che iniziano con Adobe Commerce as a Cloud Service dopo questa versione ricevono i servizi di merchandising per impostazione predefinita. Se l’organizzazione richiede il modello dati del catalogo originale, contatta il team dell’account Adobe per valutare se è disponibile un’eccezione.
+Le organizzazioni che iniziano con Adobe Commerce as a Cloud Service dopo la versione del 18 novembre 2026 includono i servizi di merchandising con CCDM per impostazione predefinita. Se l’organizzazione richiede il modello dati del catalogo originale, contatta il team dell’account Adobe per valutare se è disponibile un’eccezione.
 
 Le organizzazioni che disponevano di Adobe Commerce as a Cloud Service prima di questa versione possono scegliere uno dei modelli di catalogo quando [eseguono il provisioning di una nuova istanza](./getting-started.md#create-an-instance). Per impostazione predefinita, il commutatore [!UICONTROL Enable CCDM] è disabilitato. Una volta attivato, il CCDM non può essere disattivato.
 
 Le istanze esistenti non vengono modificate automaticamente. Con la disponibilità generale (GA, General Availability) non è possibile eseguire la migrazione di un&#39;istanza Catalog-Services originale esistente a Merchandising Services.
+
+>[!MORELIKETHIS]
+>
+>* [Guida dell&#39;amministratore di Merchandising Services con CCDM Commerce](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/overview)
