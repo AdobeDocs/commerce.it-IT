@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: eebf534ca77d223db63f2062dd889d8f3ceb1866
+source-git-commit: c1bd52e33427ed9222ef72aadf791d424fff20bb
 workflow-type: tm+mt
-source-wordcount: '10433'
+source-wordcount: '10913'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -82,7 +82,90 @@ Ogni esperienza di amministrazione ha un proprio URL. I collegamenti delle istan
 
 Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Unified Experience](https://experienceleague.adobe.com/it/docs/commerce-admin/start/admin/admin-unified-experience).
 
-## Novembre 2026 - #2 sulla versione {#latest}
+## Dicembre 2026 - #1 sulla versione {#latest}
+
+[!BADGE Sandbox]{type=Caution tooltip="Gli elementi elencati sono attualmente disponibili solo negli ambienti Sandbox. Adobe rende disponibili le nuove versioni negli ambienti Sandbox per fornire il tempo di testare le modifiche imminenti prima che la versione sia disponibile negli ambienti di produzione."}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+I seguenti elementi saranno rilasciati negli ambienti di produzione il 2 dicembre 2026.
+
+>[!BEGINSHADEBOX]
+
+### Inviare copie delle e-mail personalizzate
+
+L&#39;endpoint REST [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) accetta ora array `ccEmails` e `bccEmails` facoltativi per inviare copie di un&#39;e-mail ad altri destinatari. <!-- ACCS-2225 -->
+
+### Assegna origini magazzino tramite REST
+
+I seguenti nuovi endpoint REST per l&#39;amministrazione forniscono funzioni di assegnazione delle origini e disponibilità: <!-- ACCS-1884 -->
+
+* `GET /V1/carts/:cartId/nominated-sources` e `PUT /V1/carts/:cartId/nominated-sources` leggono e impostano l&#39;origine inventario nominata per ogni elemento del carrello.
+* `GET /V1/inventory/source-availability` restituisce la disponibilità per origine per un archivio.
+* `GET /V1/inventory/stock-availability` restituisce la quantità vendibile a livello di magazzino per un negozio.
+
+### Reimposta prezzi articoli carrello personalizzati
+
+È ora possibile rimuovere un [prezzo personalizzato](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/cart-custom-price) da un elemento del carrello senza eliminare e aggiungere nuovamente l&#39;elemento. Impostare l&#39;attributo di estensione `reset_custom_price` su `true` in una richiesta `PUT /V1/carts/:cartId/items/:itemId`. <!-- ACCS-2189 -->
+
+```json
+{
+  "cartItem": {
+    "item_id": 8,
+    "quote_id": "17",
+    "sku": "hat",
+    "qty": 1,
+    "extension_attributes": { "reset_custom_price": true }
+  }
+}
+```
+
+### Escludi articoli carrello da sconti
+
+È ora possibile escludere singoli elementi del carrello dagli sconti delle regole di prezzo del carrello impostando l&#39;attributo di estensione `apply_discounts` su `false` nelle richieste `POST /V1/carts/:quoteId/items` e `PUT /V1/carts/:cartId/items/:itemId`. <!-- ACCS-2190 -->
+
+### Recupera elenchi di desideri cliente
+
+I seguenti nuovi endpoint REST consentono di recuperare gli elenchi dei desideri dei clienti: <!-- ACCS-2330 -->
+
+* `GET /V1/customers/:customerId/wishlists` restituisce gli elenchi dei desideri del cliente.
+* `GET /V1/customers/:customerId/wishlists/:wishlistId/items` restituisce gli elementi in una lista dei desideri con le opzioni di prodotto salvate.
+
+### Tariffe doganali imposte
+
+Le tariffe personalizzate restituite dal webhook `plugin.magento.out_of_process_totals_collector.api.get_total_modifications.custom_fees` vengono ora inviate al webhook `plugin.magento.out_of_process_tax_management.api.oop_tax_collection.collect_taxes` come elementi con codice `oope_custom_fee_<fee code>`, a scopo fiscale. <!-- ACCS-2274 -->
+
+### Cercare eventi e webhook in Admin
+
+Le pagine **[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List]) e **[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List]) in [!DNL Commerce Admin] hanno un layout riprogettato e ricercabile. È possibile eseguire ricerche per modulo, evento o nome del webhook, selezionare un elemento per visualizzarne lo schema di payload (nomi e tipi di campi) in un riquadro accanto all&#39;elenco e copiare lo schema come JSON. <!-- CEXT-6999 -->
+
+### Applica impostazioni società durante la registrazione in vetrina
+
+La mutazione GraphQL `createCompany` ora accetta un input `config` facoltativo che applica le impostazioni della rubrica della società (`address_book_enabled` e `custom_shipping_address_enabled`) al momento della creazione della società. <!-- USF-4527 -->
+
+Questa opzione è disabilitata per impostazione predefinita. Per abilitarlo, passare a [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General] e impostare **[!UICONTROL Allow Company Configuration on Storefront Registration]** su **Sì**. Questo campo viene visualizzato solo se **[!UICONTROL Allow Company Registration from the Storefront]** è impostato su **Sì**.
+
+### Miglioramenti e correzioni di bug
+
+In questa versione sono inclusi i miglioramenti, le ottimizzazioni e le correzioni di bug seguenti:
+
+* È disponibile un&#39;impostazione facoltativa per ridurre le chiamate ripetute al webhook `collect_taxes`. Contatta il tuo Customer Success Manager Adobe Commerce per abilitarlo.
+
+* Il payload del webhook `collect_taxes` ora include `is_virtual` per ogni elemento e `parent_code` per gli elementi secondari dei bundle a prezzo dinamico. <!-- CEXT-7035, CEXT-7049 -->
+
+* È stato risolto un problema a causa del quale la mutazione GraphQL `addProductsToCart` poteva restituire il prezzo originale per i nuovi elementi invece dei prezzi degli elementi restituiti dal webhook. <!-- CEXT-7019 -->
+
+* È stato risolto un problema che impediva al webhook `plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` di rimuovere le tariffe fornite dai vettori di spedizione fuori processo. <!-- ACCS-2251 -->
+
+* È stato risolto un problema a causa del quale le modifiche apportate al webhook `observer.rma_save_before` non venivano salvate tramite REST quando si utilizzavano attributi personalizzati. <!-- CCSAAS-5728 -->
+
+* È stato risolto un problema a causa del quale l’amministratore restituiva un errore 404 dopo la creazione di un preventivo negoziabile. <!-- CCSAAS-5864 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## Novembre 2026 - #2 sulla versione
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
