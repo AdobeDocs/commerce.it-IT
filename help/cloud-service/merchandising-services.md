@@ -75,9 +75,9 @@ In questo argomento vengono illustrate le modifiche apportate al modello CCDM, l
 
 ## Quali modifiche introduce il CCDM?
 
-Il modello di catalogo originale utilizza [Catalog Service](https://experienceleague.adobe.com/en/docs/commerce/catalog-service/overview) per fornire i dati di prodotto alle vetrine, mentre Live Search e Product Recommendations forniscono funzionalità di ricerca, merchandising e consigli. In questo modello, Commerce sincronizza i dati con il livello servizi utilizzando [Esportazione dati SaaS](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/overview).
+Il modello di catalogo originale utilizza [Catalog Service](https://experienceleague.adobe.com/it/docs/commerce/catalog-service/overview) per fornire i dati di prodotto alle vetrine, mentre Live Search e Product Recommendations forniscono funzionalità di ricerca, merchandising e consigli. In questo modello, Commerce sincronizza i dati con il livello servizi utilizzando [Esportazione dati SaaS](https://experienceleague.adobe.com/it/docs/commerce/saas-data-export/overview).
 
-Con CCDM, queste funzionalità funzionano sulla stessa base di catalogo che alimenta Adobe Commerce Optimizer. [Visualizzazioni catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view) e [Criteri](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/setup/policies) definiscono il contesto del catalogo disponibile per una vetrina. I criteri determinano l’assortimento di prodotti e le regole di merchandising possono essere applicate a tutte le visualizzazioni di catalogo o essere personalizzate per una visualizzazione specifica.
+Con CCDM, queste funzionalità funzionano sulla stessa base di catalogo che alimenta Adobe Commerce Optimizer. [Visualizzazioni catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view) e [Criteri](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/setup/policies) definiscono il contesto del catalogo disponibile per una vetrina. I criteri determinano l’assortimento di prodotti e le regole di merchandising possono essere applicate a tutte le visualizzazioni di catalogo o essere personalizzate per una visualizzazione specifica.
 
 Questo cambia la modalità di configurazione, accesso e merchandised del catalogo. CCDM si basa sulle funzionalità di ricerca, consigli e merchandising del catalogo Commerce originale e introduce controlli a livello di visualizzazione del catalogo. Di seguito sono descritte ulteriori funzionalità di gestione e reporting.
 
@@ -99,9 +99,9 @@ Il diagramma seguente mostra la posizione di Merchandising Services con CCDM nel
 
 ## Novità per i commercianti
 
-Il nuovo modello consente di estendere le regole di merchandising esistenti a tutte le viste di catalogo o a una vista specifica. Questo consente di applicare il merchandising a ogni pubblico della vetrina. Scopri come [estendere una regola di merchandising alle viste catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/merchandising/rules/add).
+Il nuovo modello consente di estendere le regole di merchandising esistenti a tutte le viste di catalogo o a una vista specifica. Questo consente di applicare il merchandising a ogni pubblico della vetrina. Scopri come [estendere una regola di merchandising alle viste catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/merchandising/rules/add).
 
-In Amministrazione è possibile configurare il contesto del catalogo con [!UICONTROL Catalog Views] e [!UICONTROL Policies]. È inoltre possibile utilizzare [!UICONTROL Success Metrics] per esaminare i ricavi, la conversione, il coinvolgimento, l&#39;acquisizione e il tasso di mancato recapito. Per informazioni dettagliate, consulta [Metriche di successo](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/manage-results/success-metrics).
+In Amministrazione è possibile configurare il contesto del catalogo con [!UICONTROL Catalog Views] e [!UICONTROL Policies]. È inoltre possibile utilizzare [!UICONTROL Success Metrics] per esaminare i ricavi, la conversione, il coinvolgimento, l&#39;acquisizione e il tasso di mancato recapito. Per informazioni dettagliate, consulta [Metriche di successo](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/manage-results/success-metrics).
 
 ## Considerazioni prima dell’adozione
 
@@ -133,7 +133,7 @@ Merchandising Services fornisce API per la gestione dei dati del catalogo back-e
 
 ### Esperienza di amministrazione
 
-Adobe Commerce as a Cloud Service con CCDM utilizza [[!DNL Adobe Unified Experience]](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience) (Unified Shell). Adobe ha rilasciato Unified Shell separatamente da CCDM. Le istanze esistenti nel modello Catalog-Services originale mantengono l&#39;accesso sia a Classic che a Unified Shell.
+Adobe Commerce as a Cloud Service con CCDM utilizza [[!DNL Adobe Unified Experience]](https://experienceleague.adobe.com/it/docs/commerce-admin/start/admin/admin-unified-experience) (Unified Shell). Adobe ha rilasciato Unified Shell separatamente da CCDM. Le istanze esistenti nel modello Catalog-Services originale mantengono l&#39;accesso sia a Classic che a Unified Shell.
 
 ### Limiti
 
@@ -149,4 +149,4 @@ Le istanze esistenti non vengono modificate automaticamente. Con la disponibilit
 
 >[!MORELIKETHIS]
 >
->* [Guida dell&#39;amministratore di Merchandising Services con CCDM Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/overview)
+>* [Guida dell&#39;amministratore di Merchandising Services con CCDM Commerce](https://experienceleague.adobe.com/it/docs/commerce-admin/merchandising-with-ccdm/overview)
