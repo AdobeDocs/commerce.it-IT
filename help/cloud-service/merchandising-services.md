@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Reporting
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 71700f3fc10957ec2b1cccb7df12acd9840c35a1
+source-git-commit: ca2330c059ede860c464134878a83babd12eb148
 workflow-type: tm+mt
-source-wordcount: '998'
+source-wordcount: '1115'
 ht-degree: 0%
 ---
 
@@ -118,11 +118,18 @@ Il modo in cui la vetrina recupera i dati del catalogo dipende dall’implementa
 - **[!DNL Adobe Commerce Storefront]** elenchi a discesa: questi ultimi gestiscono la transizione. Non sono richieste modifiche al codice. Consulta la [documentazione di configurazione della vetrina](https://experienceleague.adobe.com/en/tools/commerce-storefront/).
 - **Storefront personalizzati o di altro tipo** - Aggiorna le intestazioni di richiesta del catalogo come descritto nel [riferimento alla configurazione dell&#39;intestazione](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers).
 
-Esamina le query di catalogo e le intestazioni di richiesta per il modello basato su CCDM. Non presumere che le query o le intestazioni esistenti rimangano invariate. Le query GraphQL di merchandising sono diverse dalle query utilizzate nel modello originale di catalog-services. Altre query supportano CCDM. Utilizza il [riferimento API GraphQL per merchandising](https://developer.adobe.com/commerce/services/reference/graphql/) e verifica il contesto del catalogo richiesto in base al [riferimento intestazione storefront](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers).
-
 ### App ed estensioni di terze parti
 
 Rivedi le app e le estensioni di terze parti che leggono i dati del catalogo o utilizzano eventi del catalogo con il loro provider. La compatibilità dipende dal modo in cui ogni app o estensione utilizza tali interfacce.
+
+### API di merchandising
+
+Merchandising Services fornisce API per la gestione dei dati del catalogo back-end e il recupero del catalogo della vetrina. Utilizza l’API REST per gestire i dati del catalogo e l’API GraphQL per recuperare i dati per le esperienze vetrina.
+
+- **API REST:** Segui [Introduzione all&#39;API di acquisizione dati](https://developer.adobe.com/commerce/services/optimizer/data-ingestion/using-the-api) per creare e gestire i dati di prodotti e cataloghi dalle applicazioni back-end.
+- **API GraphQL:** Segui [Introduzione all&#39;API Merchandising](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api) per recuperare i dati del catalogo per le esperienze vetrina. Configura le richieste con le intestazioni richieste per la vetrina, come descritto in [storefront header reference](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers).
+
+Esamina le query di catalogo e le intestazioni di richiesta per il modello basato su CCDM. Non presumere che le query o le intestazioni esistenti rimangano invariate. Le query GraphQL di merchandising sono diverse dalle query utilizzate nel modello originale di catalog-services. Altre query supportano CCDM. Utilizza il riferimento [API di GraphQL Merchandising](https://developer.adobe.com/commerce/services/reference/graphql/) e verifica il contesto del catalogo richiesto rispetto al riferimento [intestazione di integrazione](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api#headers).
 
 ### Esperienza di amministrazione
 
