@@ -15,7 +15,7 @@ Dopo aver [connesso un catalogo di e-commerce](../connect-to-abv/overview.md), [
 | opportunità | Funzionamento | Dove vanno le modifiche approvate |
 | --- | --- | --- |
 | [Arricchimento del catalogo prodotti](enrich-product-catalog.md) | Suggerisce nomi di prodotto e descrizioni più chiari in cui la copia è sottile, vaga o incoerente. | Il tuo catalogo. La destinazione dipende dall&#39;[origine catalogo](../overview.md#supported-sources). |
-| [Arricchimento della pagina dei dettagli del prodotto](enrich-product-detail-pages.md) | Identifica i dettagli del prodotto a cui gli agenti di intelligenza artificiale non possono accedere nella vetrina. | Distribuito agli agenti di IA all&#39;edge della rete CDN tramite [Ottimizza in Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview). Il negozio rivolto verso il cliente è invariato. |
+| [Arricchimento della pagina dei dettagli del prodotto](enrich-product-detail-pages.md) | Identifica i dettagli del prodotto a cui gli agenti di intelligenza artificiale non possono accedere nella vetrina. | Distribuito agli agenti di IA all&#39;edge della rete CDN tramite [Ottimizza in Edge](https://experienceleague.adobe.com/it/docs/brand-visibility/using/resources/optimize-at-edge/overview). Il negozio rivolto verso il cliente è invariato. |
 
 ## Opportunità aperte con Commerce {#open-opportunities}
 
@@ -48,4 +48,4 @@ Un suggerimento di catalogo distribuito è contrassegnato **[!UICONTROL Stale]**
 
 <!-- TBD (SME): Confirm which view Stale suggestions appear in, and whether Stale also applies to PDP enrichment. -->
 
-Per i passaggi di revisione, distribuzione e rollback nell&#39;interfaccia [!DNL Adobe Brand Visibility], consulta la [[!DNL Adobe Brand Visibility] documentazione sulle opportunità](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog).
+Per i passaggi di revisione, distribuzione e rollback nell&#39;interfaccia [!DNL Adobe Brand Visibility], consulta la [[!DNL Adobe Brand Visibility] documentazione sulle opportunità](https://experienceleague.adobe.com/it/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog).

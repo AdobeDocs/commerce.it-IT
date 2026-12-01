@@ -22,7 +22,7 @@ Il vostro catalogo rimane la fonte della verità. Ogni suggerimento viene rivist
 
 >[!NOTE]
 >
->Questa guida descrive il lato Commerce dell’integrazione. Per informazioni generali su [!DNL Adobe Brand Visibility], consulta la [[!DNL Adobe Brand Visibility] documentazione](https://experienceleague.adobe.com/en/docs/brand-visibility/using/home).
+>Questa guida descrive il lato Commerce dell’integrazione. Per informazioni generali su [!DNL Adobe Brand Visibility], consulta la [[!DNL Adobe Brand Visibility] documentazione](https://experienceleague.adobe.com/it/docs/brand-visibility/using/home).
 
 ## Per chi è questa guida {#who-this-is-for}
 
@@ -38,7 +38,7 @@ L’integrazione fornisce due tipi di ottimizzazione. Per ulteriori dettagli, ve
 | --- | --- | --- |
 | Cosa cambia | Nomi e descrizioni dei prodotti | Una versione della pagina del prodotto con interfaccia IA e dati di prodotto strutturati |
 | Chi lo vede | Tutti, su ogni canale che utilizza il catalogo | Solo agenti di IA. Gli acquirenti non vedono le modifiche apportate alle tue pagine. |
-| Come viene consegnato | Scritto nel catalogo (vedere la tabella seguente) | [Ottimizza in Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview), al server Edge di Content Delivery Network (CDN) |
+| Come viene consegnato | Scritto nel catalogo (vedere la tabella seguente) | [Ottimizza in Edge](https://experienceleague.adobe.com/it/docs/brand-visibility/using/resources/optimize-at-edge/overview), al server Edge di Content Delivery Network (CDN) |
 
 ## Origini di catalogo supportate {#supported-sources}
 
