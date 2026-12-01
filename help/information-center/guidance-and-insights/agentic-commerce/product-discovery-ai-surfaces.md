@@ -55,7 +55,7 @@ Il catalogo potrebbe contenere esattamente ciò di cui questo acquirente ha biso
 
 L&#39;opportunità di influenzare una decisione di acquisto può essere persa prima che l&#39;acquirente visiti persino il negozio.
 
-La ricerca [di ottobre 2026](https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday) di Adobe mostra che il traffico riferito all&#39;intelligenza artificiale verso siti Web di vendita al dettaglio negli Stati Uniti è cresciuto del 71% rispetto all&#39;anno a settembre 2026. Queste visite hanno generato l’83% di ricavi in più per visita rispetto al traffico proveniente da fonti non basate sull’intelligenza artificiale.
+La ricerca [di ottobre 2026](https://business.adobe.com/it/blog/ai-traffic-higher-revenue-per-visit-retail-holiday) di Adobe mostra che il traffico riferito all&#39;intelligenza artificiale verso siti Web di vendita al dettaglio negli Stati Uniti è cresciuto del 71% rispetto all&#39;anno a settembre 2026. Queste visite hanno generato l’83% di ricavi in più per visita rispetto al traffico proveniente da fonti non basate sull’intelligenza artificiale.
 
 Per le imprese commerciali ciò rappresenta più di una fonte emergente di traffico. Introduce un nuovo ambiente competitivo in cui la capacità dei sistemi di intelligenza artificiale di individuare, comprendere e consigliare prodotti diventa sempre più importante per l’acquisizione dei clienti.
 
@@ -183,7 +183,7 @@ Adobe Commerce soddisfa questi requisiti complementari tramite due funzionalità
 
 ### Arricchimento PDP: rendere le caratteristiche del prodotto rilevabili
 
-[L&#39;arricchimento della pagina dei dettagli del prodotto](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment) consente ai crawler di IA di accedere a una rappresentazione più completa delle informazioni disponibili nel catalogo di e-commerce.
+[L&#39;arricchimento della pagina dei dettagli del prodotto](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment) consente ai crawler di IA di accedere a una rappresentazione più completa delle informazioni disponibili nel catalogo di e-commerce.
 
 Adobe Commerce genera un payload di dati di prodotto strutturato contenente informazioni quali attributi di prodotto, specifiche, varianti, opzioni e relazioni di categoria.
 
@@ -205,7 +205,7 @@ Per i commercianti, questo consente di:
 
 ### Arricchimento del catalogo: collegare le caratteristiche del prodotto all’intento dell’acquirente
 
-[Arricchimento catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment) consente ai commercianti di migliorare il modo in cui i prodotti vengono compresi trasformando le informazioni sui prodotti esistenti in nomi e descrizioni incentrati sull&#39;acquirente.
+[Arricchimento catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment) consente ai commercianti di migliorare il modo in cui i prodotti vengono compresi trasformando le informazioni sui prodotti esistenti in nomi e descrizioni incentrati sull&#39;acquirente.
 
 La funzionalità utilizza le informazioni del catalogo per generare contenuti che comunicano vantaggi dei prodotti, funzionalità e applicazioni reali.
 
@@ -229,7 +229,7 @@ Le esigenze dell’acquirente non sono statiche. Gli eventi stagionali, le prefe
 
 Un commerciante di mobili che si prepara per la stagione di ritorno a scuola può dare la priorità a scrivanie compatte e posti a sedere adatti per l&#39;alloggio degli studenti. Un commerciante di calzature che si prepara per l&#39;inverno può concentrarsi su prodotti con caratteristiche verificate resistenti alle intemperie.
 
-[Brand Governance](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance) consente ai commercianti di definire i requisiti per il contenuto del catalogo generato, inclusi il tono, la terminologia, le maiuscole e le regole specifiche per la campagna. Adobe Commerce consente ai commercianti di dare priorità all’arricchimento tramite segnali di traffico agentici o di selezionare manualmente i prodotti per specifiche iniziative aziendali.
+[Brand Governance](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance) consente ai commercianti di definire i requisiti per il contenuto del catalogo generato, inclusi il tono, la terminologia, le maiuscole e le regole specifiche per la campagna. Adobe Commerce consente ai commercianti di dare priorità all’arricchimento tramite segnali di traffico agentici o di selezionare manualmente i prodotti per specifiche iniziative aziendali.
 
 Questo rende l’arricchimento dei prodotti un’attività continua controllata dagli esercenti, anziché un esercizio di ottimizzazione dei contenuti una tantum.
 
@@ -239,10 +239,10 @@ Questo rende l’arricchimento dei prodotti un’attività continua controllata 
 
 ## Inizia a preparare la vetrina per l’individuazione dei prodotti basata sull’intelligenza artificiale
 
-Esplora le funzionalità [&#x200B; in Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview) per iniziare:
+Esplora le funzionalità [&#x200B; in Adobe Commerce](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/guide-overview) per iniziare:
 
-- [Arricchimento della pagina dei dettagli del prodotto](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment): rendi le caratteristiche del prodotto strutturato accessibili ai crawler di intelligenza artificiale.
-- [Arricchimento catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment): migliora i nomi e le descrizioni dei prodotti per allinearli meglio alle finalità dell&#39;acquirente.
+- [Arricchimento della pagina dei dettagli del prodotto](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment): rendi le caratteristiche del prodotto strutturato accessibili ai crawler di intelligenza artificiale.
+- [Arricchimento catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment): migliora i nomi e le descrizioni dei prodotti per allinearli meglio alle finalità dell&#39;acquirente.
 
 Le aziende Commerce possono iniziare valutando i cataloghi sulla base di tre domande fondamentali:
 
