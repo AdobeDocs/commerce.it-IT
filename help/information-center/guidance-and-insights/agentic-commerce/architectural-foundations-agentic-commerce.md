@@ -2,7 +2,6 @@
 title: Progettare una piattaforma Commerce per acquirenti e agenti di intelligenza artificiale
 description: Scopri come creare una piattaforma di e-commerce per gli acquirenti umani e gli agenti di intelligenza artificiale da un’unica fonte di verità, dalla progettazione dei cataloghi e MCP alla telemetria.
 role: Developer, Leader
-recommendations: noCatalog
 autotag-review: '2026-10-20T20:32:40.424Z'
 TQID: 'https://experienceleague.adobe.com/ub4oTxr4IfLGgqqz0S1npY-sn0FZb3mKq-GdjD9eDjI'
 product_v2:
@@ -49,7 +48,7 @@ topic_v2:
     internal-label: Insights
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 885ac15bc30ac9d9fe9ab416db7fdbfcad0ff026
+source-git-commit: 0b8e355a8131e5b7e2f2e6b83e825cc06f245e9c
 workflow-type: tm+mt
 source-wordcount: '1323'
 ht-degree: 0%
