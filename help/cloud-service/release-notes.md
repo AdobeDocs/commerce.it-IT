@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: c1bd52e33427ed9222ef72aadf791d424fff20bb
+source-git-commit: 986d8fdf946b57e2dddef3d11cde569e7c57beb2
 workflow-type: tm+mt
-source-wordcount: '10913'
+source-wordcount: '10925'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -84,11 +84,11 @@ Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Uni
 
 ## Dicembre 2026 - #1 sulla versione {#latest}
 
-[!BADGE Sandbox]{type=Caution tooltip="Gli elementi elencati sono attualmente disponibili solo negli ambienti Sandbox. Adobe rende disponibili le nuove versioni negli ambienti Sandbox per fornire il tempo di testare le modifiche imminenti prima che la versione sia disponibile negli ambienti di produzione."}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE Produzione]{type=Neutral tooltip="Gli elementi elencati sono attualmente disponibili negli ambienti di produzione."}
 
-I seguenti elementi saranno rilasciati negli ambienti di produzione il 2 dicembre 2026.
+I seguenti elementi sono stati rilasciati negli ambienti di produzione il 2 dicembre 2026.
 
 >[!BEGINSHADEBOX]
 
@@ -98,7 +98,7 @@ L&#39;endpoint REST [`POST /V1/custom-email/send`](https://developer.adobe.com/c
 
 ### Assegna origini magazzino tramite REST
 
-I seguenti nuovi endpoint REST per l&#39;amministrazione forniscono funzioni di assegnazione delle origini e disponibilità: <!-- ACCS-1884 -->
+I seguenti nuovi endpoint REST per amministratori forniscono [funzioni di assegnazione origine](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/inventory-source-nomination) e disponibilità: <!-- ACCS-1884 -->
 
 * `GET /V1/carts/:cartId/nominated-sources` e `PUT /V1/carts/:cartId/nominated-sources` leggono e impostano l&#39;origine inventario nominata per ogni elemento del carrello.
 * `GET /V1/inventory/source-availability` restituisce la disponibilità per origine per un archivio.
@@ -126,7 +126,7 @@ I seguenti nuovi endpoint REST per l&#39;amministrazione forniscono funzioni di 
 
 ### Recupera elenchi di desideri cliente
 
-I seguenti nuovi endpoint REST consentono di recuperare gli elenchi dei desideri dei clienti: <!-- ACCS-2330 -->
+I seguenti nuovi endpoint REST consentono di recuperare [elenchi di desideri dei clienti](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-wishlists): <!-- ACCS-2330 -->
 
 * `GET /V1/customers/:customerId/wishlists` restituisce gli elenchi dei desideri del cliente.
 * `GET /V1/customers/:customerId/wishlists/:wishlistId/items` restituisce gli elementi in una lista dei desideri con le opzioni di prodotto salvate.
@@ -139,9 +139,9 @@ Le tariffe personalizzate restituite dal webhook `plugin.magento.out_of_process_
 
 Le pagine **[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List]) e **[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List]) in [!DNL Commerce Admin] hanno un layout riprogettato e ricercabile. È possibile eseguire ricerche per modulo, evento o nome del webhook, selezionare un elemento per visualizzarne lo schema di payload (nomi e tipi di campi) in un riquadro accanto all&#39;elenco e copiare lo schema come JSON. <!-- CEXT-6999 -->
 
-### Applica impostazioni società durante la registrazione in vetrina
+### Applica impostazioni rubrica società durante la registrazione in vetrina
 
-La mutazione GraphQL `createCompany` ora accetta un input `config` facoltativo che applica le impostazioni della rubrica della società (`address_book_enabled` e `custom_shipping_address_enabled`) al momento della creazione della società. <!-- USF-4527 -->
+La mutazione GraphQL [`createCompany`](https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/company/mutations/create#create-a-company-with-address-book-settings) ora accetta un input `config` facoltativo che applica le impostazioni della rubrica della società (`address_book_enabled` e `custom_shipping_address_enabled`) al momento della creazione della società. <!-- USF-4527 -->
 
 Questa opzione è disabilitata per impostazione predefinita. Per abilitarlo, passare a [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General] e impostare **[!UICONTROL Allow Company Configuration on Storefront Registration]** su **Sì**. Questo campo viene visualizzato solo se **[!UICONTROL Allow Company Registration from the Storefront]** è impostato su **Sì**.
 
