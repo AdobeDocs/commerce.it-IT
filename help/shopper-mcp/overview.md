@@ -60,7 +60,7 @@ Per gli strumenti e le dipendenze dietro ogni scenario, vedi [Riferimento strume
 
 Il video seguente mostra un assistente per la spesa demo che utilizza il server MCP Shopper per unire in una conversazione l’individuazione dei prodotti, la gestione del carrello e il pagamento.
 
->[!VIDEO](https://video.tv.adobe.com/v/3492285)
+>[!VIDEO](https://video.tv.adobe.com/v/3492320?captions=ita)
 
 ## Disponibilità per implementazione {#availability}
 
