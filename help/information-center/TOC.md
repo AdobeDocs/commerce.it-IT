@@ -18,9 +18,9 @@ feature_v2:
   - id: f08fa0de-a550-4acd-b570-f81cf1d03aaf
     internal-label: Commerce ecosystem
 nudge: true
-source-git-commit: feccf96a0c3dff4ada64a0d95abb8cc14690a159
+source-git-commit: 572624a9d5d86c93dd4ccca846df6f204d5e482d
 workflow-type: tm+mt
-source-wordcount: '134'
+source-wordcount: '140'
 ht-degree: 2%
 ---
 
@@ -49,6 +49,8 @@ ht-degree: 2%
   - [Panoramica](migration-adoption/overview.md)
 - Guide all’implementazione {#implementation-guides}
   - [Panoramica](implementation-guides/overview.md)
+  - [Panoramica del server MCP dell’acquirente](implementation-guides/shopper-mcp-overview.md)
+  - [Panoramica sull&#39;integrazione di [!DNL Brand Concierge]](implementation-guides/brand-concierge-integration-overview.md)
   - [Panoramica sull&#39;integrazione di [!DNL Adobe Brand Visibility]](implementation-guides/comm-abv-integration-overview.md)
   - [Crea una nuova vetrina](implementation-guides/build-new-storefront.md)
   - [Modernizzare una vetrina esistente](implementation-guides/modernize-storefront.md)

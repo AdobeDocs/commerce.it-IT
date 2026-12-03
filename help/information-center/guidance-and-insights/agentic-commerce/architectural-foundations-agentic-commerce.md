@@ -48,9 +48,9 @@ topic_v2:
     internal-label: Insights
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 0b8e355a8131e5b7e2f2e6b83e825cc06f245e9c
+source-git-commit: 572624a9d5d86c93dd4ccca846df6f204d5e482d
 workflow-type: tm+mt
-source-wordcount: '1323'
+source-wordcount: '1330'
 ht-degree: 0%
 ---
 
@@ -133,4 +133,6 @@ L’e-commerce non è più limitato alle vetrine e ai risultati di ricerca. I mo
 * [Criteri](/help/optimizer/setup/policies.md)
 * [Strumenti per gli sviluppatori di codifica AI per Adobe Commerce App Builder](/help/cloud-service/migration/coding-tools.md)
 * [API di Commerce](../../apis/commerce-apis.md)
+* [Connessione al server MCP dell&#39;acquirente](/help/shopper-mcp/connect.md)
+* [Panoramica sull&#39;integrazione di [!DNL Adobe Brand Concierge]](/help/comm-bc-integration/overview.md)
 * [Playlist di Commerce Developer Agent](https://experienceleague.adobe.com/it/playlists/commerce-developer-agent) - Guarda i video tecnici sulla configurazione e l&#39;utilizzo di Commerce Developer Agent.
