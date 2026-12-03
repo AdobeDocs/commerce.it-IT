@@ -4,7 +4,7 @@ description: Scopri i dati del catalogo [!DNL Adobe Commerce] e il server MCP Sh
 role: Admin, Developer
 feature: Integration
 recommendations: noCatalog
-badgePaas: label="Solo PaaS" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."
+badgePaas: label="Solo PaaS" type="Informative" url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."
 source-git-commit: f1b09a6d0b45f85684ffee744854eaab847f5bee
 workflow-type: tm+mt
 source-wordcount: '94'

@@ -135,4 +135,4 @@ L’e-commerce non è più limitato alle vetrine e ai risultati di ricerca. I mo
 * [API di Commerce](../../apis/commerce-apis.md)
 * [Connessione al server MCP dell&#39;acquirente](/help/shopper-mcp/connect.md)
 * [Panoramica sull&#39;integrazione di [!DNL Adobe Brand Concierge]](/help/comm-bc-integration/overview.md)
-* [Playlist di Commerce Developer Agent](https://experienceleague.adobe.com/en/playlists/commerce-developer-agent) - Guarda i video tecnici sulla configurazione e l&#39;utilizzo di Commerce Developer Agent.
+* [Playlist di Commerce Developer Agent](https://experienceleague.adobe.com/it/playlists/commerce-developer-agent) - Guarda i video tecnici sulla configurazione e l&#39;utilizzo di Commerce Developer Agent.

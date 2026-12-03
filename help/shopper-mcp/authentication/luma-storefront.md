@@ -12,7 +12,7 @@ ht-degree: 0%
 
 # Configurare l’accesso per una vetrina Luma
 
-[!BADGE Solo PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}
+[!BADGE Solo PaaS]{type=Informative url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}
 
 In una vetrina Luma, l’acquirente accede a una pagina [!DNL Adobe Commerce], quindi l’accesso utilizza la sessione cliente [!DNL Adobe Commerce]:
 
