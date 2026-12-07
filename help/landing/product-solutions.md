@@ -26,9 +26,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 0361b1e5a37dc34cedd49d78c3efe196d6b0d3ca
 workflow-type: tm+mt
-source-wordcount: '576'
+source-wordcount: '608'
 ht-degree: 0%
 ---
 # Soluzioni di prodotto Adobe Commerce
@@ -41,11 +41,11 @@ Adobe offre diverse soluzioni per soddisfare i requisiti della tua attività di 
 
 ## Distintivi
 
-I badge consentono di identificare rapidamente se la documentazione Commerce reperibile attraverso la navigazione tradizionale del sito o la ricerca su Internet è pertinente alle soluzioni Commerce utilizzate. Ciò è particolarmente importante quando il contenuto si applica a una sola soluzione.
+I badge consentono di identificare rapidamente la rilevanza della documentazione Commerce per la soluzione di prodotto specifica. Questo sistema di badge è particolarmente utile quando il contenuto si applica a una sola soluzione.
 
 Se viene visualizzato un badge, significa che il contenuto si applica solo alla soluzione specificata. Se non vengono visualizzati badge, significa che il contenuto si applica a tutte le soluzioni Adobe Commerce.
 
-Se ad esempio utilizzi Adobe Commerce as a Cloud Service, devi ignorare il contenuto relativo all&#39;[installazione](../product-recommendations/install-configure.md#install-product-recommendations) dell&#39;estensione Product Recommendations e alla [configurazione](../product-recommendations/install-configure.md#configure-product-recommendations) di Commerce Services Connector. Adobe completa automaticamente questi passaggi quando crei un’istanza.
+Se, ad esempio, utilizzi Adobe Commerce as a Cloud Service, devi ignorare il contenuto relativo all&#39;[installazione](../product-recommendations/install-configure.md#install-product-recommendations) dell&#39;estensione Product Recommendations e alla [configurazione](../product-recommendations/install-configure.md#configure-product-recommendations) di Commerce Services Connector. Adobe completa automaticamente questi passaggi quando crei un’istanza.
 
 ### Definizioni
 
@@ -59,7 +59,7 @@ La tabella seguente definisce i badge visualizzati nella documentazione di Adobe
 
 #### [!BADGE Solo SaaS]{type=Positive tooltip="Applicabile solo ai progetti Adobe Commerce as a Cloud Service e Adobe Commerce Optimizer (infrastruttura SaaS gestita da Adobe)."}
 
-Questo badge identifica la documentazione solo per [progetti Adobe Commerce as a Cloud Service](../cloud-service/overview.md) e [Adobe Commerce Optimizer](../optimizer/overview.md). Questi progetti sono ospitati su una soluzione SaaS (Software-as-a-Service) nativa per il cloud e completamente gestita in cui Adobe è responsabile della maggior parte degli aspetti operativi, come aggiornamenti continui, monitoraggio della sicurezza e scalabilità, in modo che i clienti possano concentrarsi sul commercio anziché sull’infrastruttura.
+Questo badge identifica la documentazione solo per [progetti Adobe Commerce as a Cloud Service](../cloud-service/overview.md) e [Adobe Commerce Optimizer](../optimizer/overview.md). Questi progetti vengono eseguiti su una piattaforma SaaS completamente gestita, con la gestione degli aggiornamenti di Adobe, della sicurezza e della scalabilità in modo che i clienti possano concentrarsi sulla propria attività.
 
 #### [!BADGE Solo PaaS]{type=Informative tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}
 
@@ -67,17 +67,21 @@ Questo badge identifica solo la documentazione relativa a [Adobe Commerce su Clo
 
 >[!NOTE]
 >
->Salvo diversa indicazione, sono inclusi anche i progetti con hosting autonomo basati sulla base di codice di Magento Open Source.
+>Salvo diversa indicazione, questa definizione include anche i progetti con hosting autonomo basati sulla base di codice di Magento Open Source.
+
+#### [!BADGE Roadmap]{type=Neutral tooltip="Disponibile a breve"}
+
+Questo badge identifica la documentazione per le funzioni pianificate per la versione futura. Queste funzioni sono attualmente in fase di sviluppo o pianificazione e non sono ancora disponibili per l&#39;uso generale. Il badge della roadmap aiuta i clienti a comprendere le funzionalità in arrivo e a pianificare di conseguenza le implementazioni future.
 
 ### Regole
 
 Utilizza queste regole per capire quali contenuti si applicano a ciascuna soluzione Adobe Commerce:
 
-- **Badge a livello di pagina**: visualizzato nella parte superiore di una pagina (sopra il titolo della pagina). Indica che il contenuto _all_ nella pagina si applica solo alla soluzione specificata.
+- **Badge a livello di pagina**: questi badge vengono visualizzati nella parte superiore di una pagina (sopra il titolo della pagina). Indicano che _tutto_ contenuto nella pagina si applica solo alla soluzione specificata.
 
-- **Badge a livello di sezione**: visualizzato immediatamente sotto tutti gli altri titoli di una pagina (tranne il titolo della pagina). Indica che il contenuto di tale sezione si applica solo alla soluzione specificata.
+- **Badge a livello di sezione**: questi badge vengono visualizzati immediatamente sotto tutti gli altri titoli di una pagina (tranne il titolo della pagina). Indicano che il contenuto di tale sezione si applica solo alla soluzione specificata.
 
-- **Badge in linea**: visualizzati all&#39;interno di tutti gli elementi di pagina non di intestazione, ad esempio tabelle, paragrafi ed elenchi. Indica che il contenuto di tale elemento si applica solo alla soluzione specificata.
+- **Badge in linea**: questi badge vengono visualizzati all&#39;interno di tutti gli elementi della pagina non di intestazione, ad esempio tabelle, paragrafi ed elenchi. Indicano che il contenuto in tale elemento si applica solo alla soluzione specificata.
 
 >[!NOTE]
 >
