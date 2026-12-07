@@ -34,9 +34,9 @@ feature_v2:
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 572624a9d5d86c93dd4ccca846df6f204d5e482d
+source-git-commit: 4843469482596c95806bc1d7da74183c2935967a
 workflow-type: tm+mt
-source-wordcount: '96'
+source-wordcount: '102'
 ht-degree: 0%
 ---
 
@@ -55,3 +55,4 @@ Queste guide descrivono i percorsi di implementazione comuni che si estendono su
 - [Abilita Adobe Commerce Optimizer](enable-aco.md)
 - [Provisioning degli ambienti sandbox](provision-sandbox.md)
 - [Integrare con Adobe Experience Platform](integrate-aep.md)
+- [Arrestare il traffico indesiderato con la sicurezza avanzata](advanced-security-overview.md)
