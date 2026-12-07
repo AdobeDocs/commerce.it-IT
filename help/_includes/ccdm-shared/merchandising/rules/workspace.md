@@ -1,7 +1,7 @@
 ---
-source-git-commit: e3be9274ca8db80d3559b24a5c8be36f5d61b2ba
+source-git-commit: ff83b664230fa36678279aca122f82b2dbbc7f2d
 workflow-type: tm+mt
-source-wordcount: '1154'
+source-wordcount: '1388'
 ht-degree: 0%
 ---
 <!--
@@ -16,7 +16,7 @@ This includes related images in help/assets/ccdm-shared/.
 
 # Workspace delle regole di merchandising
 
-Nell&#39;area di lavoro *Regole di merchandising* sono elencati la selezione corrente delle regole e il relativo stato e sono disponibili gli strumenti necessari per creare e gestire le regole. È possibile definire l&#39;ambito delle regole per tutte le [visualizzazioni catalogo](https://experienceleague.adobe.com/it/docs/commerce/optimizer/setup/catalog-view) (globale) o per una singola visualizzazione catalogo. Consulta [Selezionare la vista catalogo](#select-catalog-view) per informazioni su come filtrare per vista catalogo e creare regole per vista catalogo. Dall’area di lavoro puoi:
+Nell&#39;area di lavoro *Regole di merchandising* sono elencati la selezione corrente delle regole e il relativo stato e sono disponibili gli strumenti necessari per creare e gestire le regole. È possibile definire l&#39;ambito delle regole per tutte le [visualizzazioni catalogo](https://experienceleague.adobe.com/it/docs/commerce/optimizer/setup/catalog-view) (globale) o per una singola visualizzazione catalogo. Per informazioni su come filtrare in base alla vista catalogo e creare regole per vista catalogo, consulta [Vista catalogo Select](#select-catalog-view). Dall’area di lavoro puoi:
 
 - Cerca regole
 - Visualizza dettagli regola
@@ -27,6 +27,18 @@ Nell&#39;area di lavoro *Regole di merchandising* sono elencati la selezione cor
 L&#39;area di lavoro include anche **[regole di soppressione della ricerca](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#search-suppression-rules)**. Utilizzare gli stessi controlli di gestione delle regole per modificare, pianificare, abilitare o disabilitare queste regole. Per configurare le condizioni di query e le modifiche di pubblicazione, vedere [Creare e gestire le regole di soppressione della ricerca](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#search-suppression-rules). Non viene visualizzata un’anteprima per le regole di soppressione della ricerca.
 
 ![Regole di merchandising Workspace](/help/assets/ccdm-shared/rules/rules-workspace.png)
+
+## Gestire la regola di categoria predefinita {#default-category-rule}
+
+La **regola di categoria predefinita** è un tipo di regola separato da **Regola di categoria** e **Regola di ricerca predefinita**. Fornisce logica di classificazione e merchandising per tutte le categorie senza una regola di categoria specifica. Puoi definire una singola regola di categoria predefinita; non è necessario selezionare categorie o una categoria principale Adobe Commerce.
+
+Nell&#39;area di lavoro cercare **Categoria predefinita** nella colonna **Condizioni** per identificare la regola di categoria predefinita. Le regole specifiche della categoria visualizzano **Categoria**, mentre la regola di ricerca predefinita visualizza **Predefinito**.
+
+1. Per creare la regola, fare clic su **[!UICONTROL Create rule]** e selezionare **Regola di categoria predefinita** in **[!UICONTROL Rule type & conditions]**. Segui [Creare e gestire una regola di categoria predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#default-category-rule).
+1. Per aggiornare il valore predefinito esistente, trovare la riga contrassegnata **Categoria predefinita** e selezionare **Altro** (...) > **Modifica**. Rivedi la classificazione, le azioni di merchandising e i dettagli, quindi fai clic su **Salva e pubblica**.
+1. Dopo la pubblicazione, controlla le pagine delle categorie senza una regola specifica per verificare il comportamento predefinito. Controlla anche una categoria con una propria regola per confermare che il merchandising esistente rimanga invariato.
+
+Una regola specifica della categoria ha la precedenza sulla regola di categoria predefinita. A ogni categoria si applica una sola regola, che non si sovrappone. Per informazioni sul comportamento di fallback, vedere [Regola di categoria predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#default-category-rule).
 
 ## Mostra/nascondi colonne
 
@@ -76,6 +88,7 @@ Per una **regola di soppressione della ricerca**, la disabilitazione della regol
 | Colonna | Descrizione |
 |--- |--- |
 | Nome | Nome della regola. |
+| Condizioni | Identifica il tipo di regola: **Categoria predefinita**, **Categoria**, **Ricerca**, **Predefinito** (regola di ricerca predefinita) o **Soppressione** (regola di soppressione della ricerca). |
 | Ultimo aggiornamento | Data dell’ultimo aggiornamento della regola. |
 | Data di inizio | Data di inizio di una regola pianificata. |
 | Data di fine | Data di fine di una regola pianificata. |
@@ -86,7 +99,7 @@ Per una **regola di soppressione della ricerca**, la disabilitazione della regol
 | Controllo | Descrizione |
 |--- |--- |
 | Aggiungi regola | Apre l&#39;[editor regole](add.md). |
-| Vista catalogo | Filtra la tabella in base alle regole applicabili alla vista catalogo selezionata. Imposta anche l&#39;ambito quando [crei una regola](add.md). Opzioni: *Tutte le visualizzazioni* o una [visualizzazione catalogo](https://experienceleague.adobe.com/it/docs/commerce/optimizer/setup/catalog-view) specifica. Vedi [Seleziona visualizzazione catalogo](#select-catalog-view). |
+| Vista catalogo | Filtra la tabella in base alle regole applicabili alla vista catalogo selezionata. Imposta anche l&#39;ambito quando [crei una regola](add.md). Opzioni: *Tutte le visualizzazioni* o una [visualizzazione catalogo](https://experienceleague.adobe.com/it/docs/commerce/optimizer/setup/catalog-view) specifica. Vedi [Visualizzazione catalogo Select](#select-catalog-view). |
 | Stato | Filtra l’elenco delle regole in base allo stato. Opzioni: Tutti, Attivo, Inattivo, Pianificato |
 | ![Selettore colonna](/help/assets/ccdm-shared/rules/btn-show-hide-columns.png) | Specifica le colonne visibili nella griglia. Opzioni: Ultimo aggiornamento, Data inizio, Data fine, Stato |
 | Ricerca | Cerca una regola per nome completo o per corrispondenza parziale. |
@@ -104,7 +117,7 @@ Per una **regola di soppressione della ricerca**, la disabilitazione della regol
 | Ultimo aggiornamento | Data e ora dell’ultimo aggiornamento della regola. |
 | Abilitato | Controllo che modifica lo stato della regola. Opzioni: Abilitato / Disabilitato |
 
-## Seleziona vista catalogo
+## vista catalogo Select
 
 Il selettore **[!UICONTROL Catalog view]** nella pagina Regole di merchandising esegue due operazioni:
 

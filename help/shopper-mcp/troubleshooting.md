@@ -4,9 +4,9 @@ description: Risolvi i problemi comuni relativi alla connessione al server MCP d
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: ce5dee21a44fa9ef4c40256b3b60f0bbbfe24743
+source-git-commit: 8327f2d45cd404f4421e66a48fa8b05d74e328d4
 workflow-type: tm+mt
-source-wordcount: '301'
+source-wordcount: '324'
 ht-degree: 0%
 ---
 
@@ -24,6 +24,7 @@ Utilizzare questi controlli per risolvere i problemi più comuni relativi alle c
 | Strumento Consigli mancante | Verificare che [!DNL Product Recommendations] sia abilitato per il tenant. |
 | Prodotti o dati di archivio errati | Controlla l’ID dell’ambiente e i codici di visualizzazione del sito web, dello store e dello store. |
 | Carrello o chiamata di pagamento non riuscita | Verificare che la distribuzione supporti lo strumento, che siano presenti i valori del carrello o dell&#39;indirizzo richiesti e, se applicabile, che `X-Magento-Admin-Endpoint` sia impostato. |
+| Mancano **[!UICONTROL OAuth 2.0 Clients]** o **[!UICONTROL Shopper MCP]** nel menu di amministrazione | Concedi le risorse **[!UICONTROL Agentic Commerce]** al ruolo dell&#39;utente. I ruoli personalizzati non li ricevono automaticamente. Consulta [Autorizzazioni amministratore](authentication.md#admin-permissions). |
 | Strumenti personalizzati mancanti da `tools/list` | Eseguire `php bin/onboard-custom-tools get` per confermare la registrazione e `refresh` dopo aver distribuito le modifiche allo strumento. Consulta [Registrare gli strumenti personalizzati](custom-tools/register.md). |
 
 Per l&#39;elenco completo delle intestazioni, vedere [Connessione al server MCP acquisti](connect.md#headers).

@@ -1,7 +1,7 @@
 ---
-source-git-commit: e3be9274ca8db80d3559b24a5c8be36f5d61b2ba
+source-git-commit: d437ba8855e08e8bb0303b98bfa329b3416b2ca8
 workflow-type: tm+mt
-source-wordcount: '913'
+source-wordcount: '1178'
 ht-degree: 0%
 ---
 <!--
@@ -16,11 +16,11 @@ This includes related images in help/assets/ccdm-shared/.
 
 # Best practice per le regole di merchandising
 
-Per ottimizzare la conversione e i ricavi, implementa **regole di ricerca** efficaci, una **regola di elenco predefinita** forte e **[regole di categoria](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#rule-types)**. Regola le classificazioni utilizzando dati di vendita, azioni, promozioni e [classificazione intelligente](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking).
+Per ottimizzare la conversione e i ricavi, implementa **regole di ricerca** efficaci, una **regola di ricerca predefinita** forte, una **regola di categoria predefinita** e **[regole di categoria](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#rule-types)** mirate. Regola le classificazioni utilizzando dati di vendita, azioni, promozioni e [classificazione intelligente](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking).
 
 Utilizza [regole di soppressione della ricerca](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#search-suppression-rules) solo quando le query corrispondenti devono restituire zero prodotti, non quando i prodotti richiedono una classificazione diversa.
 
-È fondamentale stabilire una regola **predefinita** ben ponderata. La [regola predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#default-rule) determina il modo in cui i risultati della ricerca vengono inizialmente ordinati quando non si applica alcuna regola di ricerca più specifica, migliorando così l&#39;individuazione e la probabilità di acquisto. Esamina regolarmente in modo da tenere il passo con le esigenze e le campagne dei clienti.
+È fondamentale stabilire dei default ben ponderati. La [regola di ricerca predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#default-rule) determina il modo in cui i risultati della ricerca vengono inizialmente ordinati quando non si applica alcuna regola di ricerca specifica. La [regola di categoria predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#default-category-rule) fornisce classificazione e merchandising per le categorie senza una regola specifica. Rivedi entrambi regolarmente in modo che tengano il passo con le esigenze e le campagne degli acquirenti.
 
 ## Suggerimenti per ottimizzare le regole di ricerca
 
@@ -36,10 +36,20 @@ Utilizza [regole di soppressione della ricerca](https://experienceleague.adobe.c
 
 ## Suggerimenti per le regole di categoria
 
+- Inizia con una **regola di categoria predefinita** per la strategia condivisa, quindi crea regole specifiche per la categoria solo quando una categoria richiede merchandising diverso. La regola specifica sostituisce l’impostazione predefinita per quella categoria, ma non vi aggiunge elementi.
 - Utilizza [regole di categoria](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#rule-types) nelle **pagine di categoria** con traffico elevato o margine elevato in cui l&#39;ordine curato è importante quanto la ricerca, ad esempio raccolte stagionali o reparti in primo piano.
 - Allinea **classificazione intelligente** (ad esempio, di tendenza, più visualizzato) al modo in cui gli acquirenti sfogliano tale categoria; le pagine delle categorie non utilizzano il testo delle query di ricerca come fanno le regole di ricerca. Vedi [Classificazione intelligente](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking). Per i metodi intelligenti diversi da **Nessuno**, utilizza **[Aumento classificazione intelligente](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking-boost)** e l&#39;anteprima delle categorie per ottimizzare la forza comportamentale per la regola di categoria.
 - Applica **pin**, **boost** e **bury** in modo coerente con il piano della campagna; ricorda che le posizioni manuali di solito si applicano solo quando l&#39;acquirente utilizza l&#39;**ordinamento predefinito** per l&#39;inserzione. Vedi [Classificazione manuale](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#manual-ranking).
 - Anteprima nel flusso di regole **categoria** nell&#39;editor e convalida nella vetrina dopo la pubblicazione, stessa disciplina utilizzata per il pannello &quot;Test della regola&quot; durante la ricerca.
+
+## Best practice per le regole di categoria predefinite {#default-category-rule-best-practices}
+
+- Utilizza la **[regola di categoria predefinita](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/add#default-category-rule)** per obiettivi di merchandising generali, ad esempio il potenziamento dei prodotti promossi tra le categorie, invece di creare la stessa regola per ogni categoria.
+- Scegli una strategia di classificazione adatta a diversi assortimenti di categorie. Ad esempio, utilizza **Più visualizzati** come linea di base, quindi utilizza una regola specifica per la categoria per una raccolta stagionale che richiede un ordine curato.
+- Includi tutte le azioni richieste in ogni regola specifica della categoria. Le azioni predefinite non vengono ereditate: se l’impostazione predefinita potenzia un prodotto promosso ma una categoria ha una propria regola, tale incremento non si applica lì a meno che non lo configuri anche nella regola specifica della categoria.
+- Non utilizzare una selezione di categoria principale come catch-all. La regola di categoria predefinita non richiede un selettore di categoria e non dipende dall’esportazione delle categorie principali di Adobe Commerce.
+- Assegnare al nome predefinito un nome descrittivo, ad esempio `Default category - Most viewed`, per distinguerlo dalla regola di ricerca predefinita e dalle campagne specifiche della categoria.
+- Dopo aver pubblicato le modifiche, controlla diverse categorie senza regole specifiche, nonché una categoria con la propria regola. Conferma che il valore predefinito viene applicato solo dove previsto e che il merchandising esistente specifico per la categoria rimanga invariato.
 
 ## Best practice e casi d’uso per l’eliminazione della ricerca {#search-suppression-best-practices}
 
