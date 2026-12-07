@@ -38,9 +38,9 @@ topic_v2:
     internal-label: Reporting
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 4f45ba5b177dfb826c49ae3ddc41cb453c6bb93b
+source-git-commit: d5196ad9e89d07f203b04e5a376c57ba7b18ce77
 workflow-type: tm+mt
-source-wordcount: '647'
+source-wordcount: '672'
 ht-degree: 0%
 ---
 # Note sulla versione del connettore Adobe Commerce Optimizer
@@ -52,6 +52,12 @@ Queste note sulla versione descrivono tutte le versioni di [!DNL Adobe Commerce 
 ![Problema noto](../assets/bug.svg) Problemi noti
 
 ## Versioni del 2026
+
+### 1.2.2 Versione
+
+_4 dicembre 2026_
+
+![Correzione](../assets/fix.svg) **È stata migliorata la convalida degli URL per le richieste API.** Questa correzione riduce il rischio di esposizione delle credenziali a destinazioni non desiderate. <!--MDEE-1495-->
 
 ### 1.2.1 Versione
 
