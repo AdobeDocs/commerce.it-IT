@@ -3,9 +3,9 @@ title: Funzionamento dell’integrazione con Commerce di terze parti
 description: Scopri come un catalogo di e-commerce di terze parti si connette a [!DNL Adobe Brand Visibility] tramite [!DNL Adobe Commerce Optimizer], dall'acquisizione alla sincronizzazione.
 role: Admin, User, Developer
 recommendations: noCatalog
-source-git-commit: 512a368e915faf181ec6d40fecc43a8564d6cde3
+source-git-commit: 0eda6a850438207767f280787a4295806f946405
 workflow-type: tm+mt
-source-wordcount: '877'
+source-wordcount: '969'
 ht-degree: 1%
 ---
 # Funzionamento dell’integrazione con e-commerce di terze parti
@@ -15,6 +15,21 @@ I commercianti su piattaforme come [!DNL Salesforce B2C Commerce], [!DNL SAP Com
 >[!NOTE]
 >
 >Questa funzionalità è disponibile sia con [!DNL Adobe Commerce Optimizer] che con [!DNL Adobe Commerce Optimizer] headless. Questa guida utilizza [!DNL Adobe Commerce Optimizer] per fare riferimento a entrambi.
+
+## Flusso dei dati {#data-flow}
+
+Nell&#39;immagine seguente viene illustrato l&#39;invio di un catalogo di e-commerce di terze parti a [!DNL Adobe Brand Visibility] tramite [!DNL Adobe Commerce Optimizer].
+
+![Panoramica sull&#39;integrazione di terze parti](../../assets/abv-integration-overview.png)
+
+| Direzione | Cosa si muove |
+| --- | --- |
+| **Catalogo esterno a[!DNL Adobe Brand Visibility]** | Il catalogo connesso fornisce dati di prodotti e URL utilizzati da [!DNL Adobe Brand Visibility] per generare opportunità e suggerimenti. |
+| **[!DNL Adobe Brand Visibility]a catalogo e vetrina** | L&#39;arricchimento del catalogo approvato è scritto come descritto in [Origini catalogo supportate](../../overview.md#supported-catalog-sources). L’arricchimento PDP approvato viene fornito agli agenti di intelligenza artificiale nella vetrina tramite Ottimizza in Edge. |
+
+Il video seguente illustra l’integrazione tra Adobe Brand Visibility e Adobe Commerce Optimizer utilizzando una vetrina Salesforce Commerce Cloud.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3509183)
 
 ## Vantaggi {#benefits}
 
