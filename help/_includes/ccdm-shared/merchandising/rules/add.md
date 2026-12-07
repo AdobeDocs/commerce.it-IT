@@ -1,16 +1,16 @@
 ---
-source-git-commit: 3478e3f0162b553d03c4ac4f5b3000b8aabd8c66
+source-git-commit: ff83b664230fa36678279aca122f82b2dbbc7f2d
 workflow-type: tm+mt
-source-wordcount: '4826'
+source-wordcount: '5284'
 ht-degree: 0%
 ---
-La creazione di una regola richiede la selezione della vista catalogo in cui si applica la regola, la configurazione della descrizione e del tipo della regola (ricerca, eliminazione della ricerca, ricerca predefinita o categoria), la definizione delle condizioni e della classificazione, se applicabile, la verifica dei risultati se è disponibile un’anteprima e la pubblicazione della regola. Le regole di soppressione della ricerca non mostrano un’anteprima.
+La creazione di una regola richiede la selezione della vista catalogo in cui si applica la regola, la configurazione della descrizione e del tipo della regola (ricerca, eliminazione della ricerca, ricerca predefinita, categoria o categoria predefinita), la definizione delle condizioni e della classificazione, se applicabile, la verifica dei risultati se è disponibile un’anteprima e la pubblicazione della regola. Le regole di soppressione della ricerca non mostrano un’anteprima.
 
 ## Creare una regola {#create-a-rule}
 
 1. Dal menu, vai a _Merchandising_ > **Regole di merchandising**.
-1. (Facoltativo) Seleziona la vista catalogo in cui si applica la regola utilizzando il menu a discesa **Vista catalogo**.
-La regola creata ha l&#39;ambito della vista selezionata (o di tutte le viste catalogo se è selezionato **Tutte le viste**). Per informazioni sul funzionamento dell&#39;ambito della visualizzazione catalogo, vedere [Selezionare la visualizzazione catalogo](workspace.md#select-catalog-view).
+1. (Facoltativo) Select la vista a catalogo in cui si applica la regola utilizzando il menu a discesa **Vista a catalogo**.
+La regola creata ha l&#39;ambito della vista selezionata (o di tutte le viste catalogo se è selezionato **Tutte le viste**). Per informazioni sul funzionamento dell&#39;ambito della visualizzazione catalogo, vedere [Visualizzazione catalogo Select](workspace.md#select-catalog-view).
 
 1. Fare clic su **[!UICONTROL Create rule]** per avviare l&#39;editor di regole.
 
@@ -22,8 +22,9 @@ Ogni tipo di regola dispone di un’icona di informazioni nell’editor con una 
 
 | Tipo di regola | Finalità |
 | --- | --- |
-| **Regola di ricerca predefinita** | Classificazione e merchandising predefiniti tra gli elenchi di prodotti quando non si applica alcuna regola di ricerca o categoria più specifica. Puoi creare una sola regola di questo tipo, non può contenere condizioni. |
-| **Regola categoria** | Applica il merchandising e la classificazione a una singola categoria, controllando l’ordine dei prodotti sulla pagina di tale categoria. |
+| **Regola di ricerca predefinita** | Classificazione e merchandising predefiniti per la ricerca quando non si applica alcuna regola di ricerca più specifica. Puoi creare una sola regola di questo tipo, non può contenere condizioni. |
+| **Regola di categoria predefinita** | Applica la classificazione e il merchandising predefiniti a tutte le categorie senza una regola di categoria specifica. È possibile definire una singola regola di categoria predefinita. Non è richiesto alcun selettore di categoria o alcuna condizione di query di ricerca. |
+| **Regola categoria** | Applica il merchandising e la classificazione alle categorie selezionate, controllando l’ordine dei prodotti nelle pagine delle categorie. Ha la precedenza sulla regola di categoria predefinita senza combinare le due regole. |
 | **Regola di ricerca** | Applica il merchandising e la classificazione quando gli acquirenti eseguono una ricerca che corrisponde alle condizioni di query della regola. |
 | **Regola di eliminazione ricerca** | Impedisce che le query di ricerca corrispondenti restituiscano prodotti, pertanto la vetrina visualizza una pagina dei risultati di ricerca con zero prodotti. La visibilità del prodotto non viene influenzata dalla navigazione tra categorie, dalle pagine di merchandising, dai consigli e dagli URL diretti dei prodotti. |
 
@@ -32,7 +33,7 @@ Nella sezione **Genera la regola**, puoi definire il nome della regola, la piani
 1. Nel campo **[!UICONTROL Name]** immettere un nome per la regola. Tutti i nomi delle regole devono essere univoci.
 1. Nel campo **[!UICONTROL Description]** immettere una descrizione per la regola.
 1. Nel campo **[!UICONTROL Date range]** specificare la data o l&#39;intervallo di date in cui si desidera attivare la regola.
-1. Nella sezione **[!UICONTROL Rule applies to]** selezionare il [tipo di regola](#rule-types) che si desidera utilizzare.
+1. Nella sezione **[!UICONTROL Rule type & conditions]** selezionare il [tipo di regola](#rule-types) che si desidera utilizzare.
 
 >[!BEGINTABS]
 
@@ -42,7 +43,7 @@ Una regola di ricerca applica la logica di merchandising e classificazione quand
 
 Le condizioni sono i requisiti per attivare un evento. Una regola può avere fino a dieci condizioni e 25 eventi. Una regola predefinita non può avere condizioni.
 
-![Seleziona condizione regola](/help/assets/ccdm-shared/rules/rule-set-condition.png){zoomable="yes"}
+![Condizione regola Select](/help/assets/ccdm-shared/rules/rule-set-condition.png){zoomable="yes"}
 
 **Condizione singola**
 
@@ -65,7 +66,7 @@ Inizialmente, il riquadro dei test esegue il rendering della query dalla casella
 1. Per creare una regola con più condizioni, fare clic su **Aggiungi condizione**.
 Una regola può avere fino a dieci condizioni. L&#39;operatore logico che unisce due condizioni si basa sull&#39;impostazione *Match* corrente. Per impostazione predefinita, *Match* è `All` e l&#39;operatore logico è `AND`.
 
-1. Seleziona la seconda condizione e immetti il testo della query richiesto.
+1. Select la seconda condizione e immetti il testo della query richiesto.
 
 1. Per modificare la logica della regola, modifica l&#39;impostazione **Corrispondenza** per determinare la corrispondenza tra i criteri di ricerca dell&#39;acquirente e la condizione della query. Imposta **Corrispondenza** su uno dei seguenti elementi:
 
@@ -87,8 +88,8 @@ Una regola di soppressione della ricerca blocca i risultati per le query che sod
 >
 >Non viene visualizzata un’anteprima per le regole di soppressione della ricerca. Rivedi le condizioni della query prima di pubblicare, quindi verifica le ricerche corrispondenti e non corrispondenti nella vetrina dopo che la regola diventa attiva.
 
-1. In **[!UICONTROL Rule applies to]**, selezionare **Regola di eliminazione ricerca**.
-1. Seleziona una condizione di query e immetti il testo da trovare:
+1. In **[!UICONTROL Rule type & conditions]**, selezionare **Regola di eliminazione ricerca**.
+1. Select una condizione di query e immetti il testo da trovare:
 
    | Condizione | Quando la query è bloccata | Esempio |
    | --- | --- | --- |
@@ -99,15 +100,15 @@ Una regola di soppressione della ricerca blocca i risultati per le query che sod
 
 1. Completa i [passaggi di pianificazione e pubblicazione](#schedule-publish-search-suppression).
 
-Per informazioni sull&#39;ambito e sulle interazioni con altre regole, vedere [Regole di soppressione della ricerca](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/overview#search-suppression-rules).
+Per informazioni sull&#39;ambito e sulle interazioni con altre regole, vedere [Regole di soppressione della ricerca](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/overview#search-suppression-rules).
 
 >[!TAB Regola categoria]
 
 Le regole di categoria controllano il modo in cui i prodotti vengono ordinati nelle **pagine di categoria**. Combina **regole di categoria** con **classificazione intelligente** e **azioni manuali** per curare l&#39;individuazione, eseguire promozioni e allineare le pagine di categorie alla tua strategia.
 
-**Seleziona categorie**
+**Categorie di Select**
 
-In **Categorie** selezionare una o più categorie per la regola. Le categorie selezionate vengono visualizzate sotto il controllo per consentirti di confermare l’ambito. Selezionare le categorie in uno dei modi seguenti:
+In **Categorie** selezionare una o più categorie per la regola. Le categorie selezionate vengono visualizzate sotto il controllo per consentirti di confermare l’ambito. Le categorie di Select possono essere suddivise in uno dei modi seguenti:
 
 - **Sfogliare la struttura delle categorie**. Per caricare le categorie figlio immediate, espandere una categoria. Per passare a un livello più profondo, espandi la categoria figlio. L&#39;albero carica un livello alla volta.
 - **Cerca per nome categoria** - Immettere un nome categoria nel campo **Cerca e seleziona categorie**. I risultati della ricerca includono nomi di categorie corrispondenti provenienti da tutto il catalogo, incluse categorie al di fuori del ramo attualmente espanso. La ricerca non corrisponde al testo del percorso della categoria.
@@ -116,7 +117,7 @@ Se più categorie hanno nomi simili, utilizzare il percorso della categoria visu
 
 >[!NOTE]
 >
->L’espansione di una categoria carica solo le categorie figlie per la navigazione. Non seleziona la categoria né applica la regola alle sue sottocategorie. Seleziona una categoria per aggiungerla alla regola. Per applicare la regola alle sottocategorie di una categoria, utilizzare **Applica alle sottocategorie** dal menu Azioni della categoria, come descritto di seguito.
+>L’espansione di una categoria carica solo le categorie figlie per la navigazione. Non seleziona la categoria né applica la regola alle sue sottocategorie. Select una categoria da aggiungere alla regola. Per applicare la regola alle sottocategorie di una categoria, utilizzare **Applica alle sottocategorie** dal menu Azioni della categoria, come descritto di seguito.
 
 >[!TIP]
 >
@@ -132,17 +133,45 @@ Se più categorie hanno nomi simili, utilizzare il percorso della categoria visu
 
    ![Menu Azioni Categoria](/help/assets/ccdm-shared/rules/category-action-menu.png){zoomable="yes"}
 
+>[!TAB Regola di categoria predefinita]
+
+Una regola di categoria predefinita fornisce logica di classificazione e merchandising per tutte le categorie senza una regola di categoria specifica. A differenza di una regola specifica della categoria, non visualizza un selettore di categoria. Non è necessario selezionare una categoria principale o applicare la regola alle sottocategorie.
+
+In **[!UICONTROL Rule type & conditions]**, seleziona **Regola di categoria predefinita**, quindi configura la logica di classificazione e merchandising. Segui [Crea e gestisci una regola di categoria predefinita](#default-category-rule) per pubblicare e verificare la regola.
+
+Viene applicata una sola regola per categoria. Una regola di categoria esplicita sostituisce la regola di categoria predefinita per quella categoria; le sue azioni non si sovrappongono a quelle della regola predefinita.
+
 >[!ENDTABS]
+
+### Creare e gestire una regola di categoria predefinita {#default-category-rule}
+
+Utilizza una singola **regola di categoria predefinita** per stabilire una strategia di merchandising condivisa senza mantenere una regola per ogni categoria. La descrizione comando delle informazioni del tipo di regola recita: &quot;Applica una logica di classificazione e merchandising predefinita globale a tutte le categorie quando non viene trovata alcuna corrispondenza con una regola di categoria più specifica&quot;.
+
+1. Apri **Merchandising** > **Regole di merchandising**.
+1. Select **Tutte le visualizzazioni** o la **Visualizzazione catalogo** specifica in cui deve essere applicata la regola.
+1. Fare clic su **[!UICONTROL Create rule]**.
+1. Immetti un **Nome** univoco e una **Descrizione** che identifica la regola come predefinita della categoria.
+1. In **[!UICONTROL Rule type & conditions]**, selezionare **Regola di categoria predefinita**.
+
+   Non viene visualizzato alcun selettore di categoria. La regola copre automaticamente le categorie senza una regola di categoria specifica; non è richiesta la selezione o l’esportazione della categoria principale.
+
+1. Configura la logica di classificazione e merchandising, ad esempio una strategia di [classificazione intelligente](#intelligent-ranking) o [classificazione manuale](#manual-ranking) azioni per incrementare i prodotti tra le categorie.
+1. Imposta l&#39;**intervallo di date**, controlla la configurazione e fai clic su **Salva e pubblica**.
+1. Quando la regola diventa attiva, verifica una categoria senza una regola esplicita e una categoria con la propria regola nella vetrina. Il primo utilizza la regola di categoria predefinita, mentre il secondo utilizza solo la regola specifica per la categoria. Attendi fino a 15 minuti per l’aggiornamento dei risultati memorizzati nella cache.
+
+Ad esempio, utilizza la regola di categoria predefinita per classificare i prodotti in base a **Più visualizzati**, mentre una categoria stagionale utilizza la propria regola per promuovere i prodotti della campagna. La categoria stagionale non riceve anche le azioni di classificazione o merchandising della regola predefinita.
+
+Per aggiornare la regola di categoria predefinita, individuarla nell&#39;area di lavoro e selezionare **Altro** (...) > **Modifica**. Modifica la classificazione, le azioni di merchandising o i dettagli, quindi fai clic su **Salva e pubblica**. Modificate il valore di default esistente anziché crearne un altro. Le regole esistenti specifiche per categoria e il loro comportamento non subiscono modifiche.
 
 ### Creare e gestire regole di soppressione della ricerca {#search-suppression-rules}
 
 Utilizza questo flusso di lavoro per bloccare i termini di ricerca senza modificare la visibilità del prodotto in altre aree della vetrina.
 
 1. Apri **Merchandising** > **Regole di merchandising**.
-1. Seleziona **Tutte le visualizzazioni** o la **Visualizzazione catalogo** specifica in cui è richiesta la restrizione.
+1. Select **Tutte le visualizzazioni** o la **Visualizzazione catalogo** specifica in cui è richiesta la restrizione.
 1. Fare clic su **[!UICONTROL Create rule]**.
 1. Immetti un **Nome** univoco e una **Descrizione** che spieghi la restrizione.
-1. In **[!UICONTROL Rule applies to]**, selezionare **Regola di eliminazione ricerca**.
+1. In **[!UICONTROL Rule type & conditions]**, selezionare **Regola di eliminazione ricerca**.
 1. Configura **La query è**, **La query contiene**, **La query inizia con** o **La query termina con**, come descritto nella scheda **Regola di soppressione della ricerca** precedente.
 1. Completa i [passaggi di pianificazione e pubblicazione](#schedule-publish-search-suppression).
 
@@ -167,14 +196,14 @@ Non è possibile modificare l’ambito di visualizzazione del catalogo dopo la c
 #### Attivare o disattivare una regola di soppressione della ricerca
 
 1. Nell&#39;area di lavoro *Regole di merchandising*, individua la regola e apri **Altro** (...) menu.
-1. Seleziona **Disattiva regola** per interrompere l&#39;applicazione della restrizione di ricerca oppure **Abilita regola** per applicarla in base alle date configurate.
+1. Select **Disabilita regola** per interrompere l&#39;applicazione della restrizione di ricerca oppure **Abilita regola** per applicarla in base alle date configurate.
 1. Conferma lo stato della regola nell’area di lavoro.
 
-La disattivazione di una regola ne mantiene la configurazione. Per modificarne le condizioni o la pianificazione, modifica e pubblica la regola. Per informazioni dettagliate, consulta [Regole di merchandising Workspace](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/workspace).
+La disattivazione di una regola ne mantiene la configurazione. Per modificarne le condizioni o la pianificazione, modifica e pubblica la regola. Per informazioni dettagliate, consulta [Regole di merchandising Workspace](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/workspace).
 
 ### Classificazione intelligente {#intelligent-ranking}
 
-Classificazione intelligente ordina i prodotti utilizzando **segnali comportamentali** e, se applicabile, IA. Si applica a **regole di ricerca**, **regole di ricerca predefinite** e **regole di categoria** (pagine di categorie). Per gli acquirenti **ricerche**, la classificazione pesa anche **rilevanza testuale** per la query; **le pagine di categoria** non utilizzano il testo della query allo stesso modo, l&#39;editor si concentra sulle strategie comportamentali.
+Classificazione intelligente ordina i prodotti utilizzando **segnali comportamentali** e, se applicabile, IA. Si applica a **regole di ricerca**, **regole di ricerca predefinite**, **regole di categoria** e **regola di categoria predefinita** (pagine di categoria). Per gli acquirenti **ricerche**, la classificazione pesa anche **rilevanza testuale** per la query; **le pagine di categoria** non utilizzano il testo della query allo stesso modo, l&#39;editor si concentra sulle strategie comportamentali.
 
 I proprietari dei negozi possono impostare strategie come le seguenti. Le etichette esatte e le finestre temporali corrispondono all’editor di regole e differiscono leggermente per tipo di regola.
 
@@ -187,7 +216,7 @@ I proprietari dei negozi possono impostare strategie come le seguenti. Le etiche
 - **Di tendenza** - Evidenzia la popolarità recente (per la ricerca, le visualizzazioni di pagina nelle ultime 72 ore per gli eventi in background e 24 ore per gli eventi in primo piano).
 - **Nessuno** - Per le ricerche e le inserzioni predefinite, i prodotti sono ordinati per **Rilevanza**. Per **regole categoria**, utilizza l&#39;ordine di merchandising predefinito per la categoria quando non scegli un&#39;altra strategia intelligente.
 
-Seleziona la strategia per la regola. Nel riquadro **[!UICONTROL Test your rule]** sono visualizzati i risultati previsti per le regole orientate alla ricerca; **regole di categoria** utilizzano l&#39;anteprima delle categorie.
+Select la strategia per la regola. Nel riquadro **[!UICONTROL Test your rule]** sono visualizzati i risultati previsti per le regole orientate alla ricerca; **regole di categoria** utilizzano l&#39;anteprima delle categorie.
 
 #### Segnali comportamentali per prodotti e varianti configurabili {#behavioral-signals-variants}
 
@@ -269,7 +298,7 @@ Per migliorare la reperibilità dei prodotti mediante le regole, vedere [regole 
 
 Per informazioni sull&#39;impostazione dei pesi di ricerca:
 
-- Per tutte le distribuzioni di Adobe Commerce, vedi [Risultati ricerca](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/catalog/search/search-results) nella _Guida alla gestione del catalogo_.
+- Per tutte le distribuzioni di Adobe Commerce, vedi [Risultati ricerca](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/catalog/search/search-results) nella _Guida alla gestione del catalogo_.
 - Per le distribuzioni autonome di Adobe Commerce Optimizer, vedere l&#39;[API REST dei metadati](https://developer.adobe.com/commerce/services/reference/rest/#operation/createProductMetadata) nella _Guida per gli sviluppatori di Merchandising Services_.
 
 ### Classificazione manuale {#manual-ranking}
@@ -307,7 +336,7 @@ Quando **[!UICONTROL Hide a product]** è configurato nella **regola di ricerca 
 
 >[!AVAILABILITY]
 >
->Questa funzionalità è in [beta](https://experienceleague.adobe.com/it/docs/commerce-operations/release/beta#attribute-ranking-public-beta).
+>Questa funzionalità è in [beta](https://experienceleague.adobe.com/en/docs/commerce-operations/release/beta#attribute-ranking-public-beta).
 
 **La classificazione degli attributi** applica automaticamente un&#39;azione **[!UICONTROL Boost]**, **[!UICONTROL Bury]** o **[!UICONTROL Hide]** a ogni prodotto che corrisponde a una o più condizioni degli attributi, senza che sia necessario selezionare singoli SKU. La classificazione degli attributi viene visualizzata nell&#39;editor delle regole insieme a [Classificazione intelligente](#intelligent-ranking) e [Classificazione manuale](#manual-ranking) ed è disponibile per le **Regola per tutti i prodotti**, **Regole di ricerca** e **Regole per categorie**. Puoi utilizzarlo per ridimensionare il merchandising in cataloghi di grandi dimensioni, ad esempio per promuovere ogni prodotto di un determinato marchio o per seppellire ogni prodotto in un colore discontinuo.
 
@@ -348,6 +377,8 @@ Una singola regola può avere fino a 25 condizioni di attributo, lo stesso limit
 
 Per le regole di soppressione della ricerca, segui [Pianifica e pubblica una regola di soppressione della ricerca](#schedule-publish-search-suppression). Queste regole non mostrano un’anteprima.
 
+Per la regola di categoria predefinita, segui [Crea e gestisci una regola di categoria predefinita](#default-category-rule), inclusa la verifica sulle pagine delle categorie con e senza una regola specifica.
+
 1. Esaminare i risultati della regola nel riquadro del test.
 1. Se la regola dispone di più query, esegui il test di ciascuna che potrebbe essere interessata dalla regola.
 1. Al termine, fare clic su **Salva e pubblica**.
@@ -362,7 +393,7 @@ Per le regole di soppressione della ricerca, segui [Pianifica e pubblica una reg
 
 ## Modificare, visualizzare ed eliminare le regole {#edit-view-and-delete-rules}
 
-Per aggiornare le proprietà delle regole esistenti, segui queste istruzioni. Non è possibile modificare la vista catalogo (ambito) di una regola dopo averla creata; l&#39;ambito viene impostato al momento della creazione della regola. Vedi [Seleziona visualizzazione catalogo](https://experienceleague.adobe.com/it/docs/commerce/optimizer/merchandising/rules/workspace#select-catalog-view).
+Per aggiornare le proprietà delle regole esistenti, segui queste istruzioni. Non è possibile modificare la vista catalogo (ambito) di una regola dopo averla creata; l&#39;ambito viene impostato al momento della creazione della regola. Vedi [Visualizzazione catalogo Select](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/workspace#select-catalog-view).
 
 ### Modifica regola
 
@@ -441,7 +472,7 @@ Questa opzione consente di visualizzare rapidamente tutti i parametri della rego
 | Campo | Descrizione |
 | --- | --- |
 | Nome | Nome della regola. I nomi delle regole devono essere univoci. |
-| Tipo di regola | **Regola di ricerca predefinita**, **Query** (condizioni di ricerca specifiche), **Regola di soppressione della ricerca** (blocchi query corrispondenti) o **Categoria** (pagine categoria), a seconda di **Regola applicabile a**. |
+| Tipo di regola | **Regola di ricerca predefinita**, **Regola di categoria predefinita** (categorie senza una regola specifica), **Regola di ricerca** (condizioni di ricerca specifiche), **Regola di soppressione della ricerca** (blocchi corrispondenti alle query) o **Regola di categoria** (pagine di categorie selezionate), selezionata in **Tipo e condizioni regola**. |
 | Data di inizio | Data di inizio della regola, se pianificata. |
 | Data di fine | Data di fine della regola, se pianificata. |
 | Descrizione | Breve descrizione della regola. |
