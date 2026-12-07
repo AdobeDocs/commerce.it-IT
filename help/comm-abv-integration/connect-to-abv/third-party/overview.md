@@ -29,7 +29,7 @@ Nell&#39;immagine seguente viene illustrato l&#39;invio di un catalogo di e-comm
 
 Il video seguente illustra l’integrazione tra Adobe Brand Visibility e Adobe Commerce Optimizer utilizzando una vetrina Salesforce Commerce Cloud.
 
->[!VIDEO](https://video.tv.adobe.com/v/3509183)
+>[!VIDEO](https://video.tv.adobe.com/v/3509189?captions=ita)
 
 ## Vantaggi {#benefits}
 
