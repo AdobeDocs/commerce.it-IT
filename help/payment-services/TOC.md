@@ -7,9 +7,9 @@ role: Admin, Leader, User
 feature: Payments, Checkout
 recommendations: noDisplay
 nudge: true
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 57d4cdce5c3daceb540ff184036049512d9c3f58
 workflow-type: tm+mt
-source-wordcount: '121'
+source-wordcount: '127'
 ht-degree: 2%
 ---
 
@@ -24,6 +24,9 @@ ht-degree: 2%
   - [Installa l&#39;estensione  [!DNL Payment Services] &#x200B;](install.md)
   - [Connetti l’istanza](connect.md)
   - [Configurare la sandbox di prova](sandbox.md)
+  - Implementazione di Hyvä {#hyva-implementation}
+    - [Temi Hyvä](hyva-themes.md)
+    - [Pagamento Hyvä](hyva-checkout.md)
   - [Abilita per produzione](production.md)
 - Configura [!DNL Payment Services] {#configure}
   - [Home di [!DNL Payment Services]](payments-home.md)

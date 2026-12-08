@@ -8,6 +8,12 @@ feature: Payments, Checkout, Configuration, Install, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -29,9 +35,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '778'
+source-wordcount: '774'
 ht-degree: 0%
 ---
 # Configurare la sandbox di prova
@@ -52,7 +58,7 @@ Per completare l’onboarding della sandbox:
 
       Se hai creato un account sandbox PayPal durante il processo di onboarding di PayPal sandbox, devi [reimpostare la sandbox di onboarding](#reset-your-sandbox-account) o non puoi verificare l&#39;e-mail.
 
-   1. Selezionare **[!UICONTROL Business]** come tipo di account e fare clic su **[!UICONTROL Create]**.
+   1. Select **[!UICONTROL Business]** come tipo di account e fare clic su **[!UICONTROL Create]**.
    1. Nella sezione _[!UICONTROL Sandbox Accounts]_, fai clic sui tre punti nella colonna&#x200B;_[!UICONTROL Manage accounts]_ per l&#39;account sandbox creato.
    1. Fare clic su **[!UICONTROL View/edit account]**.
 
@@ -91,12 +97,12 @@ Se hai creato un account sandbox di PayPal durante il processo di onboarding di 
 
 Per ripristinare l’account sandbox:
 
-1. Fare clic su **[!UICONTROL Reset sandbox]**. [Crea un account PayPal business sandbox](https://developer.paypal.com/docs/api-basics/sandbox/accounts/#create-a-business-sandbox-account).
+1. Fare clic su **[!UICONTROL Reset sandbox]**. [Crea un account PayPal business sandbox](https://developer.paypal.com/sandbox-testing/accounts#create-a-sandbox-account).
 1. Fare clic su **[!UICONTROL Sandbox onboarding]** e completare il set di passaggi successivo.
 
 ## Abilita numero di telefono del contatto
 
-Il numero di telefono di contatto ti consente di ottenere i numeri di telefono di contatto che PayPal raccoglie dai tuoi clienti. PayPal raccoglie sempre i numeri di telefono di contatto dei titolari dei conti PayPal per aiutarli a confermare le loro identità e a contattarli per risolvere i problemi sui loro conti o per completare i loro processi di evasione. Tuttavia, PayPal scoraggia l&#39;uso dei numeri di telefono di contatto direttamente dal commerciante perché può avere un impatto negativo sulle vendite. Per ulteriori informazioni, consulta la documentazione [PayPal per ottenere i numeri di telefono di contatto](https://www.sandbox.paypal.com/businessmanage/preferences/website).
+Il numero di telefono di contatto ti consente di ottenere i numeri di telefono di contatto che PayPal raccoglie dai tuoi clienti. PayPal raccoglie sempre i numeri di telefono di contatto dei titolari dei conti PayPal per aiutarli a confermare le loro identità e a contattarli per risolvere i problemi sui loro conti o per completare i loro processi di evasione. Tuttavia, PayPal scoraggia l&#39;uso dei numeri di telefono di contatto direttamente dal commerciante perché può avere un impatto negativo sulle vendite. Per ulteriori informazioni, consulta la documentazione [PayPal per ottenere i numeri di telefono di contatto](https://www.sandbox.paypal.com/unifiedsettings/webPreferences).
 
 Questa funzionalità è `off` per impostazione predefinita. Quando lo abiliti, gli amministratori dei negozi possono visualizzare i numeri di telefono quando un cliente completa un flusso di pagamento con marchio all’esterno della pagina di pagamento.
 
@@ -122,7 +128,7 @@ Per configurare il paese dell&#39;acquirente:
 
 1. Imposta **[!UICONTROL Method]** su `Sandbox`.
 
-1. Selezionare il paese desiderato dal menu a discesa **[!UICONTROL Buyer's country]**.
+1. Select il paese desiderato dal menu a discesa **[!UICONTROL Buyer's country]**.
 
 1. Fai clic su **[!UICONTROL Save Config]** per salvare le modifiche.
 

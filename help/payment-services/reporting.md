@@ -1,6 +1,6 @@
 ---
 title: Generazione rapporti
-description: Utilizzare il report  [!DNL Payment Services] Transazioni nell'amministratore per esaminare tassi di autorizzazione, risultati delle transazioni, codici di risposta e tendenze in Adobe Commerce per distribuzioni cloud, locali e SaaS.
+description: Utilizzare il report Transazioni [!DNL Payment Services] nell'amministratore per esaminare i tassi di autorizzazione, i risultati delle transazioni, i codici di risposta e le tendenze in Adobe Commerce per le distribuzioni cloud, locali e SaaS.
 role: User
 level: Intermediate
 exl-id: dd1d80f9-5983-4181-91aa-971522eb56fa
@@ -8,6 +8,12 @@ TQID: https://experienceleague.adobe.com/G4EOSDBdBepDJG0HyuCcQlq3-megOqpOGzSbEEn
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: ba9e5be9-7de1-4f71-a5d2-baead0e425ee
     internal-label: Security
@@ -30,13 +36,11 @@ topic_v2:
     internal-label: Reporting
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: d0d0634283493f61faae94bebb9da1c8bd177e55
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: 1439
+source-wordcount: '1435'
 ht-degree: 0%
-
 ---
-
 # Generazione rapporti
 
 [!DNL Payment Services] per [!DNL Adobe Commerce] e [!DNL Magento Open Source] offre report completi che consentono di ottenere una chiara visualizzazione delle transazioni, degli ordini e dei pagamenti del tuo Negozio.
@@ -91,7 +95,7 @@ Non tutti i metodi di pagamento forniscono la stessa granularità delle informaz
 >
 > Il report delle transazioni non includerà alcuna acquisizione eseguita al di fuori di [!DNL Payment Services].
 
-### Seleziona origine dati
+### Origine dati Select
 
 Nella visualizzazione del report Transazioni è possibile selezionare l&#39;origine dati **[!UICONTROL Live]** o **[!UICONTROL Sandbox]** per la quale si desidera visualizzare i risultati del report.
 
@@ -178,13 +182,13 @@ I rapporti sulle transazioni includono le seguenti informazioni.
 | [!UICONTROL PayPal Transaction ID] | ID transazione fornito dal provider dei pagamenti; contiene solo valori per le transazioni riuscite e un trattino per le transazioni rifiutate. Puoi fare clic su questo ID per accedere alla pagina dei dettagli della transazione PayPal. |
 | [!UICONTROL Customer ID] | ID cliente Commerce di un ordine<br> <br>Per ulteriori informazioni, consulta l&#39;argomento [Informazioni cliente](https://experienceleague.adobe.com/it/docs/commerce-admin/customers/customer-accounts/account-create){target="_blank"}. |
 | [!UICONTROL Transaction Date] | Timestamp data transazione |
-| [!UICONTROL Payment Method] | Tipo di pagamento utilizzato per la transazione con informazioni sul marchio e sul tipo di carta. Consulta [tipi di carta](https://developer.paypal.com/docs/api/orders/v2/#definition-card_type) per ulteriori informazioni; disponibile per le versioni di Payment Services 1.6.0 e successive |
+| [!UICONTROL Payment Method] | Tipo di pagamento utilizzato per la transazione con informazioni sul marchio e sul tipo di carta. Consulta [tipi di carta](https://developer.paypal.com/api/orders/v2/definitions/card_type) per ulteriori informazioni; disponibile per le versioni di Payment Services 1.6.0 e successive |
 | [!UICONTROL Payment Detail] | Fornisce informazioni aggiuntive sul tipo di pagamento utilizzato per la transazione, se disponibili. |
 | [!UICONTROL Card Last Four] | Ultime quattro cifre delle carte di credito o di debito utilizzate per la transazione |
 | [!UICONTROL Result] | Risultato della transazione: *[!UICONTROL OK]* (transazione riuscita), *[!UICONTROL Rejected by Payment Provider]* (rifiutato da PayPal), *[!UICONTROL Rejected by Bank]* (rifiutato dalla banca che ha emesso la carta) |
-| [!UICONTROL Response Code] | Codice di errore che fornisce il motivo del rifiuto del provider di pagamenti o della banca. Vedere l&#39;elenco dei possibili codici di risposta e descrizioni per lo stato [`Rejected by Bank`](https://developer.paypal.com/docs/api/orders/v2/#definition-processor_response) e lo stato [`Rejected by Payment Provider`](https://developer.paypal.com/api/rest/reference/orders/v2/errors/). |
-| [!UICONTROL AVS Code] | Indirizzo: codice del servizio di verifica; informazioni di risposta del processore per le richieste di pagamento. Per ulteriori informazioni, consulta [elenco dei codici e delle descrizioni possibili](https://developer.paypal.com/docs/api/orders/v2/#definition-processor_response). |
-| [!UICONTROL CVV Code] | Codice valore di verifica della carta per le carte di credito e di debito; per ulteriori informazioni, vedere [elenco dei codici e delle descrizioni possibili](https://developer.paypal.com/docs/api/orders/v2/#definition-processor_response). |
+| [!UICONTROL Response Code] | Codice di errore che fornisce il motivo del rifiuto del provider di pagamenti o della banca. Vedere l&#39;elenco dei possibili codici di risposta e descrizioni per lo stato [`Rejected by Bank`](https://developer.paypal.com/api/orders/v2/definitions/processor_response) e lo stato [`Rejected by Payment Provider`](https://developer.paypal.com/api/orders/v2/error-messages). |
+| [!UICONTROL AVS Code] | Indirizzo: codice del servizio di verifica; informazioni di risposta del processore per le richieste di pagamento. Per ulteriori informazioni, consulta [elenco dei codici e delle descrizioni possibili](https://developer.paypal.com/api/orders/v2/definitions/processor_response). |
+| [!UICONTROL CVV Code] | Codice valore di verifica della carta per le carte di credito e di debito; per ulteriori informazioni, vedere [elenco dei codici e delle descrizioni possibili](https://developer.paypal.com/api/orders/v2/definitions/processor_response). |
 | [!UICONTROL Amount] | Importo dell’ordine della transazione |
 | [!UICONTROL Currency] | Valuta utilizzata per l&#39;ordine nella transazione |
 | [!UICONTROL Type] | [Azione di pagamento](../payment-services/production.md#set-payment-services-as-payment-method) per la transazione—`Authorize` o `Authorize and Capture` |

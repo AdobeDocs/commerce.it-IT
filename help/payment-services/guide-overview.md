@@ -9,6 +9,12 @@ recommendations: noCatalog
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -25,9 +31,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '539'
+source-wordcount: '553'
 ht-degree: 1%
 ---
 
@@ -56,6 +62,8 @@ Questa guida tratta i seguenti argomenti:
 Se sei curioso di sapere come [!DNL Payment Services] può trasformare le tue operazioni di e-commerce o se hai bisogno di ulteriori indicazioni tecniche su [!DNL Payment Services] per Adobe Commerce e Magento Open Source, questa guida ti offre una panoramica.
 
 Per una panoramica delle soluzioni di pagamento predefinite, incluse le funzionalità e i vantaggi, inizia con [Vantaggi chiave](introduction.md). Per istruzioni dettagliate sull&#39;implementazione, vai a [Onboarding](onboard.md).
+
+Per gli archivi che utilizzano Hyvä, vedere le istruzioni di installazione per [Temi Hyvä](hyva-themes.md) e [Estrazione Hyvä](hyva-checkout.md).
 
 <table style="table-layout:fixed">
 <tr style="border: 0;">

@@ -7,6 +7,12 @@ badgePaas: label="Solo PaaS" type="Informative" url="https://experienceleague.ad
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -23,9 +29,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '698'
+source-wordcount: '710'
 ht-degree: 0%
 ---
 
@@ -37,7 +43,7 @@ ht-degree: 0%
 
 >[!INFO]
 >
-> Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector).
+> Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector).
 
 * Se *hai già connesso l&#39;istanza*, ottenendo e utilizzando le credenziali API e configurando Commerce Services, puoi passare a [configurare la sandbox di prova](sandbox.md).
 * Se ancora *devi connettere l&#39;istanza*, consulta le informazioni in questo argomento su [come ottenere le credenziali API](#obtain-api-credentials) e [come configurare Commerce Services](#configure-commerce-services).
@@ -90,7 +96,7 @@ Dopo aver ottenuto le credenziali, è possibile configurare il progetto SaaS e S
 
    >[!INFO]
    >
-   > Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector#configuration-faqs).
+   > Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector#configuration-faqs).
 
 ## Endpoint
 

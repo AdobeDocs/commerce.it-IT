@@ -6,6 +6,12 @@ feature: Payments, Checkout, Configuration, Install, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -26,7 +32,7 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '1110'
 ht-degree: 0%
@@ -83,7 +89,7 @@ Payment Services fornisce [**opzioni di pagamento avanzate** (completamente supp
 
    Questa opzione è visibile se non hai ancora completato l&#39;onboarding live per [!DNL Payment Services].
 
-1. Nella finestra modale _Seleziona il tuo paese_, seleziona il paese da cui stai operando.
+1. Nella finestra modale _Select il tuo paese_, seleziona il paese da cui stai operando.
 
    Payment Services offre supporto completo per tutte le opzioni di pagamento attualmente disponibili in [cinque paesi](compatibility.md#compatibility.md#standard-vs-advanced-payment-services-experience). Payment Services fornisce funzionalità di pagamento rapido (un sottoinsieme di opzioni di pagamento) per tutti gli altri paesi rappresentati nell&#39;elenco dei paesi.
 
@@ -166,7 +172,7 @@ Ottieni il tuo [!DNL Payment Services] _ID esercente_:
 
 1. Nella barra laterale _Admin_, passa a **[!UICONTROL Sales]** > **[!UICONTROL Payment Services]**.
 1. Nella visualizzazione Home, fare clic su **[!UICONTROL Settings]**. Per ulteriori informazioni, vedere [Home](payments-home.md).
-1. Seleziona il _ID commerciante_ richiesto e invialo al tuo rappresentante commerciale che configurerà il piano tariffario corretto.
+1. Select il _ID esercente_ richiesto e inviarlo al proprio rappresentante commerciale, che configurerà il piano tariffario corretto.
 
 Per ulteriori informazioni sulle transazioni di pagamento, vedere [Elaborazione di livello 2 e livello 3](levels-card-payment-transactions.md).
 

@@ -7,6 +7,12 @@ redirect_from: https://experienceleague.adobe.com/docs/commerce-merchant-service
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -21,9 +27,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '729'
+source-wordcount: '727'
 ht-degree: 0%
 ---
 # Sicurezza e conformità
@@ -42,7 +48,7 @@ Il settore delle carte di pagamento (Payment Card Industry, PCI) ha stabilito un
 
 Per ulteriori informazioni, vedere [Linee guida per la conformità PCI](https://experienceleague.adobe.com/it/docs/commerce-admin/start/compliance/payments/compliance-pci){target="_blank"}.
 
-Gli esercenti possono completare un [questionario di autovalutazione (SAQ)](https://www.pcisecuritystandards.org/pci_security/completing_self_assessment){target="_blank"}, che è uno strumento di auto-convalida per valutare la sicurezza dei dati dei titolari della carta.
+Gli esercenti possono completare un [questionario di autovalutazione (SAQ)](https://www.pcisecuritystandards.org/merchants/){target="_blank"}, che è uno strumento di auto-convalida per valutare la sicurezza dei dati dei titolari della carta.
 
 ### Campi carta di credito
 
@@ -69,7 +75,7 @@ Gli ordini effettuati per l&#39;acquirente dal personale del commerciante o del 
 >[!MORELIKETHIS]
 >
 > * Per ulteriori informazioni, vedere [3DS nelle impostazioni](configure-admin.md#3ds).
-> * Per ulteriori informazioni sulle carte di credito specifiche per i test 3DS, consulta le [schede di test](https://developer.paypal.com/docs/checkout/advanced/customize/3d-secure/test/) nella documentazione per gli sviluppatori di PayPal.
+> * Per ulteriori informazioni sulle carte di credito specifiche per i test 3DS, consulta le [schede di test](https://developer.paypal.com/v5/expanded/3d-secure/test-scenarios) nella documentazione per gli sviluppatori di PayPal.
 
 ### Vaulting delle carte
 

@@ -8,6 +8,12 @@ feature: Payments, Checkout, Configuration, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -27,9 +33,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '2458'
+source-wordcount: '2455'
 ht-degree: 0%
 ---
 # Opzioni di pagamento
@@ -41,7 +47,7 @@ Con [!DNL Adobe Commerce] e [!DNL Magento Open Source] [!DNL Payment Services], 
 Esistono comportamenti diversi per ogni metodo di pagamento a seconda della posizione in cui sei nel processo di pagamento:
 
 * Pagina prodotto: la pagina di prodotto di un elemento
-* Mini carrello: disponibile facendo clic sull&#39;icona del carrello quando un prodotto è stato aggiunto ai carrelli
+* Mini carrello: disponibile facendo clic sull&#39;icona del carrello quando un prodotto è stato aggiunto al carrello
 * Carrello acquisti: disponibile facendo clic su _Visualizza e modifica carrello_ dal mini-carrello
 * Vista Pagamento—Disponibile quando fai clic su _Procedi al pagamento_ dal mini-carrello o dal carrello
 
@@ -61,7 +67,7 @@ Per informazioni sul completamento dell&#39;onboarding avanzato e standard, cons
 
 ## [!UICONTROL Credit Card Fields]
 
-[!UICONTROL Credit Card Fields] fornisce un pagamento semplice e sicuro per i metodi di pagamento con carta di credito o con carta di debito. Quando un acquirente effettua il check-out utilizzando i campi della carta di credito, inserisce il proprio nome, l’indirizzo di fatturazione e le informazioni sulla carta di credito o di debito per effettuare l’ordine. Le informazioni sui clienti vengono utilizzate in modo sicuro durante la sessione di acquisto per guidarli all’interno del flusso di pagamento.
+[!UICONTROL Credit Card Fields] fornisce un pagamento semplice e sicuro per i metodi di pagamento con carta di credito o con carta di debito. Quando un acquirente effettua il check-out utilizzando i campi della carta di credito, inserisce il proprio nome, l’indirizzo di fatturazione e le informazioni sulla carta di credito o di debito per effettuare l’ordine. Le informazioni sui clienti vengono utilizzate in modo sicuro durante la sessione di acquisto per guidarli senza problemi attraverso il flusso di pagamento.
 
 ![Campi carta di credito nell&#39;estrazione](assets/credit-card-fields.png){width="500" zoomable="yes"}
 
@@ -71,11 +77,15 @@ Per informazioni sul completamento dell&#39;onboarding avanzato e standard, cons
 
 [!DNL Fastlane] offre un metodo di pagamento online veloce, sicuro e senza problemi. Durante un **pagamento per gli ospiti**, puoi memorizzare in modo sicuro la tua carta e i dettagli di spedizione per acquisti ancora più veloci in futuro.
 
+>[!NOTE]
+>
+> I moduli di compatibilità [Temi Hyvä](hyva-themes.md#availability-and-limitations) o [Pagamento Hyvä](hyva-checkout.md#availability-and-limitations) non supportano Fastlane.
+
 * **Accesso immediato per gli acquirenti verificati**: riconosce milioni di clienti fidelizzati e consente pagamenti senza soluzione di continuità in pochi secondi.
 * **Aumenta i ricavi**: migliora i tassi di conversione e autorizzazione con un numero maggiore di acquisti completati.
-* **Accelera l&#39;estrazione**: riduci l&#39;attrito con un&#39;esperienza di accesso sicura e senza password.
+* **Accelera l&#39;estrazione**: semplifica il processo di estrazione con un&#39;esperienza di accesso sicura e senza password.
 
-Quando [!DNL Fastlane] è abilitato, l&#39;opzione [!UICONTROL Credit Card Fields] è disabilitata per impostazione predefinita.
+Quando [!DNL Fastlane] è abilitato, per impostazione predefinita il sistema disabilita l&#39;opzione [!UICONTROL Credit Card Fields].
 
 >[!NOTE]
 >
@@ -100,7 +110,9 @@ I clienti possono **applicare o rimuovere il codice** di una regola del prezzo d
 
 >[!NOTE]
 >
-> Il certificato di verifica del dominio Apple Pay è già incluso nel codice [!DNL Payment Services]. Verificare che il percorso `/.well-known/apple-developer-merchantid-domain-association` restituisca un codice di risposta 200. Consulta la [documentazione per gli sviluppatori di PayPal sull&#39;integrazione con Apple Pay](https://developer.paypal.com/docs/checkout/apm/apple-pay/#download-and-host-sandbox-domain-association-file) per ulteriori informazioni sul certificato **Verifica del dominio Apple Pay**.
+> Il certificato di verifica del dominio Apple Pay è già incluso nel codice [!DNL Payment Services]. Verificare che il percorso `/.well-known/apple-developer-merchantid-domain-association` restituisca un codice di risposta 200. Consulta la [documentazione per gli sviluppatori di PayPal per l&#39;integrazione con Apple Pay](https://developer.paypal.com/v5/apple-pay/integrate#download-and-host-sandbox-domain-association-file).
+
+per ulteriori informazioni sul certificato **Apple Pay Domain verification**.
 
 Per ulteriori informazioni, vedere [Impostazioni](configure-admin.md#apple-pay).
 
@@ -122,7 +134,7 @@ Per ulteriori informazioni, vedere [Impostazioni](configure-admin.md#apple-pay).
 
 Integrando [!DNL Google Pay] nell&#39;esperienza di pagamento, gli esercenti possono raccogliere le informazioni salvate relative al pagamento, ai contatti e alla spedizione dall&#39;account Google dell&#39;acquirente, offrendo un&#39;operazione di pagamento semplice e conveniente tra i browser e le app supportate.
 
-[!DNL Google Pay] è disponibile solo in alcuni paesi o aree geografiche e su alcuni dispositivi. Per ulteriori informazioni, consulta la [[!DNL Google Pay] documentazione](https://developer.paypal.com/docs/checkout/apm/google-pay/#link-googlepayintegration).
+[!DNL Google Pay] è disponibile solo in alcuni paesi o aree geografiche e su alcuni dispositivi. Per ulteriori informazioni, consulta la [[!DNL Google Pay] documentazione](https://developer.paypal.com/v5/google-pay/integrate#link-googlepayintegration).
 
 ![Pulsante Google Pay nell&#39;estrazione](assets/google-pay-button.png){width="500" zoomable="yes"}
 
@@ -153,25 +165,25 @@ L&#39;estrazione di [!DNL Google Pay] **express** può mostrare **metodi di sped
 
 ### [!DNL PayPal Payment Buttons]
 
-[!DNL PayPal payment buttons], che utilizza PayPal per completare un acquisto, memorizza l&#39;indirizzo di spedizione, gli indirizzi di fatturazione e i dettagli del pagamento del cliente per un uso successivo. Gli acquirenti possono utilizzare qualsiasi metodo di pagamento precedentemente memorizzato o offerto da PayPal.
+Con [!DNL PayPal payment buttons], gli acquirenti possono effettuare il check-out utilizzando un metodo di pagamento salvato o un&#39;altra opzione offerta da PayPal. PayPal può salvare i propri indirizzi di spedizione e fatturazione e i dettagli di pagamento per gli acquisti futuri.
 
 ![Pulsante PayPal](assets/paypal-button.png){width="350" zoomable="yes"}
 
 È possibile configurare [!UICONTROL PayPal payment buttons] nella configurazione dell&#39;archivio o nella home di [!DNL Payment Services].
 
-Scopri la disponibilità dei metodi di pagamento per paese nella [documentazione sui metodi di pagamento](https://developer.paypal.com/docs/checkout/payment-methods/) di PayPal.
+Scopri la disponibilità dei metodi di pagamento per paese nella [documentazione sui metodi di pagamento](https://developer.paypal.com/payment-methods) di PayPal.
 
 #### Pulsante [!DNL PayPal]
 
-I clienti possono effettuare il check-out con facilità e sicurezza utilizzando il pulsante PayPal.
+I clienti possono utilizzare il pulsante PayPal per effettuare il check-out in tutta tranquillità
 
 Il pulsante [!DNL PayPal] è visibile dalla pagina del prodotto, dal mini-carrello, dal carrello e dalle visualizzazioni per il pagamento.
 
 #### Pagina di revisione PayPal Express
 
-In [!DNL Payment Services] 2.17.0 o versione successiva, i commercianti possono configurare una pagina di revisione opzionale per il pagamento PayPal Express. Questa pagina è separata dal modale di pagamento PayPal e consente agli acquirenti di rivedere il totale dell&#39;ordine finale e i termini e le condizioni applicabili prima di effettuare un ordine.
+In [!DNL Payment Services] 2.17.0 o versione successiva, i commercianti possono configurare una pagina di revisione opzionale per PayPal Express Checkout. Questa pagina è separata dal modale di pagamento PayPal e consente agli acquirenti di rivedere il totale dell&#39;ordine finale e i termini e le condizioni applicabili prima di effettuare un ordine.
 
-Utilizza **[!UICONTROL Skip Review]** nella [configurazione dei pulsanti di pagamento PayPal](configure-admin.md#paypal-payment-buttons) per controllare questo passaggio:
+Per controllare questo passaggio, usa **[!UICONTROL Skip Review]** nella [configurazione dei pulsanti di pagamento PayPal](configure-admin.md#paypal-payment-buttons):
 
 * `No` - L&#39;acquirente ritorna alla pagina di revisione dell&#39;esercente dopo aver completato il modale di pagamento PayPal e conferma l&#39;ordine prima di effettuarlo.
 * `Yes` - La pagina di revisione del commerciante è stata saltata.
@@ -180,9 +192,7 @@ L&#39;impostazione della pagina di revisione non sostituisce la responsabilità 
 
 #### Pulsante [!DNL Venmo]
 
-I clienti possono estrarre utilizzando il pulsante [Venmo](https://venmo.com/).
-
-Il pulsante [!DNL Venmo] è visibile dalla pagina del prodotto, dal mini-carrello, dal carrello e dalle visualizzazioni per il pagamento.
+I clienti possono effettuare il check-out utilizzando il pulsante [Venmo](https://venmo.com/), che è visibile dalla pagina del prodotto, dal mini-carrello, dal carrello e dalle viste di pagamento.
 
 #### Pulsante di addebito o carta di credito PayPal
 
@@ -198,7 +208,7 @@ Offri ai tuoi clienti pagamenti a breve termine senza interessi e altre opzioni 
 
 Il pulsante [!DNL Pay Later] è visibile dalla pagina del prodotto, dal mini-carrello, dal carrello e dalle visualizzazioni per il pagamento.
 
-Consulta le informazioni sulle [offerte Pay Later](https://developer.paypal.com/docs/checkout/pay-later/us/) nella documentazione per gli sviluppatori di PayPal. Utilizza il menu a discesa **Paese** per selezionare un&#39;area di interesse.
+Consulta le informazioni sulle [offerte Pay Later](https://developer.paypal.com/pay-later/overview#us) nella documentazione per gli sviluppatori di PayPal. Utilizza il menu a discesa **Paese** per selezionare un&#39;area di interesse.
 
 Scopri come disabilitare o abilitare i messaggi [!DNL Pay Later] aggiornando la configurazione di [Impostazioni](configure-admin.md#paypal-payment-buttons).
 
@@ -210,9 +220,9 @@ Scopri come disabilitare o abilitare i messaggi [!DNL Pay Later] aggiornando la 
 
 ### Callback di spedizione lato server per i pulsanti di pagamento PayPal
 
-I metodi di pagamento PayPal, PayLater e Venmo utilizzano un [callback di spedizione lato server](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/) che consente a PayPal di comunicare direttamente con l&#39;istanza Commerce per recuperare le opzioni di spedizione e calcolare i totali in tempo reale.
+I metodi di pagamento PayPal, PayLater e Venmo utilizzano un [callback di spedizione lato server](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module) che consente a PayPal di comunicare direttamente con l&#39;istanza Commerce per recuperare le opzioni di spedizione e calcolare i totali in tempo reale.
 
-Poiché le spese e le tasse di spedizione vengono calcolate dinamicamente tramite callback, l&#39;acquirente visualizza le opzioni di spedizione aggiornate e i totali direttamente nel modale di pagamento PayPal o Venmo. Per il pagamento tramite PayPal Express, la [pagina di revisione dell&#39;esercente](#paypal-express-review-page) opzionale è un passaggio separato dopo il pagamento tramite PayPal, controllato da **[!UICONTROL Skip Review]**.
+Poiché le spese e le tasse di spedizione vengono calcolate dinamicamente tramite callback, l&#39;acquirente visualizza le opzioni di spedizione aggiornate e i totali direttamente nel modale di pagamento PayPal o Venmo. Per PayPal Express Checkout, la [pagina di revisione dell&#39;esercente](#paypal-express-review-page) facoltativa è un passaggio separato dopo il modale di pagamento PayPal, controllato da **[!UICONTROL Skip Review]**.
 
 >[!NOTE]
 >
@@ -224,7 +234,7 @@ Per attivare rapidamente la modalità di produzione del tuo Negozio, puoi config
 
 Questo consente di:
 
-* Fornisci diverse opzioni di pagamento per i tuoi clienti, tra cui i pulsanti di pagamento Venmo e PayPal, con la possibilità di disattivare i campi della carta ospitata PayPal e utilizzare un provider di carta di credito esistente.
+* Fornisci varie opzioni di pagamento, tra cui i pulsanti Venmo e PayPal, con l&#39;opzione di disabilitare i campi della carta ospitata PayPal e utilizzare un provider di carta di credito esistente.
 * Utilizza il provider di carte di credito esistente per i pagamenti con carta di credito, utilizzando anche le altre opzioni di pagamento di PayPal.
 * Utilizza i pulsanti di pagamento di PayPal nelle aree in cui PayPal non supporta le carte di credito come opzione di pagamento.
 
@@ -276,28 +286,28 @@ Per abilitare i pulsanti di pagamento rapido, configura singolarmente ogni metod
 
 >[!NOTE]
 >
->La disponibilità del metodo di pagamento dipende dall&#39;ubicazione dell&#39;acquirente. Per il test della sandbox, utilizza la configurazione [Paese dell&#39;acquirente](sandbox.md#buyers-country) per simulare diverse aree geografiche. Ad esempio, Venmo è disponibile solo negli Stati Uniti. Pay Later (Paga più tardi) è disponibile negli Stati Uniti e nel Regno Unito.
+>La disponibilità del metodo di pagamento dipende dall&#39;ubicazione dell&#39;acquirente. Per simulare diverse aree geografiche per il test sandbox, utilizza la configurazione [Paese dell&#39;acquirente](sandbox.md#buyers-country). Ad esempio, Venmo è disponibile solo negli Stati Uniti. Pay Later (Paga più tardi) è disponibile negli Stati Uniti e nel Regno Unito.
 
 ## Opzioni di pagamento
 
-Con [!DNL Payment Services] puoi configurare l&#39;esperienza di pagamento per Adobe Commerce in base alle preferenze e ai comportamenti degli acquirenti. Caratteristiche quali il vaulting con carta di credito [1&rbrace; e lo svuotamento automatico dell&#39;ordine garantiscono ai clienti una transazione semplice e senza problemi.](vaulting.md)
+Per trovare la modalità di pagamento preferita dai tuoi acquirenti, configura l&#39;esperienza di pagamento di Adobe Commerce con [!DNL Payment Services]. Caratteristiche quali il vaulting con carta di credito [1&rbrace; e lo svuotamento automatico dell&#39;ordine garantiscono ai clienti una transazione semplice e senza problemi.](vaulting.md)
 
 Con Adobe Commerce e Magento Open Source [!DNL Payment Services], sono disponibili più esperienze di pagamento. Esistono comportamenti diversi per ogni metodo di pagamento a seconda della posizione in cui sei nel processo di pagamento:
 
-* Pagina prodotto: la pagina di prodotto di un articolo
+* Pagina prodotto: la pagina di prodotto di un elemento
 
-* Mini carrello: disponibile facendo clic sull&#39;icona del carrello quando un prodotto è stato aggiunto ai carrelli
+* Mini carrello: disponibile facendo clic sull&#39;icona del carrello quando un prodotto è stato aggiunto al carrello
 
 * Carrello acquisti: disponibile facendo clic su Visualizza e modifica il carrello dal mini-carrello
 
-* Vista di checkout: disponibile facendo clic su Procedi al checkout dal mini-carrello o dal carrello acquisti
+* Vista Pagamento: disponibile facendo clic su Procedi al pagamento dal mini-carrello o dal carrello
 
 ### Ricalcolo ordine
 
-Quando un cliente accede al flusso di pagamento PayPal dal mini-carrello, dal carrello o dalla pagina del prodotto, può controllare l&#39;indirizzo di spedizione selezionato nel modale di pagamento PayPal. Dopo che il cliente ha selezionato il metodo di spedizione, l&#39;importo dell&#39;ordine viene ricalcolato e il cliente può visualizzare le spese di spedizione e le imposte. Per il pagamento PayPal Express, la [pagina di revisione dell&#39;esercente](#paypal-express-review-page) opzionale consente al cliente di esaminare il totale finale e i termini e le condizioni applicabili prima di effettuare l&#39;ordine.
+Quando un cliente accede al flusso di pagamento PayPal dal mini-carrello, dal carrello o dalla pagina del prodotto, può controllare l&#39;indirizzo di spedizione selezionato nel modale di pagamento PayPal. Dopo che il cliente ha selezionato il metodo di spedizione, l&#39;importo dell&#39;ordine viene ricalcolato e il cliente può visualizzare le spese di spedizione e le imposte. Per PayPal Express Checkout, la [pagina di revisione dell&#39;esercente](#paypal-express-review-page) opzionale consente al cliente di esaminare il totale finale e i termini e le condizioni applicabili prima di effettuare l&#39;ordine.
 
 Quando un cliente accede al flusso di pagamento dalla pagina di pagamento, il sistema è già a conoscenza dell&#39;indirizzo di spedizione e dell&#39;importo calcolato finale e i totali sono rappresentati in modo appropriato.
 
 Le esenzioni fiscali, le spese di spedizione e l&#39;IVA possono variare notevolmente da un&#39;ubicazione all&#39;altra. Dopo che [!DNL Payment Services] ha ricevuto l&#39;indirizzo e la tariffa di spedizione, ricalcola rapidamente tutti i costi applicabili e li visualizza in modo appropriato durante le ultime fasi del pagamento.
 
-Scopri la disponibilità dei metodi di pagamento per paese nella documentazione relativa ai metodi di pagamento di [PayPal](https://developer.paypal.com/docs/checkout/payment-methods/){target=_blank}.
+Scopri la disponibilità dei metodi di pagamento per paese nella documentazione relativa ai metodi di pagamento di [PayPal](https://developer.paypal.com/payment-methods){target=_blank}.

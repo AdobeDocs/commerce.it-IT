@@ -9,6 +9,12 @@ TQID: 'https://experienceleague.adobe.com/0jiNXLUWzekxm4ajhgs0VLUCmVDMdn6OE1m07T
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: c1256247-af4b-46d8-9dca-0c654ecfa157
     internal-label: Order Management System
@@ -31,16 +37,16 @@ level_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '338'
+source-wordcount: '323'
 ht-degree: 0%
 ---
 # Introduzione a [!DNL Payment Services]
 
 [!DNL Payment Services] per Adobe Commerce e Magento Open Source è la tua soluzione self-service completa, che include test sandbox e una configurazione semplice, per fornire un&#39;elaborazione dei pagamenti solida e sicura per i siti Web Commerce.
 
-Sia che si tratti di una piccola azienda, di un concorrente del mercato di fascia media o di una grande azienda, questa soluzione di pagamento consente di ridurre il sovraccarico operativo, aumentare le entrate e fornire strumenti utili per migliorare l&#39;intera esperienza dell&#39;acquirente. [!DNL Payment Services] è disponibile come strumento predefinito con [!DNL Adobe Commerce] dalla versione 2.4.7.
+Questa soluzione consente alle aziende di tutte le dimensioni di ridurre i costi operativi, aumentare i ricavi e migliorare l&#39;esperienza di acquisto. [!DNL Payment Services] è disponibile preinstallato con [!DNL Adobe Commerce] 2.4.7 e versioni successive.
 
 >[!BEGINSHADEBOX]
 
@@ -60,15 +66,17 @@ Servizi di pagamento:
 
 ## Funzioni
 
-La richiesta di un&#39;esperienza Commerce di qualità è elevata e un processo di pagamenti integrato è fondamentale per il suo conseguimento. [!DNL Payment Services] è il tuo punto di riferimento per il pagamento online, che copre tutte le operazioni, dalla liquidazione e dai rimborsi al pagamento. Fornisce potenti strumenti per fornire l&#39;insight e il controllo necessari per creare il percorso migliore per i tuoi acquirenti.
+La richiesta di un&#39;esperienza Commerce di qualità è elevata e un processo di pagamenti integrato è fondamentale per il suo conseguimento. [!DNL Payment Services] è la soluzione completa per il pagamento online, che copre tutte le operazioni, dalla liquidazione e i rimborsi al pagamento. Fornisce potenti strumenti per fornire l&#39;insight e il controllo necessari per creare il percorso migliore per i tuoi acquirenti.
 
 [!DNL Payment Services] offerte:
 
-1. **[Opzioni di pagamento](payments-options.md)**—Più opzioni di pagamento, come i campi della carta di debito e della carta di credito, i portafogli digitali e i prodotti e servizi PayPal per personalizzare i metodi disponibili per i clienti del tuo Negozio (o multistore).
+1. **[Opzioni di pagamento](payments-options.md)**—Più opzioni di pagamento, tra cui carte di debito e di credito, portafogli digitali e PayPal, per personalizzare i metodi di pagamento disponibili per i tuoi clienti.
 
 1. **Esperienza di pagamento efficiente**: elimina le barriere che ostacolano un pagamento rapido e semplice e crea clienti fedeli con [vaulting delle schede](vaulting.md).
 
 1. **Flussi di pagamento personalizzati**—Offrire opzioni di pagamento in varie fasi del percorso commerce per ridurre l&#39;attrito durante il processo di acquisto e aumentare i tassi di conversione.
+
+1. **Compatibilità Hyvä**. Utilizzare [!DNL Payment Services] con [Temi Hyvä](hyva-themes.md) e [Estrazione Hyvä](hyva-checkout.md) tramite moduli di compatibilità dedicati.
 
 1. **[Compatibilità headless con GraphQL](https://developer.adobe.com/commerce/webapi/graphql/payment-services-extension/)**: i commercianti dispongono di alternative alle API Web REST e SOAP per lo sviluppo front-end.
 
@@ -76,4 +84,4 @@ La richiesta di un&#39;esperienza Commerce di qualità è elevata e un processo 
 
 >[!NOTE]
 >
-> Alcune delle funzioni qui menzionate potrebbero non essere ancora disponibili sul tuo mercato. Per ulteriori informazioni, vedere [Compatibilità](compatibility.md#standard-vs-advanced-payment-services-experience).
+> Alcune funzioni qui menzionate potrebbero non essere ancora disponibili sul tuo mercato. Per ulteriori informazioni, vedere [Compatibilità](compatibility.md#standard-vs-advanced-payment-services-experience).
