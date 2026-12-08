@@ -40,9 +40,9 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: b26c1c90a5d88f2a321d5ada807e8f44a0f64342
+source-git-commit: 27d636e0b82e34475daeddaf79838d2c74312dfd
 workflow-type: tm+mt
-source-wordcount: '3788'
+source-wordcount: '3813'
 ht-degree: 0%
 ---
 # Note sulla versione [!DNL SaaS Data Export Extension]
@@ -60,6 +60,12 @@ Gli aggiornamenti includono:
 >L&#39;estensione [!DNL SaaS data export] è una raccolta di moduli installati automaticamente con [!DNL Live Search], [!DNL Product Recommendations] e [!DNL Catalog Service]. È possibile controllare la versione installata nel sistema utilizzando [!DNL Composer]. In alcuni casi, potrebbe essere utile aggiornare l’estensione di esportazione dei dati sul sistema per rilevare correzioni o nuove funzionalità senza aggiornare la versione del servizio Commerce.
 
 ## Versioni del 2026 {#release-notes-2026}
+
+### Versione 103.6.2
+
+_4 dicembre 2026_
+
+![Correzione](../assets/fix.svg) **È stata migliorata la convalida degli URL per le richieste API.** Questa correzione riduce il rischio di esposizione delle credenziali a destinazioni non desiderate. <!--MDEE-1495-->
 
 ### Versione 103.6.1
 

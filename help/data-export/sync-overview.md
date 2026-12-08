@@ -1,6 +1,6 @@
 ---
 title: Sincronizzare i dati con l’esportazione di dati SaaS
-description: Scopri in che modo  [!DNL SaaS Data Export] raccoglie e sincronizza i dati tra le istanze di Adobe Commerce e i servizi Commerce connessi.
+description: Scopri in che modo [!DNL SaaS Data Export] raccoglie e sincronizza i dati tra le istanze di Adobe Commerce e i servizi Commerce connessi.
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 exl-id: 2ca7c92a-fb52-4055-ae16-11e99b38d161
@@ -37,11 +37,9 @@ topic_v2:
     internal-label: Data management
 source-git-commit: c09c161ca293b14918bd1ea3248978c12190584c
 workflow-type: tm+mt
-source-wordcount: 921
+source-wordcount: '922'
 ht-degree: 0%
-
 ---
-
 # Sincronizzare i dati con l’esportazione di dati SaaS
 
 Quando si installa un servizio [!DNL Adobe Commerce] che richiede l&#39;esportazione di dati come Catalog Service, Live Search o Product Recommendations, viene installata una raccolta di moduli SaaS per l&#39;esportazione di dati per gestire il processo di raccolta e sincronizzazione dei dati.
@@ -54,7 +52,7 @@ Il diagramma seguente mostra il flusso di esportazione dei dati SaaS.
 
 Quando i dati del catalogo cambiano in [!DNL Adobe Commerce], la sincronizzazione si sposta attraverso queste fasi.
 
-1. **Rilevamento modifiche entità** - Il sistema Mview di Magento rileva le modifiche delle righe nelle tabelle del database sottoscritte (ad esempio, `catalog_product_entity`) e scrive le voci in una tabella changelog.
+1. **Rilevamento modifiche entità** - Il sistema Mview di Magento rileva le modifiche alle righe nelle tabelle del database sottoscritte (ad esempio, `catalog_product_entity`) e scrive le voci in una tabella changelog.
 1. **Indicizzazione feed** - L&#39;indicizzatore del feed legge il registro delle modifiche, carica i dati delle entità dalle tabelle di origine e assembla gli elementi del feed.
 1. **Raccolta e trasformazione dei dati** - I provider registrati nello schema di feed [`et_schema.xml`](extensibility-and-customizations.md#feed-schema-overview) raccolgono i dati del campo.
 1. **Deduplicazione hash** - Viene calcolato un hash di contenuto per ogni elemento del feed. Gli elementi il cui hash non è stato modificato dopo l’ultima esportazione vengono ignorati, pertanto vengono trasmessi solo i dati modificati.

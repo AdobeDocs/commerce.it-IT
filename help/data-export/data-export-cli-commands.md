@@ -26,9 +26,9 @@ role_v2:
 topic_v2:
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: a473907b3ccb585c862f395021501b5215b7be8d
+source-git-commit: 69371fbfb89e5ac26d4d75275df4ec5fb511b828
 workflow-type: tm+mt
-source-wordcount: '754'
+source-wordcount: '833'
 ht-degree: 0%
 ---
 # Sincronizzare i feed utilizzando Commerce CLI
@@ -151,6 +151,12 @@ bin/magento saas:resync --feed products --cleanup-feed
 ## `--continue-resync`
 
 Riprende un&#39;operazione di risincronizzazione interrotta. Supportato solo per `products`, `productAttributes` e `productOverrides` feed.
+
+Il comando non dispone di un punto di controllo. Continua dopo l’ID entità più alto già presente nella tabella di feed, quindi è affidabile solo in un caso limitato.
+
+>[!WARNING]
+>
+>Questa opzione è destinata alla risincronizzazione iniziale, quando non si verificano aggiornamenti di entità in background (ad esempio, tramite processi cron). Alla tabella dei feed viene aggiunta un’entità aggiornata con un ID superiore e il comando ignora tutte le entità non sincronizzate sotto tale ID. In altri casi, eseguire di nuovo la risincronizzazione completa.
 
 **Esempio:**
 
