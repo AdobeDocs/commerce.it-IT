@@ -19,9 +19,9 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: 127067a1ef47c7d9e51c5792e03b568dd818fe8e
+source-git-commit: 95022b175b70240714e2fee79f08c149907beabf
 workflow-type: tm+mt
-source-wordcount: '2361'
+source-wordcount: '2389'
 ht-degree: 0%
 ---
 # Configurazione di Live Search
@@ -37,6 +37,8 @@ Per garantire che ogni area funzionale nell’area di lavoro contenga i dati cor
 1. Luma: la raccolta dati è disponibile per impostazione predefinita.
 1. Headless: la raccolta dei dati deve essere configurata manualmente, a seconda dell’implementazione in vetrina.
 
+Per un&#39;introduzione alle risorse per sviluppatori collegate, vedi [Guida agli eventi Adobe Commerce Storefront](./developer-documentation.md) nella documentazione di Adobe Developer. Questa guida descrive gli eventi della vetrina, la raccolta di eventi e la configurazione.
+
 Per ulteriori informazioni sugli eventi richiesti da aggiungere per una vetrina headless, consulta la seguente documentazione:
 
 - [Eventi richiesti](https://developer.adobe.com/commerce/services/shared-services/storefront-events/#live-search) per il dashboard di Live Search.
@@ -45,11 +47,11 @@ Per ulteriori informazioni sugli eventi richiesti da aggiungere per una vetrina 
 
 ### Clienti del settore sanitario
 
-Se sei un cliente del settore sanitario e hai installato l&#39;estensione [HIPAA Data Services](../data-connection/hipaa-readiness.md#installation), che fa parte dell&#39;estensione [Data Connection](../data-connection/overview.md), [!DNL Live Search] non acquisisce più i dati dell&#39;evento storefront. Questo perché i dati dell’evento storefront vengono generati lato client. Per continuare l&#39;acquisizione e l&#39;invio di dati evento vetrina, riattivare la raccolta eventi per [!DNL Live Search]. Per ulteriori informazioni, vedere [configurazione generale](https://experienceleague.adobe.com/it/docs/commerce-admin/config/general/general#data-services).
+Se sei un cliente del settore sanitario e hai installato l&#39;estensione [HIPAA Data Services](../data-connection/hipaa-readiness.md#installation), che fa parte dell&#39;estensione [Data Connection](../data-connection/overview.md), [!DNL Live Search] non acquisisce più i dati dell&#39;evento storefront. Questo perché i dati dell’evento storefront vengono generati lato client. Per continuare l&#39;acquisizione e l&#39;invio di dati evento vetrina, riattivare la raccolta eventi per [!DNL Live Search]. Per ulteriori informazioni, vedere [configurazione generale](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/general#data-services).
 
 ## Impostare l&#39;ambito
 
-Inizialmente l&#39;[ambito](https://experienceleague.adobe.com/it/docs/commerce-admin/start/setup/websites-stores-views#scope-settings) di tutte le impostazioni [!DNL Live Search] è impostato su `Default Store View`. Se l&#39;installazione di [!DNL Commerce] include più visualizzazioni dello store, impostare **Ambito** sulla [visualizzazione dello store](https://experienceleague.adobe.com/it/docs/commerce-admin/start/setup/websites-stores-views) in cui si applicano le impostazioni del facet.
+Inizialmente l&#39;[ambito](https://experienceleague.adobe.com/en/docs/commerce-admin/start/setup/websites-stores-views#scope-settings) di tutte le impostazioni [!DNL Live Search] è impostato su `Default Store View`. Se l&#39;installazione di [!DNL Commerce] include più visualizzazioni dello store, impostare **Ambito** sulla [visualizzazione dello store](https://experienceleague.adobe.com/en/docs/commerce-admin/start/setup/websites-stores-views) in cui si applicano le impostazioni del facet.
 
 ## Opzioni menu
 
@@ -65,15 +67,15 @@ Inizialmente l&#39;[ambito](https://experienceleague.adobe.com/it/docs/commerce-
 
 ## Imposta attributi come ricercabili
 
-Per produrre risultati con targeting elevato, controlla il set di attributi di prodotto [ricercabili](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/product-attributes) (`searchable=true`). Per garantire la rilevanza, rendi gli attributi ricercabili solo se contengono contenuto con un significato chiaro e conciso. Evitare di utilizzare attributi contenenti testo meno preciso e lungo, ad esempio `description`, che, sebbene abilitati per impostazione predefinita per la ricerca, possono ridurre la precisione dei risultati della ricerca. Ad esempio, se una persona cerca &quot;pantaloncini corti&quot; e ci sono camicie con una descrizione che include il termine &quot;maniche corte&quot;, le camicie appaiono nei risultati della ricerca.
+Per produrre risultati con targeting elevato, controlla il set di attributi di prodotto [ricercabili](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/product-attributes) (`searchable=true`). Per garantire la rilevanza, rendi gli attributi ricercabili solo se contengono contenuto con un significato chiaro e conciso. Evitare di utilizzare attributi contenenti testo meno preciso e lungo, ad esempio `description`, che, sebbene abilitati per impostazione predefinita per la ricerca, possono ridurre la precisione dei risultati della ricerca. Ad esempio, se una persona cerca &quot;pantaloncini corti&quot; e ci sono camicie con una descrizione che include il termine &quot;maniche corte&quot;, le camicie appaiono nei risultati della ricerca.
 
 La procedura seguente illustra come consentire la ricerca di attributi:
 
 1. In Amministrazione, vai a **Archivi** > *Attributo* > **Prodotto**.
-1. Selezionare l&#39;attributo che si desidera rendere ricercabile, ad esempio `color`.
-1. Selezionare **Proprietà storefront** e impostare **Usa nella ricerca** su `yes`.
+1. Select l&#39;attributo che si desidera rendere ricercabile, ad esempio `color`.
+1. Proprietà Select **Storefront** e **Utilizzo nella ricerca** impostato su `yes`.
 
-[!DNL Live Search] rispetta anche il [peso](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/catalog/search/search-results#weighted-search) di un attributo di prodotto, come impostato in Adobe Commerce. Gli attributi con un peso maggiore appaiono più elevati nei risultati di ricerca.
+[!DNL Live Search] rispetta anche il [peso](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/catalog/search/search-results#weighted-search) di un attributo di prodotto, come impostato in Adobe Commerce. Gli attributi con un peso maggiore appaiono più elevati nei risultati di ricerca.
 
 È sempre possibile cercare i seguenti attributi:
 
@@ -132,9 +134,9 @@ Queste nuove condizioni migliorano il meccanismo di filtro delle query di ricerc
 
 #### Implementazione
 
-1. Per rendere ricercabile un attributo di prodotto, vai all&#39;amministratore e [imposta un attributo di prodotto](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/product-attributes-add#step-5-describe-the-storefront-properties).
+1. Per rendere ricercabile un attributo di prodotto, vai all&#39;amministratore e [imposta un attributo di prodotto](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/product-attributes-add#step-5-describe-the-storefront-properties).
 
-   Vedi l&#39;elenco degli [attributi](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/attributes-input-types) ricercabili.
+   Vedi l&#39;elenco degli [attributi](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/attributes-input-types) ricercabili.
 
 1. Specificare la funzionalità di ricerca per l&#39;attributo, ad esempio **Contains** (impostazione predefinita) o **Starts with**. È possibile specificare un massimo di sei attributi da abilitare per **Contains** e sei attributi da abilitare per **Starts with**. Inoltre, per l&#39;indicizzazione **Contains**, la lunghezza della stringa non può superare i 50 caratteri.
 
@@ -211,7 +213,7 @@ I prezzi nella pagina di elenco dei prodotti Widget e nel popover vengono conver
 
 ## Valori attributi predefiniti
 
-I seguenti attributi di prodotto hanno [proprietà storefront](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/product-attributes) che [!DNL Live Search] utilizza e abilita per impostazione predefinita.
+I seguenti attributi di prodotto hanno [proprietà storefront](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/product-attributes) che [!DNL Live Search] utilizza e abilita per impostazione predefinita.
 
 | Proprietà | Storefront, proprietà | Attributo |
 |---|---|---|

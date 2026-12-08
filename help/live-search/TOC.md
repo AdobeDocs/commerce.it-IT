@@ -1,20 +1,18 @@
 ---
 user-guide-title: Guida [!DNL Live Search]
 breadcrumb-title: '[!DNL Live Search]'
-user-guide-description: Questa guida fornisce istruzioni dettagliate per l'utilizzo di  [!DNL Live Search]  da Adobe Commerce.
+user-guide-description: Questa guida fornisce istruzioni dettagliate per l'utilizzo di [!DNL Live Search] da Adobe Commerce.
 role: Admin
 feature: Services, Search
-source-git-commit: c09c161ca293b14918bd1ea3248978c12190584c
+source-git-commit: 70a28237d3c5b35e70f47002b7c1f3066f9c125d
 workflow-type: tm+mt
-source-wordcount: '105'
+source-wordcount: '104'
 ht-degree: 7%
-
 ---
-
 # [!DNL Live Search] per Commerce {#live-search}
 
 - [Cos&#39;è  [!DNL Live Search]?](overview.md)
-- [Installa](install.md)
+- [Installare o aggiornare Live Search](install.md)
 - [Configurazione di Live Search](workspace.md)
 - [Limiti e limiti](boundaries-limits.md)
 - [Best practice](best-practice.md)
@@ -49,5 +47,5 @@ ht-degree: 7%
   - [GraphQL](graphql.md)
   - [Impostazioni](settings.md)
   - [Ricerca semantica](semantic-search.md)
-- [Guida per gli sviluppatori](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
-- [Torna alla pagina principale dei servizi Commerce](https://experienceleague.adobe.com/it/docs/commerce/user-guides/home)
+- [Documentazione per gli sviluppatori di eventi Storefront](developer-documentation.md)
+- [Torna alla pagina principale dei servizi Commerce](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)
