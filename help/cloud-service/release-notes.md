@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 986d8fdf946b57e2dddef3d11cde569e7c57beb2
+source-git-commit: 51684cdeb0f1e9f82c3dc5eee935510ddcf169f1
 workflow-type: tm+mt
-source-wordcount: '10925'
+source-wordcount: '11751'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -82,7 +82,104 @@ Ogni esperienza di amministrazione ha un proprio URL. I collegamenti delle istan
 
 Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Unified Experience](https://experienceleague.adobe.com/it/docs/commerce-admin/start/admin/admin-unified-experience).
 
-## Dicembre 2026 - #1 sulla versione {#latest}
+## Dicembre 2026 - #2 sulla versione {#latest}
+
+[!BADGE Sandbox]{type=Caution tooltip="Gli elementi elencati sono attualmente disponibili solo negli ambienti Sandbox. Adobe rende disponibili le nuove versioni negli ambienti Sandbox per fornire il tempo di testare le modifiche imminenti prima che la versione sia disponibile negli ambienti di produzione."}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+I seguenti elementi saranno rilasciati negli ambienti di produzione l’8 dicembre 2026.
+
+>[!BEGINSHADEBOX]
+
+### Allega file PDF alle e-mail personalizzate
+
+L&#39;endpoint REST [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) accetta ora un array `attachments` facoltativo che consente di inviare file, ad esempio un&#39;etichetta di ritorno, con un&#39;e-mail. <!-- ACCS-2224 -->
+
+1. Carica il file con gli [endpoint di caricamento predefiniti](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads), impostando `mediaResourceType` su `CUSTOM_EMAIL_ATTACHMENT`.
+1. Invia `key` restituito dal caricamento nell&#39;array `attachments`, con un elemento `filename` facoltativo da mostrare al destinatario.
+
+### Annulla gli articoli ordine selezionati
+
+Il nuovo endpoint REST `POST /V1/orders/:orderId/cancel-items` annulla gli elementi dell&#39;ordine selezionati senza influire sul resto dell&#39;ordine.<!-- ACCS-2379, ACCS-2380 -->
+
+L&#39;annullamento degli elementi selezionati non comporta l&#39;annullamento di pagamenti o l&#39;attivazione di webhook di annullamento dell&#39;intero ordine.
+
+### Identificare gli elementi del carrello non salvati nei webhook
+
+I webhook di raccolta dei totali fuori processo e di raccolta delle imposte ora utilizzano i tasti di riga del carrello aggiunti in [Webhook di Adobe Commerce 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), in modo che le app possano funzionare con gli elementi del carrello prima che vengano salvati:
+
+* I payload totali del webhook dell&#39;agente di raccolta (sconti, tariffe personalizzate e prezzi degli articoli) includono `line_key` e `parent_line_key` di ogni elemento del carrello.
+* Le righe prodotto in `oopQuote.items` del payload del webhook di raccolta imposte includono `line_key` dell&#39;elemento del carrello corrispondente. <!-- CEXT-7102, ACCS-2275 -->
+* Nelle risposte al prezzo dell&#39;articolo e allo sconto, fare riferimento a un articolo non salvato dal relativo `line_key`. Utilizzare `line_key` invece di `item_id` in una voce `price_updates` o le chiavi di riga elenco in `discount_item_id_array`.
+* Gli elementi del carrello nei payload del webhook dell&#39;agente di raccolta dei totali fuori processo ora includono `is_virtual`, che include elementi non salvati. <!-- ACCS-2383 -->
+
+### Elencare le catene di modifica degli ordini di un cliente
+
+Il nuovo oggetto GraphQL `Customer.order_chains` elenca le catene di modifica degli ordini di un cliente, un ordine originale e ogni ordine modificato da esso per la visualizzazione dello store corrente. Vengono elencate per prime le catene con l’attività più recente. <!-- ACCS-2226, ACCS-2248 -->
+
+Per abilitare questa funzione, contatta il tuo Customer Success Manager Adobe Commerce o crea un ticket di supporto.
+
+### Contrassegna le tariffe di spedizione come non disponibili
+
+Una risposta del webhook `plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` può ora includere un `error_message` per una tariffa. La vetrina mostra il gestore con il messaggio e `available: false`. Le altre tariffe del vettore rimangono disponibili. Per nascondere una tariffa senza un messaggio, continuare a utilizzare `remove: true`. <!-- ACCS-2359 -->
+
+### Rimborso dei pagamenti fuori processo online
+
+I metodi di pagamento fuori elaborazione ora possono visualizzare il pulsante **[!UICONTROL Refund Online]** quando si crea una nota di credito da una fattura. Per visualizzarlo per un metodo di pagamento, aggiungi `{"key": "allow_online_refunds", "value": "true"}` al `custom_config` del metodo di pagamento. <!-- ACCS-2200 -->
+
+Il nuovo webhook `plugin.magento.out_of_process_payment_methods.api.refund_request.execute` sincrono invia i dettagli del rimborso all&#39;app di pagamento prima che Commerce salvi la nota di credito, specificando se il rimborso è online o offline. L&#39;app può rifiutare il rimborso o restituire un `comment` aggiunto da Commerce alla nota di credito come commento interno. Consulta [Rimborsi per pagamenti fuori elaborazione](https://developer.adobe.com/commerce/extensibility/webhooks/use-cases/oope-refunds).
+
+### Recuperare i prodotti confrontati per la creazione di ordini amministratore
+
+I nuovi endpoint REST per amministratori restituiscono i prodotti confrontati di un cliente, pertanto una pagina Crea ordine personalizzata creata con [!DNL Admin UI SDK] può aggiungerli al carrello.
+
+* `GET /V1/customers/:customerId/compare-list/items` restituisce i prodotti nell&#39;elenco di confronto del cliente. <!-- ACCS-2331 -->
+
+* `GET /V1/customers/:customerId/recently-compared/items` restituisce i prodotti confrontati di recente del cliente. <!-- ACCS-2332 -->
+
+Le mutazioni GraphQL `createCompareList`, `addProductsToCompareList` e `assignCompareListToCustomer` registrano ora i prodotti confrontati di recente per i clienti connessi, pertanto questi prodotti vengono visualizzati anche nell&#39;ordine di creazione dell&#39;amministratore. <!-- ACCS-2333 -->
+
+Questa funzionalità richiede l&#39;attivazione di [report](https://experienceleague.adobe.com/it/docs/commerce-admin/config/general/reports). Passa a [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] e controlla le seguenti impostazioni:
+
+* Imposta **[!UICONTROL Enable Reports]** su **[!UICONTROL Yes]**
+* Imposta **[!UICONTROL Enable "Add Product To Compare List" Report]** su **[!UICONTROL Yes]**
+
+### Imposta date di scadenza per i singoli coupon
+
+Le regole di prezzo del carrello che utilizzano un coupon specifico ora possono impostare una data di scadenza per ciascun codice coupon. <!-- CCSAAS-5883 -->
+
+Per utilizzare le date di scadenza del coupon, attivare **[!UICONTROL Use individual coupon expiration dates]** nella regola prezzo carrello. Questa opzione è disponibile per le regole [!UICONTROL Specific Coupon] che non generano automaticamente i codici coupon.
+
+### Miglioramenti e correzioni di bug
+
+In questa versione sono inclusi i miglioramenti, le ottimizzazioni e le correzioni di bug seguenti:
+
+* L&#39;API REST dell&#39;indirizzo della società ora restituisce `is_default` nelle risposte `GET` e lo accetta quando crei o aggiorni un indirizzo. <!-- USF-4552 -->
+
+* La mutazione GraphQL `addProductsToRequisitionList` ora conferma che l&#39;elenco delle richieste di acquisto appartiene al cliente prima di aggiungere prodotti. <!-- CCSAAS-5854 -->
+
+* È stato risolto un problema a causa del quale l’API REST dell’azienda B2B troncava i nomi e gli indirizzi delle aziende restituendo una risposta corretta. I nomi delle società ora supportano fino a 255 caratteri. <!-- CCSAAS-5581 -->
+
+* È stato risolto un problema a causa del quale lo spostamento di una categoria tramite l’API REST restituiva il successo ma non collocava la categoria nella posizione corretta. <!-- ACCS-2203 -->
+
+* È stato risolto un problema a causa del quale gli errori di convalida degli indirizzi, inclusi quelli restituiti dai webhook di convalida degli indirizzi, venivano sostituiti da un messaggio generico di tipo &quot;Impossibile salvare l’indirizzo&quot;. <!-- CEXT-7068 -->
+
+* È stato risolto un problema a causa del quale `company.addresses.items.custom_attributes` restituiva un array vuoto nelle risposte di GraphQL. <!-- USF-4541 -->
+
+* È stato risolto un problema a causa del quale il ruolo Utente predefinito per le società appena create non includeva l&#39;autorizzazione per la visualizzazione degli indirizzi aziendali. <!-- USF-4556 -->
+
+* È stato risolto un problema che impediva ai clienti di accedere dopo che un utente amministratore aveva terminato una sessione di acquisto assistito da venditore. <!-- USF-4160 -->
+
+* È stato risolto un problema a causa del quale i collegamenti dei prodotti nelle e-mail di avviso di back-in-stock e prezzo potevano utilizzare l&#39;URL errato. <!-- ACCS-2347 -->
+
+* È stato risolto un problema che impediva la modifica o l&#39;eliminazione di un webhook in [!DNL Commerce Admin]. <!-- CEXT-6965 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## Dicembre 2026 - #1 sulla versione
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 

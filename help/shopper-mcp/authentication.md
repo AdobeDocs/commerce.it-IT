@@ -4,9 +4,9 @@ description: Consenti agli acquirenti di accedere al proprio account [!DNL Adobe
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 101782635db0c8b041b212ff5d6ad561b5a8e932
+source-git-commit: 0a91b6c66de4d395b5fcda90166e63c2570c9304
 workflow-type: tm+mt
-source-wordcount: '1527'
+source-wordcount: '1581'
 ht-degree: 3%
 ---
 
@@ -46,10 +46,12 @@ MCP acquirente aggiunge una risorsa **[!UICONTROL Agentic Commerce]** al livello
 | Risorsa | Consente l’accesso a | ID risorsa |
 | --- | --- | --- |
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | Pagina **[!UICONTROL OAuth 2.0 Clients]** | `AdobeCommerce_Oauth2Server::clients` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | La pagina **[!UICONTROL Shopper MCP]** e **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | La pagina **[!UICONTROL Shopper MCP]** e **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
 
-Per aprire le pagine di configurazione, il ruolo richiede anche **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**. Dopo aver modificato un ruolo, i relativi utenti devono disconnettersi e accedere di nuovo.
+Le risorse **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** e **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** mostrano le sezioni MCP e OAuth2 Shopper nella pagina di configurazione di Commerce, ma non concedono l&#39;accesso alla pagina stessa. Per aprire la pagina di configurazione (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), il ruolo necessita anche della risorsa principale con lo stesso nome. Select entrambi nella struttura risorse ruolo.
+
+Le modifiche apportate al ruolo diventano effettive al successivo accesso di un utente. Dopo aver modificato un ruolo, chiedi agli utenti con tale ruolo di uscire e accedere di nuovo.
 
 Le pagine si trovano in menu diversi, a seconda dell’interfaccia utente di amministrazione:
 
@@ -146,7 +148,7 @@ Segui la guida per la tua vetrina:
 
 [!BADGE Solo PaaS]{type=Informative url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}
 
-È possibile impostare l&#39;emittente del server autorizzazioni in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. Se lasci vuoto il campo, il server utilizza l’URL di base sicuro della vista archivio.
+È possibile impostare l&#39;emittente del server autorizzazioni in **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. Se si lascia vuoto il campo, il server utilizza l&#39;URL di base protetto della visualizzazione archivio.
 
 Se [!DNL Fastly] utilizza sia la vetrina [!DNL Edge Delivery Services] che [!DNL Adobe Commerce] sullo stesso dominio, configurare Fastly per instradare le richieste per i percorsi seguenti a [!DNL Adobe Commerce]:
 

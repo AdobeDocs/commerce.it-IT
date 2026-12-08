@@ -3,9 +3,9 @@ title: Integra cataloghi Commerce con [!DNL Adobe Brand Visibility]
 description: Scopri come collegare un catalogo di e-commerce di Adobe Commerce, Adobe Commerce Optimizer o di terze parti a [!DNL Adobe Brand Visibility] aiuta gli assistenti AI a trovare, comprendere e consigliare i tuoi prodotti.
 role: Admin, User, Leader, Developer
 recommendations: noCatalog
-source-git-commit: 804a514d75227867c7f7b25fda62e8b67a35e732
+source-git-commit: 4f9e1817ded5ba83f55510996f1c05cfe5d2f3bd
 workflow-type: tm+mt
-source-wordcount: '536'
+source-wordcount: '482'
 ht-degree: 1%
 ---
 # Integra i cataloghi commerce con [!DNL Adobe Brand Visibility]
@@ -23,6 +23,9 @@ Il vostro catalogo rimane la fonte della verità. Ogni suggerimento viene rivist
 >[!NOTE]
 >
 >Questa guida descrive il lato Commerce dell’integrazione. Per informazioni generali su [!DNL Adobe Brand Visibility], consulta la [[!DNL Adobe Brand Visibility] documentazione](https://experienceleague.adobe.com/it/docs/brand-visibility/using/home).
+
+
+![Panoramica dell&#39;integrazione](./assets/data-flow-overview.png)
 
 ## Per chi è questa guida {#who-this-is-for}
 
@@ -49,15 +52,6 @@ Il modo in cui l&#39;arricchimento del **catalogo** viene approvato dipende da d
 | [!DNL Adobe Commerce] sull&#39;infrastruttura cloud o locale oppure [!DNL Adobe Commerce as a Cloud Service] | Applicato ai campi prodotto nel catalogo [!DNL Adobe Commerce]. Gli utenti amministratori possono ignorare i valori arricchiti. | [Connetti un  [!DNL Adobe Commerce] catalogo](connect-to-abv/cloud-on-prem.md) |
 | [!DNL Adobe Commerce Optimizer] (incluso headless) | Memorizzato in [!DNL Adobe Commerce Optimizer] come livello di catalogo denominato [!DNL Adobe Brand Visibility]. Il catalogo di base è invariato. | [Connetti un  [!DNL Adobe Commerce Optimizer] catalogo](connect-to-abv/optimizer.md) |
 | Piattaforma commerce di terze parti, ad esempio [!DNL Salesforce B2C Commerce] o [!DNL SAP Commerce] | Archiviato in [!DNL Adobe Commerce Optimizer] come livello. L’integrazione di sync-back recupera i valori e li scrive sulla piattaforma. | [Funzionamento dell&#39;integrazione di terze parti](connect-to-abv/third-party/overview.md) |
-
-## Flusso dei dati {#data-flow}
-
-![Panoramica dell&#39;integrazione](./assets/abv-integration-overview.png)
-
-| Direzione | Cosa si muove |
-| --- | --- |
-| **Catalogo esterno a[!DNL Adobe Brand Visibility]** | Il catalogo connesso fornisce dati di prodotti e URL utilizzati da [!DNL Adobe Brand Visibility] per generare opportunità e suggerimenti. |
-| **[!DNL Adobe Brand Visibility]a catalogo e vetrina** | L&#39;arricchimento del catalogo approvato è scritto come descritto in [Origini catalogo supportate](#supported-sources). L’arricchimento PDP approvato viene fornito agli agenti di intelligenza artificiale nella vetrina tramite Ottimizza in Edge. |
 
 ## Introduzione {#get-started}
 
