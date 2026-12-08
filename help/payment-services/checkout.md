@@ -6,6 +6,12 @@ exl-id: 47df165f-2145-4e0e-b272-54b8e768cf19
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,15 +28,17 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '343'
+source-wordcount: '359'
 ht-degree: 0%
 ---
 
 # Estrai in [!DNL Payment Services]
 
 È possibile configurare l&#39;estrazione per Adobe Commerce [!DNL Payment Services] in base alle proprie esigenze. Funzionalità quali [svuotamento automatico dell&#39;ordine](#order-auto-voided-if-error) e [vaulting di carte di credito](#credit-card-vaulting) garantiscono agli acquirenti un&#39;esperienza utente fluida.
+
+Se il tuo archivio utilizza Hyvä Checkout, consulta [Installa [!DNL Payment Services] per Hyvä Checkout](hyva-checkout.md) per i requisiti e la configurazione del modulo di compatibilità.
 
 ## Ordine annullato automaticamente in caso di errore
 
@@ -40,7 +48,7 @@ Nella pagina di pagamento viene visualizzato un messaggio di errore per l’acqu
 
 ![Errore durante l&#39;estrazione](assets/user-checkout-error.png "Errore durante l&#39;estrazione"){width="600" zoomable="yes"}
 
-Un commento relativo all&#39;ordine annullato viene visualizzato anche nell&#39;amministratore per un [ordine](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/orders/orders?lang=en) specifico.
+Un commento relativo all&#39;ordine annullato viene visualizzato anche nell&#39;amministratore per un [ordine](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/orders?lang=en) specifico.
 
 ![Commento ordine annullato in Admin per ordine](assets/admin-checkout-error.png "Commento ordine annullato in Admin per ordine"){width="600" zoomable="yes"}
 

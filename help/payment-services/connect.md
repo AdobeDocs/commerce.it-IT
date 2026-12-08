@@ -3,10 +3,16 @@ title: Connetti l’istanza
 description: Connetti la tua istanza di Commerce utilizzando una chiave API e una chiave privata e specifica lo spazio di dati nella configurazione.
 exl-id: 5038fd31-bac5-419e-a172-66919a9b5272
 feature: Payments, Checkout, Configuration, Paas
-badgePaas: label="Solo PaaS" type="Informative" url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."
+badgePaas: label="Solo PaaS" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -23,9 +29,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '698'
+source-wordcount: '710'
 ht-degree: 0%
 ---
 
@@ -33,11 +39,11 @@ ht-degree: 0%
 
 È possibile connettere l&#39;istanza di Commerce utilizzando una chiave API e una chiave privata e specificare lo spazio dati nella configurazione utilizzando [Connettore servizi Commerce](../landing/saas.md). **La connessione è stata configurata una sola volta.**
 
->[!VIDEO](https://video.tv.adobe.com/v/3448025?captions=ita)
+>[!VIDEO](https://video.tv.adobe.com/v/3447835)
 
 >[!INFO]
 >
-> Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector).
+> Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector).
 
 * Se *hai già connesso l&#39;istanza*, ottenendo e utilizzando le credenziali API e configurando Commerce Services, puoi passare a [configurare la sandbox di prova](sandbox.md).
 * Se ancora *devi connettere l&#39;istanza*, consulta le informazioni in questo argomento su [come ottenere le credenziali API](#obtain-api-credentials) e [come configurare Commerce Services](#configure-commerce-services).
@@ -49,11 +55,11 @@ ht-degree: 0%
 
 ## Ottenere le credenziali API
 
-Per utilizzare un servizio SaaS di Commerce, è necessario utilizzare le chiavi API dell&#39;istanza (chiave API pubblica di Commerce e chiave privata) sia per la sandbox che per la produzione, che vengono create e gestite nel [dashboard del mio account](https://account.magento.com/customer/account/login). [È possibile creare la coppia di chiavi](https://experienceleague.adobe.com/it/docs/commerce-admin/config/services/saas) per un account Commerce, uno per sandbox e uno per la produzione, anche se è possibile utilizzare attivamente una sola coppia alla volta.
+Per utilizzare un servizio SaaS di Commerce, è necessario utilizzare le chiavi API dell&#39;istanza (chiave API pubblica di Commerce e chiave privata) sia per la sandbox che per la produzione, che vengono create e gestite nel [dashboard del mio account](https://account.magento.com/customer/account/login). [È possibile creare la coppia di chiavi](https://experienceleague.adobe.com/en/docs/commerce-admin/config/services/saas) per un account Commerce, uno per sandbox e uno per la produzione, anche se è possibile utilizzare attivamente una sola coppia alla volta.
 
 >[!NOTE]
 >
->Hai bisogno di assistenza per accedere al tuo dashboard [!UICONTROL My Account]? Consulta [Creare un account Commerce](https://experienceleague.adobe.com/it/docs/commerce-admin/start/commerce-account/commerce-account-create).
+>Hai bisogno di assistenza per accedere al tuo dashboard [!UICONTROL My Account]? Consulta [Creare un account Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/start/commerce-account/commerce-account-create).
 
 Una volta creata, una chiave API pubblica è sempre disponibile nella dashboard Il mio account. Può essere copiata o eliminata in base alle esigenze. La chiave API privata diventa visibile quando crei una chiave API pubblica per sandbox o produzione; è disponibile solo per la copia o il salvataggio dalla finestra di dialogo successiva e non è più accessibile in un secondo momento.
 
@@ -90,7 +96,7 @@ Dopo aver ottenuto le credenziali, è possibile configurare il progetto SaaS e S
 
    >[!INFO]
    >
-   > Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector#configuration-faqs).
+   > Per ulteriori informazioni, guarda il video [[!DNL Adobe Commerce] Connettore servizi](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector#configuration-faqs).
 
 ## Endpoint
 

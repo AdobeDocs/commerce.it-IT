@@ -4,7 +4,16 @@ description: Scopri i requisiti di overcapture e la configurazione per l’esten
 role: Admin, User
 level: Intermediate
 feature: Payments, Paas
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '550'
 ht-degree: 0%
@@ -17,7 +26,7 @@ PayPal determina il limite di overcapture per ogni account esercente. L&#39;abil
 
 >[!NOTE]
 >
->In questo argomento viene descritta l&#39;overcapture nell&#39;estensione [!DNL Payment Services]. Per [!DNL Adobe Commerce as a Cloud Service], vedere [Quantità di acquisizione personalizzate](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts) per i requisiti di disponibilità e abilitazione separati.
+>In questo argomento viene descritta l&#39;overcapture nell&#39;estensione [!DNL Payment Services]. Per [!DNL Adobe Commerce as a Cloud Service], vedere [Quantità di acquisizione personalizzate](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts) per i requisiti di disponibilità e abilitazione separati.
 
 ## Prerequisiti
 
@@ -33,22 +42,22 @@ Prima di abilitare l&#39;overcapture:
 
 1. Nella barra laterale _Admin_, passa a **[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**.
 1. Nel pannello a sinistra, espandi **[!UICONTROL Sales]** e scegli **[!UICONTROL Payment Methods]**.
-1. Seleziona il sito web da configurare utilizzando il selettore dell’ambito di archiviazione.
+1. Select il sito Web da configurare utilizzando il selettore dell&#39;ambito di archiviazione.
 1. Espandere la sezione _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_.
-1. Nella sezione _[!UICONTROL Payment Services]_, espandere la sezione&#x200B;_[!UICONTROL General Configuration]_.
+1. Nella sezione _[!UICONTROL Payment Services]_, espandere la sezione_[!UICONTROL General Configuration]_.
 1. Imposta **[!UICONTROL Over Capture Enabled]** su `Yes`.
 1. Fai clic su **[!UICONTROL Save Config]** per salvare le modifiche.
 1. Passare a **[!UICONTROL System]** > **[!UICONTROL Cache Management]**, quindi fare clic su **[!UICONTROL Flush Cache]** per aggiornare tutte le cache non valide.
 
 ## Acquisire un pagamento autorizzato
 
-L&#39;overcapture avviene durante la fatturazione nell&#39;amministratore. L&#39;importo di acquisizione richiesto deve essere compreso nel limite approvato da PayPal per il tuo account esercente. Vedere [Creare una fattura](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice) per il flusso di lavoro di fatturazione standard.
+L&#39;overcapture avviene durante la fatturazione nell&#39;amministratore. L&#39;importo di acquisizione richiesto deve essere compreso nel limite approvato da PayPal per il tuo account esercente. Vedere [Creare una fattura](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice) per il flusso di lavoro di fatturazione standard.
 
 1. Nella barra laterale _Admin_, passa a **[!UICONTROL Sales]** > **[!UICONTROL Orders]**.
 1. Apri un ordine con un pagamento autorizzato che non è ancora stato acquisito.
 1. Fare clic su **[!UICONTROL Invoice]**.
 1. Nel campo Importo acquisizione personalizzata immettere l&#39;importo totale da acquisire. Ad esempio, se l&#39;importo autorizzato è USD 100 e l&#39;addebito finale concordato è USD 110, immettere `110` e non `10`. L&#39;importo richiesto deve essere compreso nel limite approvato da PayPal.
-1. Selezionare l&#39;acquisizione in linea per la fattura per richiedere il pagamento tramite il provider di servizi di pagamento.
+1. Acquisizione online Select per la fattura per richiedere il pagamento tramite il provider di servizi di pagamento.
 1. Esaminare la fattura e fare clic su **[!UICONTROL Submit Invoice]**.
 
 ### Acquisire utilizzando l’API Fattura

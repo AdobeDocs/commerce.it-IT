@@ -8,6 +8,12 @@ exl-id: 440296bb-a6ff-408b-8195-3027916e4f84
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -29,9 +35,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '421'
+source-wordcount: '415'
 ht-degree: 0%
 ---
 # Protezione contro le frodi significative
@@ -40,7 +46,7 @@ ht-degree: 0%
 
 Adobe Commerce supporta Signifyd versioni 5.4.0 e successive. [!DNL Payment Services] supporta flussi Signifyd di pre-autenticazione e post-autenticazione.
 
-L&#39;integrazione Signifyd/[!DNL Payment Services] fornisce copertura per carte di credito, carte di debito, carte di vaulting, pagamento tramite Admin e metodi di pagamento PayPal e Apple Pay. Mentre alcuni dettagli delle transazioni non sono condivisi tra Payment Services e Signifyd, Signifyd fornisce una copertura completa dei rischi per tutti i metodi di pagamento, garantendo la massima protezione.
+L&#39;integrazione Signifyd/[!DNL Payment Services] fornisce copertura per carte di credito, carte di debito, carte di vaulting, pagamento tramite Admin e metodi di pagamento PayPal e Apple Pay. Mentre alcuni dettagli delle transazioni non sono condivisi tra Payment Services e Signifyd, Signifyd fornisce una copertura completa dei rischi per tutti i metodi di pagamento, garantendo un alto livello di protezione.
 
 >[!CAUTION]
 >
@@ -50,13 +56,13 @@ Per informazioni sull&#39;installazione e la configurazione dell&#39;estensione,
 
 ## Onboarding
 
-È necessario comunicare direttamente con Signifyd per integrare l&#39;estensione da utilizzare con [!DNL Payment Services]. Non è necessaria alcuna configurazione di [!DNL Payment Services]. Una volta installata, puoi configurare l’estensione Signifyd in Admin. Qualsiasi supporto relativo a questa estensione verrà gestito da Signifyd.
+Comunica direttamente con Signifyd per integrare l&#39;estensione da utilizzare con [!DNL Payment Services]. Non è necessaria alcuna configurazione di [!DNL Payment Services]. Una volta installata, puoi configurare l’estensione Signifyd in Admin. Signifyd gestisce qualsiasi supporto relativo a questa estensione.
 
 Durante l’onboarding con Signifyd è necessario:
 
 1. Contatta Signifyd per impostare un nuovo account.
-1. Per impostazione predefinita, Signifyd è [inserito nell&#39;elenco Consentiti](https://github.com/signifyd/magento2/blob/main/docs/RESTRICT-PAYMENTS.md) per garantire che Signifyd non venga attivato per altre opzioni di pagamento attualmente non supportate. Se si desidera vietare un particolare metodo di pagamento, è necessario apportare modifiche.
-1. Conferma con Signifyd che PayPal non rifiuterà gli ordini che potrebbero essere approvati da Signifyd tramite l&#39;impostazione di protezione dalle frodi del commerciante in Paypal.
+1. Per impostazione predefinita, Signifyd è [inserito nell&#39;elenco Consentiti](https://github.com/signifyd/magento2/blob/main/docs/RESTRICT-PAYMENTS.md) per garantire che Signifyd non venga attivato per altre opzioni di pagamento attualmente non supportate. Se si desidera limitare un particolare metodo di pagamento, è necessario apportare modifiche.
+1. Conferma con Signifyd che PayPal non rifiuterà gli ordini che potrebbero essere approvati da Signifyd tramite l&#39;impostazione di protezione dalle frodi del commerciante in PayPal.
 1. Abilita l&#39;estensione Signifyd per la compatibilità con [!DNL Payment Services]:
    * Quando si utilizza [!DNL Payment Services] in modalità _Live_, Signifyd deve essere in modalità Produzione.
    * Quando si utilizza [!DNL Payment Services] in modalità _Sandbox_, Signifyd deve essere in modalità di test.
@@ -67,16 +73,16 @@ Poiché Signifyd esegue alcune azioni sugli ordini, è necessario configurare l&
 
 Queste opzioni di configurazione non sono compatibili con Payment Services e l’integrazione Signifyd:
 
-* Quando [!DNL Payment Services] è configurato con l&#39;azione di pagamento `Authorize` _e_ Signifyd è in modalità `PostAuth` con l&#39;opzione _[!UICONTROL Decline Guarantees]_&#x200B;impostata su **Crea nota di credito**.
+* Quando [!DNL Payment Services] è configurato con l&#39;azione di pagamento `Authorize` _e_ Signifyd è in modalità `PostAuth` con l&#39;opzione _[!UICONTROL Decline Guarantees]_impostata su **Crea nota di credito**.
 
-  Motivo: [!DNL Payment Services] crea una transazione di autorizzazione che Signify tenta quindi di rimborsare.
+  Motivo: [!DNL Payment Services] crea una transazione di autorizzazione che Signifyd tenta quindi di rimborsare.
 
 
-* [!DNL Payment Services] è configurato con l&#39;azione di pagamento `Authorize and Capture` _e_ Signifyd è in modalità `PostAuth` con l&#39;opzione _[!UICONTROL Decline Guarantees]_&#x200B;impostata su **Annulla ordine**.
+* [!DNL Payment Services] è configurato con l&#39;azione di pagamento `Authorize and Capture` _e_ Signifyd è in modalità `PostAuth` con l&#39;opzione _[!UICONTROL Decline Guarantees]_impostata su **Annulla ordine**.
 
   Motivo: [!DNL Payment Services] crea una transazione di acquisizione che Signifyd tenta quindi di annullare.
 
 
 Consulta la documentazione di Signifyd per informazioni sulla [configurazione dell&#39;estensione](https://community.signifyd.com/support/s/article/magento-2-extension-install-guide?language=en_US#configuringmagento2extension).
 
-Per ulteriori informazioni sui flussi di lavoro degli ordini[&#128279;](https://community.signifyd.com/support/s/article/magento-2-extension-install-guide?language=en_US#howmagento2works), consulta la documentazione di Signifyd.
+Per ulteriori informazioni sui flussi di lavoro degli ordini](https://community.signifyd.com/support/s/article/magento-2-extension-install-guide?language=en_US#howmagento2works), consulta la documentazione di Signifyd.[

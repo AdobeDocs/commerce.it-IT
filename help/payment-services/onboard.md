@@ -8,6 +8,12 @@ feature: Payments, Checkout, Integration, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -25,14 +31,14 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '633'
+source-wordcount: '650'
 ht-degree: 0%
 ---
 # Onboarding del flusso [!DNL Payment Services]
 
-Per iniziare a utilizzare [!DNL Payment Services], devi completare alcuni passaggi di onboarding. Per istruzioni precise, seleziona l’opzione Adobe Commerce seguente che si allinea al meglio all’istanza e alla versione della tua organizzazione.
+Per iniziare a utilizzare [!DNL Payment Services], devi completare alcuni passaggi di onboarding. Per maggiori informazioni, seleziona l’opzione Adobe Commerce di seguito che si allinea al meglio all’istanza e alla versione della tua organizzazione.
 
 Questo diagramma di flusso mostra il processo generale per l&#39;onboarding di [!DNL Payment Services] in tutte le versioni:
 
@@ -40,7 +46,11 @@ Questo diagramma di flusso mostra il processo generale per l&#39;onboarding di [
 
 Di seguito trovi la versione Adobe Commerce specifica da integrare con [!DNL Payment Services].
 
-## Aiutami a trovare l’istanza e la versione
+## Implementazione di Hyvä
+
+Se il tuo archivio utilizza Hyvä, completa l&#39;installazione, l&#39;onboarding e la configurazione di [!DNL Payment Services] prima di installare il modulo di compatibilità. Consulta [Temi Hyvä](hyva-themes.md) e [Estrazione Hyvä](hyva-checkout.md) per i requisiti e le istruzioni di installazione.
+
+## Identificare l’istanza e la versione
 
 ### ADOBE COMMERCE o MAGENTO OPEN SOURCE | v2.4.7+
 
@@ -50,7 +60,7 @@ Questi diagrammi di flusso mostrano il processo generale per l&#39;onboarding di
 
 >[!TAB Sandbox]
 
-Questo diagramma di flusso mostra il processo sandbox di onboarding con un Adobe Commerce o Magento Open Source successivo alla versione 2.4.7, dove [!DNL Payment Services] è pronto all&#39;uso con Adobe Commerce.
+Questo diagramma di flusso mostra il processo sandbox di onboarding con un Adobe Commerce o Magento Open Source successivo alla versione v2.4.7, dove [!DNL Payment Services] è incluso con Adobe Commerce.
 
 ![Flusso di onboarding](assets/flow-sandbox-configuration-onboarding-2.4.7.png){width="700" zoomable="yes"}
 
@@ -60,7 +70,7 @@ Questo diagramma di flusso mostra il processo sandbox di onboarding con un Adobe
 1. [Configurare il servizio sandbox](sandbox.md#sandbox-onboarding)
 1. Verifica dei pagamenti in un ambiente [sandbox](sandbox.md#test-in-sandbox-environment).
 
-[![ulteriori informazioni](assets/learn-more-button.svg)](https://helpx.adobe.com/it/legal/product-descriptions/payment-services-for-Adobe-Commerce-and-Magento-Open-Source-On-demand-Services.html)
+[![ulteriori informazioni](assets/learn-more-button.svg)](https://helpx.adobe.com/legal/product-descriptions/payment-services-for-Adobe-Commerce-and-Magento-Open-Source-On-demand-Services.html)
 
 >[!TAB Produzione]
 
@@ -70,12 +80,12 @@ Questo diagramma di flusso mostra i passaggi di produzione necessari per abilita
 
 **Passaggi per l&#39;onboarding delle versioni v2.4.7+ Parte 2: Produzione**
 
-1. [Imposta [!DNL Payment Services] come metodo di pagamento](production.md#set-payment-services-as-payment-method), in modalità sandbox, per iniziare a elaborare i pagamenti di prova.
+1. Per iniziare a elaborare i pagamenti di prova, [imposta [!DNL Payment Services] come metodo di pagamento](production.md#set-payment-services-as-payment-method) in modalità sandbox.
 1. [Richiedi il pagamento del diritto](production.md#request-payments-entitlement-from-adobe) per abilitare l&#39;onboarding in tempo reale.
 1. [Completa l&#39;onboarding degli esercenti](production.md#complete-merchant-onboarding) per abilitare i pagamenti live per i tuoi siti Web Commerce.
-1. [Ottieni il tuo [!DNL Payment Services] ID commerciante](production.md#configure-pricing-tier) e trasmettilo alle vendite per configurare il piano tariffario corretto.
+1. [Ottieni il tuo [!DNL Payment Services] ID commerciante](production.md#configure-pricing-tier) e forniscilo alle vendite per configurare il piano tariffario corretto.
 1. [Attiva [!DNL Payment Services] in modalità live](production.md#enable-live-payments) per iniziare l&#39;elaborazione dei pagamenti live.
-1. Pagamenti di prova, in entrambi gli ambienti [sandbox](sandbox.md#test-in-sandbox-environment) e [production](production.md#test-in-production).
+1. Test dei pagamenti in ambienti [sandbox](sandbox.md#test-in-sandbox-environment) e [production](production.md#test-in-production).
 
 [![ulteriori informazioni](assets/learn-more-button.svg)](production.md)
 
@@ -83,7 +93,7 @@ Questo diagramma di flusso mostra i passaggi di produzione necessari per abilita
 
 ### ADOBE COMMERCE o MAGENTO OPEN SOURCE | v2.4.0-2.4.6 [!BADGE Solo PaaS]{type=Informative tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe)."}
 
-Questi diagrammi di flusso mostrano il processo generale per l&#39;onboarding di [!DNL Payment Services] con Adobe Commerce o Magento Open Source versioni da 2.4.0 a 2.4.6. È necessario scaricare e installare [!DNL Payment Services] per iniziare l&#39;onboarding.
+Questi diagrammi di flusso mostrano il processo generale per l&#39;onboarding di [!DNL Payment Services] con Adobe Commerce o Magento Open Source versioni da 2.4.0 a 2.4.6. Per iniziare l&#39;onboarding, scaricare e installare [!DNL Payment Services].
 
 >[!BEGINTABS]
 
@@ -95,13 +105,13 @@ Questo diagramma di flusso mostra i passaggi sandbox necessari per l&#39;onboard
 
 **Passaggi di onboarding per le versioni v2.4.0-2.4.6 Parte 1: Sandbox**
 
-1. [Installare l&#39;estensione [!DNL Payment Services] &#x200B;](install.md#get-payment-services) se necessario.
+1. [Installare l&#39;estensione [!DNL Payment Services] ](install.md#get-payment-services) se necessario.
 1. [Ottieni credenziali API](connect.md#obtain-api-credentials).
 1. [Connetti l&#39;istanza](connect.md#configure-commerce-services) ai servizi Commerce. Questa connessione deve essere completata una sola volta per ogni istanza di Commerce.
 1. [Configurare il servizio sandbox](sandbox.md#sandbox-onboarding)
 1. Verifica dei pagamenti in un ambiente [sandbox](sandbox.md#test-in-sandbox-environment).
 
-[![ulteriori informazioni](assets/learn-more-button.svg)](https://helpx.adobe.com/it/legal/product-descriptions/payment-services-for-Adobe-Commerce-and-Magento-Open-Source-On-demand-Services.html)
+[![ulteriori informazioni](assets/learn-more-button.svg)](https://helpx.adobe.com/legal/product-descriptions/payment-services-for-Adobe-Commerce-and-Magento-Open-Source-On-demand-Services.html)
 
 >[!TAB Produzione]
 
@@ -111,10 +121,10 @@ Questo diagramma di flusso mostra il processo generale per abilitare [!DNL Payme
 
 **Passaggi di onboarding per le versioni v2.4.0-2.4.6 Parte 2: Produzione**
 
-1. [Imposta [!DNL Payment Services] come metodo di pagamento](production.md#set-payment-services-as-payment-method), in modalità sandbox, per iniziare a elaborare i pagamenti di prova.
+1. Per iniziare a elaborare i pagamenti di prova, [imposta [!DNL Payment Services] come metodo di pagamento](production.md#set-payment-services-as-payment-method) in modalità sandbox.
 1. [Richiedi il pagamento del diritto](production.md#request-payments-entitlement-from-adobe) per abilitare l&#39;onboarding in tempo reale.
 1. [Completa l&#39;onboarding degli esercenti](production.md#complete-merchant-onboarding) per abilitare i pagamenti live per i tuoi siti Web Commerce.
-1. [Ottieni il tuo [!DNL Payment Services] ID commerciante](production.md#configure-pricing-tier) e trasmettilo alle vendite per configurare il piano tariffario corretto.
+1. [Ottieni il tuo [!DNL Payment Services] ID commerciante](production.md#configure-pricing-tier) e forniscilo alle vendite per configurare il piano tariffario corretto.
 1. [Attiva [!DNL Payment Services] in modalità live](production.md#enable-live-payments) per iniziare l&#39;elaborazione dei pagamenti live.
 1. Pagamenti di prova, in entrambi gli ambienti [sandbox](sandbox.md#test-in-sandbox-environment) e [production](production.md#test-in-production).
 
@@ -128,8 +138,8 @@ Questo diagramma di flusso mostra il processo generale per abilitare [!DNL Payme
 
 >[!MORELIKETHIS]
 >
-> * [Risoluzione dei problemi [!DNL Payment Services] installazione](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-26826)
-> * [Conto sandbox PayPal non verificato](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-26836)
-> * [Dati di report](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-26837) ritardati [!DNL Payment Services] 
-> * [Il test della carta di credito non riesce con PayPal durante l&#39;elaborazione dei pagamenti in un ambiente Sandbox](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-26825)
-> * [Disabilita l&#39;estensione [!DNL Payment Services] &#x200B;](https://experienceleague.adobe.com/it/docs/commerce-on-cloud/user-guide/configure-store/extensions#manage-extensions-1)
+> * [Risoluzione dei problemi [!DNL Payment Services] installazione](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26826)
+> * [Conto sandbox PayPal non verificato](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26836)
+> * [Dati di report](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26837) ritardati [!DNL Payment Services] 
+> * [Il test della carta di credito non riesce con PayPal durante l&#39;elaborazione dei pagamenti in un ambiente Sandbox](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26825)
+> * [Disabilita l&#39;estensione [!DNL Payment Services] ](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure-store/extensions#manage-extensions-1)

@@ -6,6 +6,12 @@ feature: Payments, Checkout, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,16 +28,16 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '305'
 ht-degree: 0%
 ---
 # Rimborsi
 
-I rimborsi per [!DNL Payment Services] ordini vengono creati nell&#39;amministratore come parte del processo della nota di credito. Una nota di credito è un documento che mostra l&#39;importo dovuto al cliente, per un rimborso completo o parziale, che può essere applicato a un acquisto o rimborsato direttamente al cliente. Le note di accredito possono essere emesse solo per gli ordini [fatturati](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"}.
+I rimborsi per [!DNL Payment Services] ordini vengono creati nell&#39;amministratore come parte del processo della nota di credito. Una nota di credito è un documento che mostra l&#39;importo dovuto al cliente, per un rimborso completo o parziale, che può essere applicato a un acquisto o rimborsato direttamente al cliente. Le note di accredito possono essere emesse solo per gli ordini [fatturati](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"}.
 
-Consulta [Note di credito](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memos){target="_blank"} nella nostra guida utente di base per ulteriori informazioni e per scoprire come emettere e stampare note di credito.
+Consulta [Note di credito](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memos){target="_blank"} nella nostra guida utente di base per ulteriori informazioni e per scoprire come emettere e stampare note di credito.
 
 Per gli ordini elaborati con PayPal o con una carta di credito puoi:
 
@@ -39,12 +45,12 @@ Per gli ordini elaborati con PayPal o con una carta di credito puoi:
 * Rimborsare un importo parziale di un ordine (o più importi parziali)
 * Rimborso di un importo inferiore al valore di un articolo dell&#39;ordine specifico
 
-Per ulteriori informazioni, consulta [Emissione di una nota di credito](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memo-create){target="_blank"} nella guida utente di base.
+Per ulteriori informazioni, consulta [Emissione di una nota di credito](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memo-create){target="_blank"} nella guida utente di base.
 
 >[!NOTE]
 >
 >Si verifica un errore per gli ordini PayPal o elaborati con carta di credito se si tenta di rimborsare parzialmente un ordine per un importo superiore all&#39;importo restante (importo originale meno il totale dei rimborsi esistenti) o se si emette un rimborso per un importo superiore all&#39;intero importo dell&#39;ordine.
 
-L&#39;impostazione [!UICONTROL Payment Action] nella configurazione [!UICONTROL Payment Settings], `Authorize` o `Authorize and Capture`, determina il [flusso di lavoro di rimborso di base](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memos#refund-workflow){target="_blank"} per gli ordini.
+L&#39;impostazione [!UICONTROL Payment Action] nella configurazione [!UICONTROL Payment Settings], `Authorize` o `Authorize and Capture`, determina il [flusso di lavoro di rimborso di base](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memos#refund-workflow){target="_blank"} per gli ordini.
 
-Per ulteriori informazioni, vedere la sezione [Impostazione delle azioni di pagamento](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memo-create#payment-action-setting){target="_blank"} di _Emissione di una nota di credito_.
+Per ulteriori informazioni, vedere la sezione [Impostazione delle azioni di pagamento](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/credit-memos/credit-memo-create#payment-action-setting){target="_blank"} di _Emissione di una nota di credito_.

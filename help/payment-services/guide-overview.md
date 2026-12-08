@@ -9,6 +9,12 @@ recommendations: noCatalog
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -25,9 +31,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '539'
+source-wordcount: '553'
 ht-degree: 1%
 ---
 
@@ -56,6 +62,8 @@ Questa guida tratta i seguenti argomenti:
 Se sei curioso di sapere come [!DNL Payment Services] può trasformare le tue operazioni di e-commerce o se hai bisogno di ulteriori indicazioni tecniche su [!DNL Payment Services] per Adobe Commerce e Magento Open Source, questa guida ti offre una panoramica.
 
 Per una panoramica delle soluzioni di pagamento predefinite, incluse le funzionalità e i vantaggi, inizia con [Vantaggi chiave](introduction.md). Per istruzioni dettagliate sull&#39;implementazione, vai a [Onboarding](onboard.md).
+
+Per gli archivi che utilizzano Hyvä, vedere le istruzioni di installazione per [Temi Hyvä](hyva-themes.md) e [Estrazione Hyvä](hyva-checkout.md).
 
 <table style="table-layout:fixed">
 <tr style="border: 0;">
@@ -130,16 +138,16 @@ Per una panoramica delle soluzioni di pagamento predefinite, incluse le funziona
 
 >[!MORELIKETHIS]
 >
-> * [[!DNL Adobe Commerce] 2.4 Guida utente](https://experienceleague.adobe.com/it/docs/commerce-admin/user-guides/home)—Documentazione incentrata sul commerciante per [!DNL Adobe Commerce] e [!DNL Magento Open Source]
-> * [[!DNL Adobe Commerce] 2.4 Guida utente](https://experienceleague.adobe.com/it/docs/commerce-admin/user-guides/home)—Documentazione incentrata sugli sviluppatori utilizzata per generare e personalizzare [!DNL Adobe Commerce] o [!DNL Magento Open Source]
+> * [[!DNL Adobe Commerce] 2.4 Guida utente](https://experienceleague.adobe.com/en/docs/commerce-admin/user-guides/home)—Documentazione incentrata sul commerciante per [!DNL Adobe Commerce] e [!DNL Magento Open Source]
+> * [[!DNL Adobe Commerce] 2.4 Guida utente](https://experienceleague.adobe.com/en/docs/commerce-admin/user-guides/home)—Documentazione incentrata sugli sviluppatori utilizzata per generare e personalizzare [!DNL Adobe Commerce] o [!DNL Magento Open Source]
 > * [Note sulla versione](release-notes.md)—Ulteriori informazioni sulle prossime versioni, sui dettagli del prodotto e sulle versioni di Adobe Commerce che supportano l&#39;estensione [!DNL Payment Services]
-> * [Centro assistenza](https://experienceleague.adobe.com/it/docs/commerce-knowledge-base/kb/overview) - Cerca articoli relativi alla risoluzione dei problemi relativi a [!DNL Payment Services] nella Knowledge Base
-> * [Ticket di supporto](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case): i clienti Commerce possono inviare un ticket per ricevere ulteriore assistenza
+> * [Centro assistenza](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/overview) - Cerca articoli relativi alla risoluzione dei problemi relativi a [!DNL Payment Services] nella Knowledge Base
+> * [Ticket di supporto](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case): i clienti Commerce possono inviare un ticket per ricevere ulteriore assistenza
 
 ## Supporto
 
 Se hai bisogno di informazioni o se hai domande non trattate in questa guida su [!DNL Payment Services], contatta il tuo rappresentante commerciale [!DNL Payment Services] o utilizza le risorse disponibili nella tua Home di [!DNL Payment Services]:
 
->[!VIDEO](https://video.tv.adobe.com/v/3448235?captions=ita)
+>[!VIDEO](https://video.tv.adobe.com/v/3447836)
 
 Vedi [Quale [!DNL Payment Services] opzione è adatta a te?](compatibility.md#which-payment-services-option-is-right-for-you) argomento per verificare quale è l&#39;opzione [!DNL Payment Services] più adatta alle tue esigenze.

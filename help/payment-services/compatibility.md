@@ -9,6 +9,12 @@ TQID: 'https://experienceleague.adobe.com/UUD0IiEiwh0sZKMkclOJtoC2bKYcmDN3WAWD16
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
@@ -26,14 +32,14 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '499'
+source-wordcount: '533'
 ht-degree: 0%
 ---
 # Compatibilità per [!DNL Payment Services]
 
-[!DNL Payment Services] è disponibile per [!DNL Adobe Commerce as a Cloud Service], tutte le versioni supportate di [!DNL Adobe Commerce on Cloud] e on-premise e Magento Open Source. Per informazioni specifiche sulla versione, vedere la pagina [Criteri del ciclo di vita](https://experienceleague.adobe.com/it/docs/commerce-operations/release/planning/lifecycle-policy).
+[!DNL Payment Services] è disponibile per [!DNL Adobe Commerce as a Cloud Service], tutte le versioni supportate di [!DNL Adobe Commerce on Cloud] e on-premise e Magento Open Source. Per informazioni specifiche sulla versione, vedere la pagina [Criteri del ciclo di vita](https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy).
 
 ## Prerequisiti
 
@@ -45,13 +51,17 @@ Per utilizzare [!DNL Payment Services], devi prima connettere la tua istanza Com
 
    >[!TIP]
    >
-   > Per ulteriori informazioni, guarda il video tutorial su [Adobe Commerce Services Connector](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector).
+   > Per ulteriori informazioni, guarda il video tutorial su [Adobe Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector).
 
 1. Se hai già connesso l&#39;istanza, passa alla pagina [onboarding](onboard.md) per i passaggi successivi.
 
 >[!IMPORTANT]
 >
 > Tutti i commercianti autorizzati per [!DNL Payment Services] possono utilizzare **uno spazio dati produzione** e **due spazi dati test**.
+
+## Compatibilità con Hyvä
+
+I moduli di compatibilità sono disponibili per i temi Hyvä e il Checkout Hyvä su [!DNL Adobe Commerce] e [!DNL Magento Open Source]. Consulta [Requisiti dei temi Hyvä](hyva-themes.md#requirements) e [Requisiti di estrazione Hyvä](hyva-checkout.md#requirements) per le versioni e i prerequisiti supportati.
 
 ## Esperienza [!DNL Payment Services] standard e avanzata
 
@@ -63,7 +73,7 @@ Per utilizzare [!DNL Payment Services], devi prima connettere la tua istanza Com
 
 ### Qual è l&#39;opzione [!DNL Payment Services] più adatta alle tue esigenze?
 
->[!VIDEO](https://video.tv.adobe.com/v/3447926?captions=ita)
+>[!VIDEO](https://video.tv.adobe.com/v/3447811)
 
 Per ulteriori informazioni sulla configurazione dell&#39;estensione [!DNL Payment Services], vedere [Connect](connect.md).
 
@@ -109,19 +119,19 @@ Per ulteriori informazioni sulla configurazione dell&#39;estensione [!DNL Paymen
 
 ![verifica](assets/icon-check.png) (funzionalità di determinazione prezzi L2/L3 - solo Stati Uniti)
 
-![check](assets/icon-check.png) disponibile in 37 paesi. Australia, Austria, Belgio, Bulgaria, Canada, Cina, Cipro, Repubblica ceca, Danimarca, Estonia, Finlandia, Francia, Germania, Grecia, Hong Kong, Irlanda, Italia, Giappone, Lettonia, Liechtenstein, Lituania, Lussemburgo, Malta, Messico, Norvegia, Paesi Bassi, Polonia, Portogallo, Romania, Singapore, Slovacchia, Slovenia, Spagna, Svezia, Regno Unito, Stati Uniti. **Tariffe negoziate disponibili in Stati Uniti (USA), Canada (CA), Australia (AU), Francia (FR), Regno Unito (GB), Italia (IT), Paesi Bassi (NL), Germania (DE)**
+![check](assets/icon-check.png) Disponibile in 37 paesi tra cui Australia, Austria, Belgio, Bulgaria, Canada, Cina, Cipro, Repubblica Ceca, Danimarca, Estonia, Finlandia, Francia, Germania, Grecia, Hong Kong, Ungheria, Irlanda, Italia, Giappone, Lettonia, Liechtenstein, Lituania, Lussemburgo, Malta, Messico, Norvegia, Paesi Bassi, Polonia, Portogallo, Romania, Singapore, Slovacchia, Slovenia, Spagna, Svezia, Regno Unito, Stati Uniti. **Tariffe negoziate disponibili in Stati Uniti (USA), Canada (CA), Australia (AU), Francia (FR), Regno Unito (GB), Italia (IT), Paesi Bassi (NL), Germania (DE)**
 
 [![ulteriori informazioni](assets/learn-more-button.svg)](onboard.md)
 
 >[!ENDTABS]
 
-Per ulteriori informazioni sulla versione e sulle specifiche della versione, consulta le pagine [Ciclo di vita](https://experienceleague.adobe.com/it/docs/commerce-operations/release/planning/lifecycle-policy) e [[!DNL Payment Services] note sulla versione](release-notes.md).
+Per ulteriori informazioni sulla versione e sulle specifiche della versione, consulta le pagine [Ciclo di vita](https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy) e [[!DNL Payment Services] note sulla versione](release-notes.md).
 
 Per istruzioni complete e avviare il processo di onboarding, consulta [Introduzione a [!DNL Payment Services]](onboard.md).
 
 ### Carte di credito accettate e valute
 
-[!DNL Payment Services] accetta le valute dei paesi in cui è disponibile. Per ulteriori informazioni sull&#39;impostazione dei tassi di cambio, vedere [Configurazione della valuta](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/site-store/currency/currency-configuration).
+[!DNL Payment Services] accetta le valute dei paesi in cui è disponibile. Per ulteriori informazioni sull&#39;impostazione dei tassi di cambio, vedere [Configurazione della valuta](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/site-store/currency/currency-configuration).
 
 Per ulteriori informazioni sulle valute e sui metodi di pagamento disponibili con i prodotti e i servizi PayPal, consulta le pagine seguenti:
 

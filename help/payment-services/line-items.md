@@ -7,6 +7,12 @@ exl-id: f690ff94-f83d-4525-9d52-1dea25a71060
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -17,9 +23,9 @@ feature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '685'
 ht-degree: 0%
 ---
 # Elementi riga per [!DNL Payment Services]
@@ -34,7 +40,7 @@ Queste informazioni sono utili per il servizio clienti, la gestione degli ordini
 
 ## Configurare gli elementi riga
 
-Gli elementi riga sono abilitati per impostazione predefinita per [!DNL Payment Services]. Per configurare:
+[!DNL Payment Services] abilita gli elementi riga per impostazione predefinita. Per configurarne le impostazioni, segui la procedura riportata di seguito:
 
 1. Nella barra laterale _Admin_, passa a **[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**.
 
@@ -42,7 +48,7 @@ Gli elementi riga sono abilitati per impostazione predefinita per [!DNL Payment 
 
 1. Espandere la sezione _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_.
 
-1. Nella sezione _[!UICONTROL Payment Services]_, espandere la sezione&#x200B;_[!UICONTROL Line Items]_.
+1. Nella sezione _[!UICONTROL Payment Services]_, espandere la sezione_[!UICONTROL Line Items]_.
 
 1. Per **[!UICONTROL Line Items Enabled]**, selezionare `Yes` per abilitare (impostazione predefinita) o `No` per disabilitare gli elementi riga.
 
@@ -60,7 +66,7 @@ Per visualizzare gli elementi riga:
 
 1. Fai clic su **Attività** > **Tutte le transazioni**.
 
-1. Seleziona l’ordine desiderato e visualizzane gli elementi:
+1. Select l’ordine desiderato e visualizzarne gli elementi:
 
    > Esempio di elementi riga nella vista del dashboard acquirente
 
@@ -88,7 +94,7 @@ L&#39;oggetto `unit_amount` contiene i seguenti attributi:
 
 | Attributo | Tipo di dati | Descrizione |
 | --- | --- | --- |
-| `currency_code` | Stringa! | Codice valuta ISO-4217 di [tre caratteri](https://developer.paypal.com/api/rest/reference/currency-codes/) che identifica la valuta. |
+| `currency_code` | Stringa! | Codice valuta ISO-4217 di [tre caratteri](https://developer.paypal.com/api/codes/currency) che identifica la valuta. |
 | `value` | Stringa! | Indica il valore dell&#39;elemento. `currency_code` determina il numero richiesto di cifre decimali, se presenti. |
 
 ### Attributi `tax`
@@ -97,7 +103,7 @@ L&#39;oggetto `tax` contiene i seguenti attributi:
 
 | Attributo | Tipo di dati | Descrizione |
 | --- | --- | --- |
-| `currency_code` | Stringa! | Codice valuta ISO-4217 di [tre caratteri](https://developer.paypal.com/api/rest/reference/currency-codes/) che identifica la valuta. |
+| `currency_code` | Stringa! | Codice valuta ISO-4217 di [tre caratteri](https://developer.paypal.com/api/codes/currency) che identifica la valuta. |
 | `value` | Stringa! | Indica il valore dell&#39;elemento. Dipende da ogni `currency_code` per il numero richiesto di cifre decimali. |
 
 ### Attributi `upc`
@@ -156,11 +162,11 @@ L&#39;oggetto `upc` contiene i seguenti attributi:
 
 +++
 
-Per ulteriori informazioni su questi campi e sulle relative limitazioni, consulta la [documentazione per gli sviluppatori di PayPal sulle righe](https://developer.paypal.com/docs/api/orders/v2/#definition-line_item){target=_blank}.
+Per ulteriori informazioni su questi campi e sulle relative limitazioni, consulta la [documentazione per gli sviluppatori di PayPal sulle righe](https://developer.paypal.com/api/orders/v2/definitions/line_item){target=_blank}.
 
 ## Gestisci righe
 
-Adobe Commerce [calcola l&#39;imposta in base all&#39;importo totale per ogni riga](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/site-store/taxes/taxes#warning-messages){target=_blank}. Ciò può causare problemi di arrotondamento se vengono ordinate più quantità dello stesso articolo o se nel catalogo vengono visualizzati prezzi comprensivi di imposte. In questi casi, la quantità totale può essere divisa in due righe, ma la quantità sarà uguale al totale degli articoli ordinati.
+Adobe Commerce [calcola l&#39;imposta in base all&#39;importo totale per ogni riga](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/site-store/taxes/taxes#warning-messages){target=_blank}. Ciò può causare problemi di arrotondamento se vengono ordinate più quantità dello stesso articolo o se nel catalogo vengono visualizzati prezzi comprensivi di imposte. In questi casi, la quantità totale può essere divisa in due righe, ma la quantità sarà uguale al totale degli articoli ordinati.
 
 > Esempio di elementi riga con problemi di arrotondamento nella vista dashboard esercente
 
@@ -168,9 +174,9 @@ Adobe Commerce [calcola l&#39;imposta in base all&#39;importo totale per ogni ri
 
 +++Come Adobe Commerce calcola un problema di arrotondamento nelle righe
 
-Gli elementi riga per [!DNL Payment Services] bilanciano questo problema di arrotondamento in modo che il valore `unit_amount` o `unit_tax` corrisponda all&#39;importo totale per l&#39;ordine. Per risolvere il problema di arrotondamento, un elemento può essere diviso in due righe:
+Gli elementi riga per [!DNL Payment Services] risolvono questo problema di arrotondamento in modo che il valore `unit_amount` o `unit_tax` corrisponda all&#39;importo totale per l&#39;ordine. Per risolvere il problema di arrotondamento, un elemento può essere diviso in due righe:
 
-* Quando il problema di arrotondamento viene visualizzato su `unit_amount`, l&#39;esercente dovrebbe notare una differenza nel prezzo di questa linea aggiuntiva.
+* Quando il problema di arrotondamento viene visualizzato su `unit_amount`, l&#39;esercente rileva una differenza di prezzo su questa linea aggiuntiva.
 * Quando il problema di arrotondamento viene visualizzato su `unit_tax`, non verrà visualizzata alcuna differenza sui singoli elementi di riga perché `tax` non è visualizzato nella griglia, ma solo come totale nella parte inferiore.
 
 +++

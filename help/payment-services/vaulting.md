@@ -6,6 +6,12 @@ feature: Payments, Checkout, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,7 +28,7 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '578'
 ht-degree: 0%
@@ -49,7 +55,7 @@ I clienti connessi possono archiviare un metodo di pagamento nel dashboard **Il 
 
 1. Passa a **[!UICONTROL Stored Payment Methods]** nella barra di navigazione a sinistra per visualizzare tutti i metodi di pagamento memorizzati.
 
-   Per ulteriori informazioni, vedere [Metodi di pagamento memorizzati](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/payments/stored-payment-methods).
+   Per ulteriori informazioni, vedere [Metodi di pagamento memorizzati](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/payments/stored-payment-methods).
 
 1. Il cliente fa clic su **[!UICONTROL Add New Card]** per memorizzare una nuova scheda.
 
@@ -90,10 +96,10 @@ Puoi usare le carte ad archivio nell&#39;Amministratore solo se il cliente ha un
 
 Per creare un ordine nell’amministratore per un cliente utilizzando la sua carta di credito archiviata:
 
-1. [Crea un ordine e aggiungi prodotti](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order).
-1. In _[!UICONTROL Payment & Shipping Information]_, selezionare **[!UICONTROL Stored Cards]**&#x200B;come metodo di pagamento.
-1. Seleziona il metodo di pagamento con carta di credito archiviata desiderato.
-1. Dopo aver completato tutti gli altri passaggi necessari per l&#39;ordine, [invialo](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order?lang=en#step-3%3A-submit-the-order).
+1. [Crea un ordine e aggiungi prodotti](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order).
+1. In _[!UICONTROL Payment & Shipping Information]_, selezionare **[!UICONTROL Stored Cards]**come metodo di pagamento.
+1. Select il metodo di pagamento con carta di credito archiviata desiderato.
+1. Dopo aver completato tutti gli altri passaggi necessari per l&#39;ordine, [invialo](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order?lang=en#step-3%3A-submit-the-order).
 
    ![Utilizza carta di credito archiviata in Amministratore per il cliente](assets/admin-vaultedcard.png){width="600" zoomable="yes"}
 

@@ -6,6 +6,12 @@ feature: Payments, Checkout, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,7 +28,7 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '244'
 ht-degree: 0%
@@ -31,14 +37,14 @@ ht-degree: 0%
 
 [!DNL Payment Services] supporta la funzionalità esistente di Commerce per la cancellazione delle transazioni. Un void rilascia fondi in un conto della carta di credito o di debito che sono detenuti da un&#39;autorizzazione per l&#39;importo dell&#39;acquisto. Le transazioni possono essere annullate solo se il pagamento non è stato ancora acquisito.
 
-* Se il tuo Negozio è [configurato](https://experienceleague.adobe.com/it/docs/commerce-admin/config/sales/payment-methods/payment-methods#payment-actions){target="_blank"} per autorizzare solo (non acquisire) i fondi presso il punto vendita, un acquisto dal tuo Negozio determina un ordine con stato `Processing` nell&#39;Amministratore di Commerce.
+* Se il tuo Negozio è [configurato](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods#payment-actions){target="_blank"} per autorizzare solo (non acquisire) i fondi presso il punto vendita, un acquisto dal tuo Negozio determina un ordine con stato `Processing` nell&#39;Amministratore di Commerce.
 
-* È inoltre possibile [annullare un ordine](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order){target="_blank"} non fatturato. Anche eventuali autorizzazioni non acquisite vengono annullate nell’ambito di tale processo di annullamento.
+* È inoltre possibile [annullare un ordine](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/assist/customer-account-create-order){target="_blank"} non fatturato. Anche eventuali autorizzazioni non acquisite vengono annullate nell’ambito di tale processo di annullamento.
 
 >[!NOTE]
 >
 >L’annullamento di un ordine genera anche un annullamento, ma l’annullamento di un ordine non attiva l’annullamento.
 
-Per ulteriori informazioni sui passaggi di base di un ordine, consulta l&#39;argomento [Flusso di lavoro dell&#39;ordine](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/orders/order-processing){target="_blank"} nella guida utente di base.
+Per ulteriori informazioni sui passaggi di base di un ordine, consulta l&#39;argomento [Flusso di lavoro dell&#39;ordine](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/order-processing){target="_blank"} nella guida utente di base.
 
-Per informazioni sulla funzionalità di annullamento e su come annullare una transazione dell&#39;ordine, vedere [Elaborazione di un ordine](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/orders/order-processing#process-an-order){target="_blank"} nella guida utente di base.
+Per informazioni sulla funzionalità di annullamento e su come annullare una transazione dell&#39;ordine, vedere [Elaborazione di un ordine](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/order-processing#process-an-order){target="_blank"} nella guida utente di base.
