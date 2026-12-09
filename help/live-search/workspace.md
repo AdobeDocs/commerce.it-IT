@@ -19,9 +19,9 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: 127067a1ef47c7d9e51c5792e03b568dd818fe8e
+source-git-commit: 95022b175b70240714e2fee79f08c149907beabf
 workflow-type: tm+mt
-source-wordcount: '2361'
+source-wordcount: '2389'
 ht-degree: 0%
 ---
 # Configurazione di Live Search
@@ -36,6 +36,8 @@ Per garantire che ogni area funzionale nell’area di lavoro contenga i dati cor
 
 1. Luma: la raccolta dati è disponibile per impostazione predefinita.
 1. Headless: la raccolta dei dati deve essere configurata manualmente, a seconda dell’implementazione in vetrina.
+
+Per un&#39;introduzione alle risorse per sviluppatori collegate, vedi [Guida agli eventi Adobe Commerce Storefront](./developer-documentation.md) nella documentazione di Adobe Developer. Questa guida descrive gli eventi della vetrina, la raccolta di eventi e la configurazione.
 
 Per ulteriori informazioni sugli eventi richiesti da aggiungere per una vetrina headless, consulta la seguente documentazione:
 
@@ -70,8 +72,8 @@ Per produrre risultati con targeting elevato, controlla il set di attributi di p
 La procedura seguente illustra come consentire la ricerca di attributi:
 
 1. In Amministrazione, vai a **Archivi** > *Attributo* > **Prodotto**.
-1. Selezionare l&#39;attributo che si desidera rendere ricercabile, ad esempio `color`.
-1. Selezionare **Proprietà storefront** e impostare **Usa nella ricerca** su `yes`.
+1. Select l&#39;attributo che si desidera rendere ricercabile, ad esempio `color`.
+1. Proprietà Select **Storefront** e **Utilizzo nella ricerca** impostato su `yes`.
 
 [!DNL Live Search] rispetta anche il [peso](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/catalog/search/search-results#weighted-search) di un attributo di prodotto, come impostato in Adobe Commerce. Gli attributi con un peso maggiore appaiono più elevati nei risultati di ricerca.
 

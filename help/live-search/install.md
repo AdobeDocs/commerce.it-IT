@@ -1,6 +1,6 @@
 ---
-title: Introduzione a [!DNL Live Search]
-description: Scopri i requisiti di sistema e i passaggi di installazione per [!DNL Live Search] da Adobe Commerce.
+title: Installa o aggiorna [!DNL Live Search]
+description: Scopri i requisiti di sistema e i passaggi per installare o aggiornare [!DNL Live Search] da Adobe Commerce.
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 exl-id: 45b985f1-9afb-4a07-93e8-f2fe231c5400
@@ -41,16 +41,16 @@ topic_v2:
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
 last-update: 2026-09-16
-source-git-commit: f6d90c3e1f57fbae87c87645c6914c19c4b731b7
+source-git-commit: 70a28237d3c5b35e70f47002b7c1f3066f9c125d
 workflow-type: tm+mt
-source-wordcount: '2978'
+source-wordcount: '2987'
 ht-degree: 0%
 ---
-# Configurazione per il successo con [!DNL Live Search]
+# Installa o aggiorna [!DNL Live Search]
 
 Adobe Commerce [!DNL Live Search] e [[!DNL Catalog Service]](../catalog-service/guide-overview.md) collaborano per fornire una soluzione di ricerca efficiente, pertinente e intuitiva. Questa soluzione consente ai clienti di trovare rapidamente ciò di cui hanno bisogno. In particolare, [!DNL Catalog Service] fa emergere i dati del catalogo per i servizi SaaS, ad esempio [!DNL Live Search] da utilizzare.
 
-Questo articolo fornisce istruzioni dettagliate per l&#39;implementazione di [!DNL Live Search] con [!DNL Catalog Service].
+Questo articolo fornisce istruzioni dettagliate per l&#39;implementazione di [!DNL Live Search] con [!DNL Catalog Service]. Per aggiornare un&#39;installazione esistente, vedi [Aggiornamento di Live Search](#updating-live-search).
 
 ## Pubblico
 
@@ -199,7 +199,7 @@ Seguire queste istruzioni se si sta installando [!DNL Live Search] in un&#39;ist
    - Feed categorie
    - Feed di autorizzazioni categoria
 
-1. Abilitare l&#39;estensione [!DNL Live Search] e disabilitare [!DNL OpenSearch] (moduli Magento Elasticsearch e OpenSearch).
+1. Abilita l&#39;estensione [!DNL Live Search] e disabilita [!DNL OpenSearch] (moduli Magento Elasticsearch e OpenSearch).
 
    ```bash
    bin/magento module:enable Magento_LiveSearchAdapter Magento_LiveSearchStorefrontPopover Magento_LiveSearchProductListing
@@ -299,14 +299,14 @@ Se la versione di [!DNL Live Search] è precedente alla 4.0.0+, è necessario ab
 
    ![Abilita widget elenco prodotti](assets/ls-admin-enable-widget.png)
 
-Quando si modifica questa configurazione, viene visualizzato il messaggio `Page cache is invalidated`. Per salvare le modifiche, è necessario svuotare la cache di Magento.
+Quando si modifica questa configurazione, viene visualizzato il messaggio `Page cache is invalidated`. Per salvare le modifiche, scarica la cache di Magento.
 
 1. Accedere alla pagina [Gestione cache](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/tools/cache-management) effettuando una delle operazioni seguenti:
 
    - Fare clic sul collegamento **[!UICONTROL Cache Management]** nel messaggio sopra l&#39;area di lavoro.
    - Nella barra laterale _Admin_, passa a **[!UICONTROL System]** > _[!UICONTROL Tools]_>**[!UICONTROL Cache Management]**.
 
-1. Selezionare la **configurazione** [!UICONTROL Cache Type] e fare clic su **[!UICONTROL Flush Magento Cache]**.
+1. Select la **configurazione** [!UICONTROL Cache Type] e fare clic su **[!UICONTROL Flush Magento Cache]**.
 
    Le modifiche alla vetrina vengono apportate subito dopo il flushing della cache.
 
@@ -348,7 +348,7 @@ In questo scenario, puoi personalizzare il JavaScript in base alle tue esigenze 
 - [Repo widget PLP](https://github.com/adobe/storefront-product-listing-page)
 - [Archivio barra di ricerca](https://github.com/adobe/storefront-search-as-you-type)
 
-## Aggiornamento di [!DNL Live Search]
+## Aggiornamento di [!DNL Live Search] {#updating-live-search}
 
 Prima di aggiornare [!DNL Live Search], controllare la versione di [!DNL Live Search] installata tramite Composer.
 

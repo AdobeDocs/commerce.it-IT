@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 51684cdeb0f1e9f82c3dc5eee935510ddcf169f1
+source-git-commit: e3aef9c6f07c6ebda67dbadd8f7f5e202b8537fe
 workflow-type: tm+mt
-source-wordcount: '11751'
+source-wordcount: '11715'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -84,24 +84,24 @@ Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Uni
 
 ## Dicembre 2026 - #2 sulla versione {#latest}
 
-[!BADGE Sandbox]{type=Caution tooltip="Gli elementi elencati sono attualmente disponibili solo negli ambienti Sandbox. Adobe rende disponibili le nuove versioni negli ambienti Sandbox per fornire il tempo di testare le modifiche imminenti prima che la versione sia disponibile negli ambienti di produzione."}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE Produzione]{type=Neutral tooltip="Gli elementi elencati sono attualmente disponibili negli ambienti di produzione."}
 
-I seguenti elementi saranno rilasciati negli ambienti di produzione l’8 dicembre 2026.
+I seguenti elementi sono stati rilasciati negli ambienti di produzione l’8 dicembre 2026.
 
 >[!BEGINSHADEBOX]
 
 ### Allega file PDF alle e-mail personalizzate
 
-L&#39;endpoint REST [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) accetta ora un array `attachments` facoltativo che consente di inviare file, ad esempio un&#39;etichetta di ritorno, con un&#39;e-mail. <!-- ACCS-2224 -->
+L&#39;endpoint REST [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email#attach-files-to-an-email) accetta ora un array `attachments` facoltativo che consente di inviare file, ad esempio un&#39;etichetta di ritorno, con un&#39;e-mail. <!-- ACCS-2224 -->
 
 1. Carica il file con gli [endpoint di caricamento predefiniti](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads), impostando `mediaResourceType` su `CUSTOM_EMAIL_ATTACHMENT`.
 1. Invia `key` restituito dal caricamento nell&#39;array `attachments`, con un elemento `filename` facoltativo da mostrare al destinatario.
 
 ### Annulla gli articoli ordine selezionati
 
-Il nuovo endpoint REST `POST /V1/orders/:orderId/cancel-items` annulla gli elementi dell&#39;ordine selezionati senza influire sul resto dell&#39;ordine.<!-- ACCS-2379, ACCS-2380 -->
+Il nuovo endpoint REST [`POST /V1/orders/:orderId/cancel-items`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/order-management#cancel-selected-order-items) annulla gli elementi dell&#39;ordine selezionati senza influire sul resto dell&#39;ordine. <!-- ACCS-2379, ACCS-2380 -->
 
 L&#39;annullamento degli elementi selezionati non comporta l&#39;annullamento di pagamenti o l&#39;attivazione di webhook di annullamento dell&#39;intero ordine.
 
@@ -113,12 +113,6 @@ I webhook di raccolta dei totali fuori processo e di raccolta delle imposte ora 
 * Le righe prodotto in `oopQuote.items` del payload del webhook di raccolta imposte includono `line_key` dell&#39;elemento del carrello corrispondente. <!-- CEXT-7102, ACCS-2275 -->
 * Nelle risposte al prezzo dell&#39;articolo e allo sconto, fare riferimento a un articolo non salvato dal relativo `line_key`. Utilizzare `line_key` invece di `item_id` in una voce `price_updates` o le chiavi di riga elenco in `discount_item_id_array`.
 * Gli elementi del carrello nei payload del webhook dell&#39;agente di raccolta dei totali fuori processo ora includono `is_virtual`, che include elementi non salvati. <!-- ACCS-2383 -->
-
-### Elencare le catene di modifica degli ordini di un cliente
-
-Il nuovo oggetto GraphQL `Customer.order_chains` elenca le catene di modifica degli ordini di un cliente, un ordine originale e ogni ordine modificato da esso per la visualizzazione dello store corrente. Vengono elencate per prime le catene con l’attività più recente. <!-- ACCS-2226, ACCS-2248 -->
-
-Per abilitare questa funzione, contatta il tuo Customer Success Manager Adobe Commerce o crea un ticket di supporto.
 
 ### Contrassegna le tariffe di spedizione come non disponibili
 
@@ -132,7 +126,7 @@ Il nuovo webhook `plugin.magento.out_of_process_payment_methods.api.refund_reque
 
 ### Recuperare i prodotti confrontati per la creazione di ordini amministratore
 
-I nuovi endpoint REST per amministratori restituiscono i prodotti confrontati di un cliente, pertanto una pagina Crea ordine personalizzata creata con [!DNL Admin UI SDK] può aggiungerli al carrello.
+I nuovi [endpoint REST per amministratori](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-compare-lists) restituiscono i prodotti confrontati di un cliente, pertanto una pagina Crea ordine personalizzata creata con [!DNL Admin UI SDK] può aggiungerli al carrello.
 
 * `GET /V1/customers/:customerId/compare-list/items` restituisce i prodotti nell&#39;elenco di confronto del cliente. <!-- ACCS-2331 -->
 
@@ -147,7 +141,7 @@ Questa funzionalità richiede l&#39;attivazione di [report](https://experiencele
 
 ### Imposta date di scadenza per i singoli coupon
 
-Le regole di prezzo del carrello che utilizzano un coupon specifico ora possono impostare una data di scadenza per ciascun codice coupon. <!-- CCSAAS-5883 -->
+Le regole di prezzo del carrello che utilizzano un coupon specifico ora possono impostare una [data di scadenza per ogni codice coupon](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#coupon-expiration-dates). <!-- CCSAAS-5883 -->
 
 Per utilizzare le date di scadenza del coupon, attivare **[!UICONTROL Use individual coupon expiration dates]** nella regola prezzo carrello. Questa opzione è disponibile per le regole [!UICONTROL Specific Coupon] che non generano automaticamente i codici coupon.
 
