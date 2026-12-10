@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: e3aef9c6f07c6ebda67dbadd8f7f5e202b8537fe
+source-git-commit: 6ccccc38ed86267d53fd616c7d6642d349f196bb
 workflow-type: tm+mt
-source-wordcount: '11715'
+source-wordcount: '11742'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -107,7 +107,7 @@ L&#39;annullamento degli elementi selezionati non comporta l&#39;annullamento di
 
 ### Identificare gli elementi del carrello non salvati nei webhook
 
-I webhook di raccolta dei totali fuori processo e di raccolta delle imposte ora utilizzano i tasti di riga del carrello aggiunti in [Webhook di Adobe Commerce 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), in modo che le app possano funzionare con gli elementi del carrello prima che vengano salvati:
+I webhook non elaborati dell&#39;agente di raccolta [totali](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/totals-collector-development-considerations#identify-cart-items) e della [raccolta imposte](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/tax-use-cases#identify-cart-items) utilizzano ora le chiavi della riga del carrello aggiunte nei [webhook Adobe Commerce 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), in modo che le app possano funzionare con gli elementi del carrello prima che vengano salvati:
 
 * I payload totali del webhook dell&#39;agente di raccolta (sconti, tariffe personalizzate e prezzi degli articoli) includono `line_key` e `parent_line_key` di ogni elemento del carrello.
 * Le righe prodotto in `oopQuote.items` del payload del webhook di raccolta imposte includono `line_key` dell&#39;elemento del carrello corrispondente. <!-- CEXT-7102, ACCS-2275 -->
