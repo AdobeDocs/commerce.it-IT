@@ -1,12 +1,12 @@
 ---
-source-git-commit: 06042742e80262e45d6f0ccd11036d48a861f267
+source-git-commit: 2dfbe2a0e2f608fd7ba24e88673c97cc581c2292
 workflow-type: tm+mt
-source-wordcount: '443'
+source-wordcount: '430'
 ht-degree: 0%
 ---
 <!--
 SOURCE OF TRUTH: Edit this file in the commerce.en repo:
-https://github.com/Adobe-Enterprise-Docs/commerce.it-IT/blob/main/help/_includes/ccdm-shared/merchandising/facets/add.md
+https://github.com/Adobe-Enterprise-Docs/commerce.en/blob/main/help/_includes/ccdm-shared/merchandising/facets/add.md
 
 This content is shared by the Adobe Commerce Optimizer Guide (commerce.en) and the
 Merchandising Services with CCDM Guide (commerce-admin.en). Changes made in commerce.en
@@ -72,7 +72,7 @@ Il pin cambia colore quando si fa clic e viene utilizzato per spostare il facet 
 1. Fare clic su **Elimina**.
 1. Quando viene richiesto di confermare, fare clic su **Elimina facet**.
 
-   Il facet eliminato scompare immediatamente dalle richieste non memorizzate nella cache. Le richieste memorizzate nella cache possono continuare a essere visualizzate fino a 15 minuti.
+   Il facet eliminato scompare immediatamente dalla vetrina.
 
 ## Informazioni aggiuntive
 
