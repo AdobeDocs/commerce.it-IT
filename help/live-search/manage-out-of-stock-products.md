@@ -23,9 +23,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 972fd39b5fea0a15f33cb9035cc796ff061bf511
 workflow-type: tm+mt
-source-wordcount: '451'
+source-wordcount: '495'
 ht-degree: 0%
 ---
 # Gestire i prodotti esauriti
@@ -40,17 +40,23 @@ L&#39;attributo di Adobe Commerce Stock `quantity_and_stock_status` non è suppo
 
 Utilizza uno dei seguenti approcci per nascondere i prodotti esauriti.
 
-### Configurazione Commerce
+### Configurazione Commerce {#commerce-configuration}
 
-1.Da *Amministratore*, passare a **[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**>**[!UICONTROL Catalog]**>**[!UICONTROL Inventory]**.
+Utilizza la configurazione inventario per nascondere i prodotti esauriti dalle query in vetrina che passano attraverso il widget PLP.
 
-1.Impostare **[!UICONTROL Display Out of Stock Products]** su **[!UICONTROL No]**.
+>[!IMPORTANT]
+>
+>L&#39;impostazione **[!UICONTROL Display Out of Stock Products]** è disponibile solo in [!DNL Adobe Commerce] sull&#39;infrastruttura cloud e on-premise. Non è disponibile nell&#39;amministratore [!DNL Adobe Commerce as a Cloud Service]. Per [!DNL Adobe Commerce as a Cloud Service], utilizzare il filtro [API](#api-filter).
+
+1. Da *Amministratore*, passa a **[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**>**[!UICONTROL Catalog]**>**[!UICONTROL Inventory]**.
+
+1. Imposta **[!UICONTROL Display Out of Stock Products]** su **[!UICONTROL No]**.
 
 1. Fare clic su **[!UICONTROL Save Config]**.
 
-Quando **[!UICONTROL Display Out of Stock Products]** è impostato su `No`, [!DNL Live Search] aggiunge `inStock = 'no` alle query storefront tramite il widget PLP, pertanto i prodotti esauriti non vengono restituiti.
+Quando **[!UICONTROL Display Out of Stock Products]** è impostato su `No`, [!DNL Live Search] aggiunge un filtro `inStock` = `true` alle query di vetrina tramite il widget PLP, pertanto i prodotti esauriti non vengono restituiti.
 
-### Filtro API
+### Filtro API {#api-filter}
 
 Quando chiami direttamente l&#39;API [!DNL Live Search] (GraphQL o REST), filtra esplicitamente i prodotti esauriti, ad esempio:
 
@@ -81,7 +87,7 @@ Utilizzare questo approccio quando non si instrada la richiesta tramite il [widg
 Per mantenere i prodotti esauriti nel set di risultati ma sempre dopo i prodotti in magazzino quando si ordina per rilevanza, Adobe può abilitare un flag di funzione interno per il tuo ambiente.
 
 - Questo flag di funzione non è esposto nell&#39;interfaccia utente di amministrazione di [!DNL Live Search].
-- Per richiederlo, [contatta il supporto Adobe](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide){target="_blank"} e fai riferimento alla funzionalità per spostare i prodotti esauriti alla fine dei risultati della ricerca.
+- Per richiederlo, [contatta il supporto Adobe](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide){target="_blank"} e fai riferimento alla funzionalità per spostare i prodotti esauriti alla fine dei risultati della ricerca.
 
 >[!NOTE]
 >
@@ -104,4 +110,4 @@ Per nascondere o rimuovere la priorità dei prodotti esauriti nel catalogo, util
 >[!MORELIKETHIS]
 >
 > - [Cerca regole di merchandising](rules.md)
-> - [Configurare le opzioni globali di Inventory management](https://experienceleague.adobe.com/it/docs/commerce-admin/inventory/configuration/configuration)
+> - [Configurare le opzioni globali di Inventory management](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/configuration)

@@ -1,12 +1,12 @@
 ---
-source-git-commit: 4032a0871d0a9b129ad870c93f62a2a7596ea8b7
+source-git-commit: 06042742e80262e45d6f0ccd11036d48a861f267
 workflow-type: tm+mt
-source-wordcount: '463'
+source-wordcount: '443'
 ht-degree: 0%
 ---
 <!--
 SOURCE OF TRUTH: Edit this file in the commerce.en repo:
-https://github.com/Adobe-Enterprise-Docs/commerce.it-IT/blob/main/help/_includes/ccdm-shared/merchandising/facets/add.md
+https://github.com/Adobe-Enterprise-Docs/commerce.en/blob/main/help/_includes/ccdm-shared/merchandising/facets/add.md
 
 This content is shared by the Adobe Commerce Optimizer Guide (commerce.en) and the
 Merchandising Services with CCDM Guide (commerce-admin.en). Changes made in commerce.en
@@ -28,7 +28,7 @@ Qualsiasi attributo di prodotto filtrabile può essere utilizzato come facet. Fa
    - Nell&#39;elenco *Attributi facet*, scegliere l&#39;attributo prodotto che si desidera utilizzare come facet e fare clic su **Aggiungi**.
    - Per trovare un attributo di prodotto specifico, immettere i primi caratteri del nome dell&#39;attributo nella casella *Cerca*. Quindi fare clic su **Aggiungi**.
 
-   Il facet viene aggiunto nella parte inferiore dell&#39;elenco *Facet dinamici* e il pulsante *Pubblica modifiche* diventa disponibile.
+   Il facet viene aggiunto alla fine dell&#39;elenco *Facet dinamici*.
 
 1. Se non è possibile trovare il facet che si desidera aggiungere, utilizzare l&#39;[API metadati](https://developer.adobe.com/commerce/services/reference/rest/#tag/Metadata){target="_blank"} per impostare il parametro `filterable`:
 
@@ -71,12 +71,8 @@ Il pin cambia colore quando si fa clic e viene utilizzato per spostare il facet 
 1. Trova il facet nell&#39;elenco e fai clic sul selettore aggiuntivo (![Altro selettore](/help/assets/ccdm-shared/recommendations/btn-more.png)).
 1. Fare clic su **Elimina**.
 1. Quando viene richiesto di confermare, fare clic su **Elimina facet**.
-Il facet viene rimosso dalla vetrina dopo la pubblicazione delle modifiche.
 
-## Pubblica modifiche
-
-1. Per aggiornare la vetrina con le tue modifiche, fai clic su **[!UICONTROL Publish]**.
-1. Attendi circa 15 minuti prima che gli aggiornamenti vengano visualizzati nel tuo store.
+   Il facet eliminato scompare immediatamente dalle richieste non memorizzate nella cache. Le richieste memorizzate nella cache possono continuare a essere visualizzate fino a 15 minuti.
 
 ## Informazioni aggiuntive
 

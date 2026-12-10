@@ -17,13 +17,11 @@ role_v2:
 topic_v2:
   - id: c4147b6e-073b-4d3c-9ab1-d60f2f4434ef
     internal-label: Behavioral data
-source-git-commit: 0a8adc9dc2c13e0f74fa21b0fbdeb3b904a9bcc6
+source-git-commit: f04d6b923f27116409c9b3b51a3431c8053653df
 workflow-type: tm+mt
-source-wordcount: 2878
+source-wordcount: '2833'
 ht-degree: 0%
-
 ---
-
 # Aggiungi regole
 
 Per creare una regola, il primo passaggio consiste nell’utilizzare l’editor di regole per definire, nel testo della query dell’acquirente, le condizioni che attivano gli eventi associati. Quindi, completa i dettagli della regola, verifica i risultati e pubblica la regola.
@@ -31,7 +29,7 @@ Per creare una regola, il primo passaggio consiste nell’utilizzare l’editor 
 ## Aggiungi una regola
 
 1. In Amministrazione, vai a **Marketing** > SEO &amp; Search > **[!DNL Live Search]**.
-1. Imposta **Ambito** per identificare la [visualizzazione archivio](https://experienceleague.adobe.com/it/docs/commerce-admin/start/setup/websites-stores-views#scope-settings) in cui si applica la regola.
+1. Imposta **Ambito** per identificare la [visualizzazione archivio](https://experienceleague.adobe.com/en/docs/commerce-admin/start/setup/websites-stores-views#scope-settings) in cui si applica la regola.
 1. Fare clic sull&#39;area di lavoro **Ricerca merchandising**.
 1. Fai clic su **Aggiungi regola** per avviare l&#39;editor di regole.
 
@@ -75,7 +73,7 @@ Inizialmente, il riquadro dei test esegue il rendering della query dalla casella
 1. Per creare una regola con più condizioni, fare clic su **Aggiungi condizione**.
 Una regola può avere fino a dieci condizioni. L&#39;operatore logico che unisce due condizioni si basa sull&#39;impostazione *Match* corrente. Per impostazione predefinita, *Match* è `All` e l&#39;operatore logico è `AND`.
 
-1. Seleziona la seconda condizione e immetti il testo della query richiesto.
+1. Select la seconda condizione e immetti il testo della query richiesto.
 
 1. Per modificare la logica della regola, modifica l&#39;impostazione **Corrispondenza** per determinare la corrispondenza tra i criteri di ricerca dell&#39;acquirente e la condizione della query. Imposta **Corrispondenza** su uno dei seguenti elementi:
 
@@ -104,7 +102,7 @@ I proprietari dei negozi possono impostare i seguenti tipi di strategie di class
 * Tendenza: considera gli eventi di visualizzazione della pagina delle ultime 72 ore per gli eventi in background e 24 ore per gli eventi in primo piano.
 * Nessuno: i prodotti vengono ordinati in base alla rilevanza.
 
-Selezionare il tipo di strategia per la regola. Nella finestra **[!UICONTROL Test your rule]** vengono visualizzati i risultati previsti.
+Select il tipo di strategia per la regola. Nella finestra **[!UICONTROL Test your rule]** vengono visualizzati i risultati previsti.
 
 ### Segnali comportamentali per prodotti e varianti configurabili {#behavioral-signals-variants}
 
@@ -143,10 +141,6 @@ Usare questo controllo per bilanciare l&#39;influenza dei **segnali comportament
 
 Utilizza **pin**, **boost** o **bury** quando hai bisogno di prodotti specifici in posizioni esatte o visibilità garantita indipendentemente dai segnali a livello di catalogo. **[!UICONTROL Intelligent Ranking Boost]** ottimizza un peso comportamentale **globale** per tale regola; non sostituisce il controllo a livello di SKU.
 
->[!NOTE]
->
-> Un **[!UICONTROL Intelligent Ranking Boost]** elevato può superare un **incremento manuale** sullo stesso prodotto. Se una SKU potenziata è inferiore a quanto previsto in **[!UICONTROL Test your rule]** o nella vetrina, abbassare **[!UICONTROL Intelligent Ranking Boost]** o **pin** il prodotto in una posizione specifica. Entrambe le modifiche spostano il prodotto con classificazione manuale più in alto nei risultati.
-
 ### Funzionamento del punteggio di classificazione intelligente (ricerca)
 
 Per **regole di ricerca** (e la query di prova nell&#39;editor regole), la classificazione intelligente determina l&#39;ordine finale del prodotto combinando due fattori chiave: **rilevanza testuale** e **segnali comportamentali**. Comprendere come questi fattori interagiscono consente di impostare aspettative realistiche per i risultati della ricerca.
@@ -184,7 +178,7 @@ Consulta [regole di ricerca](./best-practice.md#search-rules) per scoprire come 
 * Se i risultati della classificazione intelligente non sono correlati alle vendite effettive o alle prestazioni di visualizzazione, confermare che tutte le varianti di prodotto pertinenti sono assegnate alla categoria in fase di revisione. Le assegnazioni di categorie di varianti mancanti sono una causa comune e facilmente ignorata di un comportamento di classificazione imprevisto. Consulta [Segnali comportamentali per prodotti e varianti configurabili](#behavioral-signals-variants).
 * Per garantire il corretto funzionamento della classificazione intelligente, assicurati che il **Peso di ricerca** per tutti gli attributi di prodotto utilizzati per la ricerca o il filtraggio (facet) sia pari o inferiore a `5`. Per trovare questa impostazione nell&#39;amministratore [!DNL Commerce]:
 
-  1. Seleziona **Archivi** > _Attributi_ > **Prodotto**.
+  1. Select **Archivi** > _Attributi_ > **Prodotto**.
   1. Cerca l’attributo, ad esempio &quot;name&quot;.
   1. Nella pagina **Informazioni attributo** > **Proprietà storefront**, impostare lo spessore della ricerca su minore o uguale a `5`.
 
