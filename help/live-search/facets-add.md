@@ -15,9 +15,9 @@ role_v2:
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: a652b6d5659dd6d5aede27d771736222b72b9c5e
+source-git-commit: fe34f3ea31f9901fb0710012bf2034f624ad1b28
 workflow-type: tm+mt
-source-wordcount: '622'
+source-wordcount: '620'
 ht-degree: 3%
 ---
 # Aggiungi facet
@@ -40,7 +40,8 @@ Qualsiasi attributo di prodotto filtrabile può essere utilizzato come facet ad 
    * Per trovare un attributo di prodotto specifico, immettere i primi caratteri del nome dell&#39;attributo nella casella *Cerca*. Quindi fare clic su **Aggiungi**.
 
      Per configurare intervalli e raggruppamenti di price faceting, fare riferimento a [Impostazioni](settings.md). Per ulteriori informazioni, vai a [Tipi di facet](facets-type.md).
-     Il facet viene aggiunto all&#39;elenco *Facet dinamici* in ordine crescente e il pulsante *Pubblica modifiche* diventa disponibile.
+
+Il facet viene aggiunto all&#39;elenco *Facet dinamici*, ordinato alfabeticamente e con distinzione tra maiuscole e minuscole.
 
 1. Se il facet che desideri aggiungere non viene trovato, vai a **Archivi** > Attributi > **Prodotto** e verifica che l&#39;attributo abbia le [proprietà richieste](facets.md) da utilizzare come facet. Se necessario, aggiorna le seguenti proprietà della vetrina dell’attributo:
 

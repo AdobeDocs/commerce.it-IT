@@ -19,9 +19,9 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: 95022b175b70240714e2fee79f08c149907beabf
+source-git-commit: a962370edc2bb3d4632f87098c4dcbd39254e111
 workflow-type: tm+mt
-source-wordcount: '2389'
+source-wordcount: '2400'
 ht-degree: 0%
 ---
 # Configurazione di Live Search
@@ -196,7 +196,7 @@ Nella sezione seguente vengono descritte le impostazioni di configurazione di Co
 | Archivi > Configurazione > Catalogo > Catalogo > Ricerca nel catalogo > Lunghezza minima query | Numero minimo di caratteri consentito in una ricerca nel catalogo. | Sì | Sì |
 | Archivi > Configurazione > Catalogo > Catalogo > Ricerca nel catalogo > Prodotti per pagina sulla griglia Valori consentiti | Determina il numero di prodotti visualizzati in Visualizzazione griglia. | Sì | Sì |
 | Archivi > Configurazione > Catalogo > Catalogo > Ricerca nel catalogo > Prodotti per pagina sulla griglia Valore predefinito | Determina il numero di prodotti visualizzati per pagina per impostazione predefinita nella visualizzazione griglia. | Sì. Massimo 100 prodotti | Sì. Massimo 100 prodotti |
-| Negozi > Configurazione > Catalogo > Inventario > Visualizza prodotti esauriti | Visualizza i prodotti esauriti. | Sì | Sì |
+| Negozi > Configurazione > Catalogo > Inventario > Visualizza prodotti esauriti | Visualizza i prodotti esauriti. Non disponibile nell&#39;amministratore [!DNL Adobe Commerce as a Cloud Service]. Consulta [Gestione prodotti esauriti](manage-out-of-stock-products.md#api-filter). | Sì | Sì |
 | Archivi > Configurazione > Valuta > Valuta di visualizzazione predefinita | Valuta principale utilizzata per visualizzare i prezzi. | Sì | Sì |
 | Archivi > Configurazione > Generale > Impostazione divisa > Opzioni divisa > Divisa di base | La valuta principale utilizzata per tutte le transazioni di pagamento online. | Sì | Sì |
 
