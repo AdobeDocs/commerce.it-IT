@@ -50,4 +50,4 @@ ht-degree: 6%
 - [Risoluzione dei problemi [!DNL Live Search]](playbook.md)
 - [Guida per gli sviluppatori](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
 - [Documentazione per gli sviluppatori di eventi Storefront](developer-documentation.md)
-- [Torna alla pagina principale dei servizi Commerce](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)
+- [Torna alla pagina principale dei servizi Commerce](https://experienceleague.adobe.com/it/docs/commerce/user-guides/home)
