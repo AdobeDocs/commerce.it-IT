@@ -28,9 +28,9 @@ topic_v2:
     internal-label: Troubleshooting
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 972fd39b5fea0a15f33cb9035cc796ff061bf511
+source-git-commit: 24e62676bf78c0e825c70e1b03fcf0d9f640c8b5
 workflow-type: tm+mt
-source-wordcount: '1471'
+source-wordcount: '1284'
 ht-degree: 0%
 ---
 # Limiti e limiti
@@ -125,10 +125,4 @@ Adobe Commerce offre diverse opzioni per la ricerca del sito. Per garantire che 
 
 ## Risoluzione dei problemi
 
-Per informazioni sulla risoluzione dei problemi comuni in [!DNL Live Search], vedere i seguenti articoli della Knowledge Base:
-
-- [[!DNL Live Search] catalogo non sincronizzato](https://experienceleague.adobe.com/it/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/live-search-catalog-data-sync) - Fornisce soluzioni per i casi in cui i dati del catalogo prodotti non vengono sincronizzati correttamente tra l&#39;archivio Adobe Commerce e il servizio Live Search. Questo articolo illustra come verificare lo stato della sincronizzazione, identificare gli errori di sincronizzazione e risolvere i problemi di sincronizzazione dei dati.
-- [[!DNL Live Search] la classificazione del dashboard e dei risultati di ricerca non è corretta](https://experienceleague.adobe.com/it/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/live-search-dashboard-ranking-incorrect). Risolve i problemi in cui i risultati di ricerca o le metriche delle prestazioni visualizzate nel dashboard di Live Search non vengono visualizzati come previsto. Questo articolo spiega come risolvere le discrepanze di classificazione e le incongruenze nei dati del dashboard.
-- [[!DNL Live Search] i facet non sono ordinati alfabeticamente](https://experienceleague.adobe.com/it/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/live-search-facets-not-sorted). Risolve il problema relativo alla visualizzazione dei valori facet in ordine imprevisto anziché alfabetico. Questo articolo descrive come configurare e correggere il comportamento di ordinamento dei facet nella vetrina.
-
-Se hai bisogno di ulteriore assistenza, contatta il [supporto](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide).
+Per le soluzioni ai [!DNL Live Search] problemi comuni, vedi [Risoluzione dei problemi [!DNL Live Search]](playbook.md).

@@ -23,10 +23,10 @@ topic_v2:
     internal-label: Data collection
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 82da0a6749a2c3e6496992a6450c9ea0e7070b17
+source-git-commit: 41eabd906260d2e48fd86f830ae6ca87c6359e22
 workflow-type: tm+mt
-source-wordcount: '3048'
-ht-degree: 2%
+source-wordcount: '3023'
+ht-degree: 0%
 ---
 # Best practice
 
@@ -195,7 +195,7 @@ Assicurati che ogni prodotto abbia contenuti rilevanti all’interno di ogni att
 
 #### Risoluzione dei problemi
 
-Se i risultati della ricerca risultano casuali o irrilevanti, utilizza questo elenco di controllo prima di inoltrarli come difetti del prodotto:
+Se i risultati della ricerca risultano casuali o irrilevanti, utilizza questo elenco di controllo prima di inoltrarli come difetti del prodotto. Per scenari di classificazione specifici, ad esempio una classificazione di prodotto principale sotto i relativi accessori, consulta [Risoluzione dei problemi [!DNL Live Search]](playbook.md#relevance).
 
 1. **Verifica la configurazione dell&#39;attributo ricercabile:**
 
