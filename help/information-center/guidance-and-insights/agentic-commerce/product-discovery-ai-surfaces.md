@@ -239,7 +239,7 @@ Questo rende l’arricchimento dei prodotti un’attività continua controllata 
 
 ## Inizia a preparare la vetrina per l’individuazione dei prodotti basata sull’intelligenza artificiale
 
-Esplora le funzionalità [ in Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview) per iniziare:
+Esplora le funzionalità [&#x200B; in Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview) per iniziare:
 
 - [Arricchimento della pagina dei dettagli del prodotto](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment): rendi le caratteristiche del prodotto strutturato accessibili ai crawler di intelligenza artificiale.
 - [Arricchimento catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment): migliora i nomi e le descrizioni dei prodotti per allinearli meglio alle finalità dell&#39;acquirente.
