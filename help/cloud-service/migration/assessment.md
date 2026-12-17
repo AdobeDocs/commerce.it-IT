@@ -44,9 +44,9 @@ level_v2:
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 26c68c75f9b96aeef811b4310540cc34e602266f
 workflow-type: tm+mt
-source-wordcount: '2707'
+source-wordcount: '2869'
 ht-degree: 0%
 ---
 
@@ -72,6 +72,30 @@ Qualsiasi membro della tua organizzazione IMS può visualizzare la valutazione c
 - Una valutazione della complessità della migrazione (alta, Medium o bassa) calcolata da metriche predittive dei rischi
 - Una visualizzazione prioritaria delle aree di backend e storefront con il massimo impatto che richiedono una pianificazione della migrazione
 - Descrizione di ciascun modulo personalizzato che puoi utilizzare come input diretto per gli strumenti per sviluppatori AI di Adobe
+
+## Richiedi una valutazione della migrazione
+
+Per richiedere un report di valutazione della migrazione, completare il modulo [Richiesta di valutazione della migrazione di Adobe Commerce](https://forms.cloud.microsoft/r/PA6H3FLbJw). I clienti [!DNL Commerce on Cloud Infrastructure] devono fornire il proprio ID progetto cloud durante l&#39;invio del modulo.
+
+**Trovare l&#39;ID del progetto cloud**
+
+[!DNL Adobe Commerce on Cloud Infrastructure] clienti devono fornire il proprio [ID progetto cloud](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/overview#project-overview). [!DNL Adobe Commerce on-premises] clienti possono immettere `N/A`.
+
+1. Accedi a [[!DNL Cloud Console]](https://console.adobecommerce.com).
+1. Select il progetto dall&#39;elenco **[!UICONTROL All projects]**.
+1. Copia l’ID progetto di 13 caratteri elencato accanto alla regione.
+
+È inoltre possibile eseguire il comando `magento-cloud project:list` per elencare i progetti.
+
+**Trova il tuo ID organizzazione IMS**
+
+L’ID organizzazione IMS è facoltativo, ma aiuta Adobe ad associare il rapporto di valutazione alla tua organizzazione.
+
+1. Accedi a [[!DNL Adobe Experience Cloud]](https://experience.adobe.com).
+1. Premi **Ctrl+i** per aprire il modale Strumenti profilo utente.
+1. Nella scheda **[!UICONTROL User Information]**, copia il valore **[!UICONTROL Current Org ID]**.
+
+Gli amministratori possono anche [trovare l&#39;ID organizzazione](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations#view-your-organization-id) nell&#39;URL [[!DNL Adobe Admin Console]](https://adminconsole.adobe.com).
 
 ## Accedere alla valutazione della migrazione
 
@@ -352,7 +376,7 @@ Manages custom shipping rate calculations based on customer account tier and ord
     - [Abilità e prompt](https://developer.adobe.com/commerce/extensibility/developer-agent/skills-and-prompts)
     - [Casi d’uso](https://developer.adobe.com/commerce/extensibility/developer-agent/use-cases)
   - [Panoramica di App Builder](https://developer.adobe.com/app-builder/docs/intro_and_overview/)
-  - [App Builder per Adobe Commerce](https://experienceleague.adobe.com/it/docs/commerce-learn/tutorials/extensibility/adobe-developer-app-builder/introduction-to-app-builder)
+  - [App Builder per Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/extensibility/adobe-developer-app-builder/introduction-to-app-builder)
   - Starter kit
     - [Kit di avvio per integrazione back-end](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/)
     - [Kit di avvio per il pagamento](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/)
