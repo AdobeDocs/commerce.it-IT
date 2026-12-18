@@ -4,9 +4,9 @@ description: Collegare un client MCP a Shopper MCP Server identificando l'ambien
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f6aecbdb07afd8915c004d0988a60c9dc91227b4
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '710'
+source-wordcount: '823'
 ht-degree: 1%
 ---
 
@@ -42,6 +42,31 @@ Utilizza l’endpoint assegnato al tenant e all’ambiente. Le serie seguenti so
 | [!DNL Adobe Commerce as a Cloud Service] (`<cell-id>` è la tua area geografica, ad esempio `na1`) | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
 | [!DNL Adobe Commerce Optimizer] (produzione) | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce Optimizer] (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
+
+### Endpoint per area geografica e ambiente {#endpoints}
+
+[!DNL Adobe Commerce as a Cloud Service] e [!DNL Adobe Commerce Optimizer] utilizzano i seguenti endpoint MCP Registry e MCP Auth Server per l&#39;autenticazione dell&#39;acquirente. Per l’endpoint del server MCP Acquirente, consulta la tabella in questo passaggio.
+
+| Servizio | Produzione | Sandbox |
+| --- | --- | --- |
+| API GraphQL del registro MCP | `https://<region>1.api.commerce.adobe.com/mcp-registry/api/graphql`, dove `<region>` è il codice di due lettere della tua area geografica. Consulta [Endpoint del Registro di sistema MCP per area geografica](#registry-endpoints). | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Callback server di autenticazione MCP | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+
+Gli ambienti sandbox sono disponibili solo in Nord America (NA), pertanto ogni regione utilizza gli endpoint sandbox in Nord America.
+
+#### Endpoint del registro MCP per area geografica {#registry-endpoints}
+
+Utilizza l’endpoint di produzione per l’area del tenant:
+
+| Regione | API GraphQL del registro MCP di produzione |
+| --- | --- |
+| Nord America (NA) | `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Unione europea (UE) | `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Regno Unito (UK) | `https://uk1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Singapore (SG) | `https://sg1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Australia (AU) | `https://au1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| India (IN) | `https://in1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Giappone (JP) | `https://jp1.api.commerce.adobe.com/mcp-registry/api/graphql` |
 
 ## Passaggio 3: raccogliere i valori di intestazione {#headers}
 

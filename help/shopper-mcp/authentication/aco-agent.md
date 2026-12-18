@@ -4,9 +4,9 @@ description: Eseguire l'onboarding dell'agente di IA con il registro MCP, inviar
 role: Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f23549f512134e441113cd8ac96480d5cc1cada4
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '1085'
+source-wordcount: '1091'
 ht-degree: 0%
 ---
 
@@ -23,7 +23,7 @@ Per informazioni sul funzionamento del flusso e sulla configurazione del commerc
 - Hai un posto in cui memorizzare un segreto (la chiave API dell’agente), ad esempio un gestore di segreti.
 - Dal commerciante, si dispone dell&#39;ID tenant (`X-Environment-Id`) e dell&#39;ID visualizzazione (`X-View-Id`).
 
-Vedi [Endpoint per ambiente](aco-merchant.md#endpoints) per gli URL del server MCP e del registro MCP di Shopper.
+Per gli URL del server MCP Acquirente e del registro MCP, vedere [Ottenere l&#39;endpoint](../connect.md#get-endpoint) e [Endpoint per area geografica e ambiente](../connect.md#endpoints).
 
 ## Passaggio 1: registrare l&#39;agente {#register-agent}
 

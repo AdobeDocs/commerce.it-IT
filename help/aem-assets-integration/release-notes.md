@@ -16,9 +16,9 @@ feature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: b02fb8e31f4a25cff9e52f64a64812f30d6858b8
+source-git-commit: 9c8173bb695ca408e0a128ab7315b837cf026fa5
 workflow-type: tm+mt
-source-wordcount: '2009'
+source-wordcount: '2059'
 ht-degree: 0%
 ---
 # Note sulla versione dell’integrazione AEM Assets
@@ -48,6 +48,14 @@ _11 febbraio 2025_
 ![Nuovo problema](../assets/new.svg) Ora gli esercenti possono sincronizzare le immagini per prodotti e categorie.
 
 +++
+
+## v1.4.13
+
+_14 dicembre 2026_
+
+[!BADGE Supportato]{type=Informative tooltip="Supportato"} Adobe Commerce versione 2.4.6 e successive.
+
+![È stato risolto un problema](../assets/fix.svg)<!-- Issue ACAP-1368 --> che impediva l&#39;eliminazione di un&#39;immagine da [!DNL AEM Assets] se all&#39;immagine non era stato assegnato alcun ruolo immagine. [!DNL Catalog Service]Queste eliminazioni ora si sincronizzano con [!DNL Catalog Service], pertanto l&#39;immagine non viene più visualizzata nella vetrina.
 
 ## v1.4.12
 

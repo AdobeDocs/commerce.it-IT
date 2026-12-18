@@ -4,9 +4,9 @@ description: Esaminare gli strumenti di rilevamento del prodotto, gestione del c
 role: Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f67470cdd954f660eb4cb0b6e591aff2a88206dc
+source-git-commit: afadc9ce864a922e23ec7931137ee6442e2d87e5
 workflow-type: tm+mt
-source-wordcount: '966'
+source-wordcount: '997'
 ht-degree: 0%
 ---
 
@@ -48,7 +48,7 @@ Per i tenant con un client OAuth 2.0 nel registro MCP, invia `X-Agent-ID`, `X-Ag
 
 ## Pagamento e pagamento {#checkout}
 
-Gli strumenti di pagamento e di pagamento sono in [accesso anticipato](early-access.md).
+Gli strumenti di pagamento e di pagamento sono disponibili per l&#39;[accesso anticipato](early-access.md) solo in Nord America (NA), Unione Europea (UE), Regno Unito (UK), Singapore (SG) e Australia (AU). Non sono ancora disponibili in India (IN) e Giappone (JP). Vedi [Disponibilità regionale](early-access.md#regions).
 
 | Strumento | Finalità | Dipendenza o nota |
 | --- | --- | --- |

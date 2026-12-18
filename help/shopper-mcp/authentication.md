@@ -4,9 +4,9 @@ description: Consenti agli acquirenti di accedere al proprio account [!DNL Adobe
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 0a91b6c66de4d395b5fcda90166e63c2570c9304
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '1581'
+source-wordcount: '1591'
 ht-degree: 3%
 ---
 
@@ -177,7 +177,7 @@ Per applicare gli aggiornamenti dopo aver aggiunto o modificato le visualizzazio
 
 Per disattivare MCP acquirente, fare clic su **[!UICONTROL Deactivate]**.  La disattivazione non rimuove l’archivio dal Registro di sistema.
 
-L’ambiente Commerce Services Connector determina il registro: le chiavi di produzione vengono pubblicate in produzione e le chiavi sandbox vengono pubblicate in sandbox.
+L’ambiente Commerce Services Connector determina il registro: le chiavi di produzione vengono pubblicate in produzione e le chiavi sandbox vengono pubblicate in sandbox. Per gli endpoint del Registro di sistema, vedere [Endpoint per area geografica e ambiente](connect.md#endpoints).
 
 ## Passaggio 5: verificare la configurazione {#verify}
 

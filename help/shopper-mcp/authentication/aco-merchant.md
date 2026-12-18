@@ -4,9 +4,9 @@ description: Registra il server di autorizzazione e il client OAuth 2.0 con il r
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 22fcfefc59f343a04e289023495023c6b877f90f
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '2542'
+source-wordcount: '2548'
 ht-degree: 0%
 ---
 
@@ -72,11 +72,7 @@ Le chiamate successive con lo stesso ID sessione riutilizzano il token. Quando i
 
 ### Endpoint per ambiente {#endpoints}
 
-| Servizio | Produzione | Sandbox |
-| --- | --- | --- |
-| Server MCP acquirente (agenti) | `https://commerce-storefront.adobe.io/mcp` | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| API GraphQL del registro MCP | UE: `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql`<br>NA: `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
-| Callback server di autenticazione MCP | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+Per gli endpoint del server MCP Shopper, del registro MCP e del server di autenticazione MCP per ogni area geografica e ambiente, vedere [Endpoint per area geografica e ambiente](../connect.md#endpoints).
 
 >[!TIP]
 >
