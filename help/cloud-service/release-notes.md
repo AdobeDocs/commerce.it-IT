@@ -5,7 +5,7 @@ feature-set: Commerce
 feature: App Builder, GraphQL, Integration, Saas
 role: Admin, Developer, User, Leader
 level: Beginner
-badgeSaas: label="Solo SaaS" type="Positive" url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce as a Cloud Service e Adobe Commerce Optimizer (infrastruttura SaaS gestita da Adobe)."
+badgeSaas: label="Solo SaaS" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce as a Cloud Service e Adobe Commerce Optimizer (infrastruttura SaaS gestita da Adobe)."
 exl-id: cf06dec6-8d6b-413e-9977-df88373c188e
 nudge: true
 autotag-review: '2026-06-18T16:04:15.842Z'
@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 6ccccc38ed86267d53fd616c7d6642d349f196bb
+source-git-commit: b0a506bd392994328eb77988beb49add93df482c
 workflow-type: tm+mt
-source-wordcount: '11742'
+source-wordcount: '12686'
 ht-degree: 0%
 ---
 # Note sulla versione
@@ -72,7 +72,7 @@ Le seguenti note sulla versione contengono aggiornamenti a [!DNL Adobe Commerce 
 
 >[!NOTE]
 >
->Se utilizzi Adobe Commerce on-premise o Adobe Commerce sull&#39;infrastruttura cloud, consulta le [note sulla versione di Adobe Commerce](https://experienceleague.adobe.com/it/docs/commerce-operations/release/notes/overview).
+>Se utilizzi Adobe Commerce on-premise o Adobe Commerce sull&#39;infrastruttura cloud, consulta le [note sulla versione di Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/overview).
 
 ## Modifiche all’interfaccia di amministrazione
 
@@ -80,9 +80,147 @@ L&#39;amministratore [!DNL Adobe Commerce as a Cloud Service] ora funziona come 
 
 Ogni esperienza di amministrazione ha un proprio URL. I collegamenti delle istanze in Commerce Cloud Manager aprono la nuova esperienza di amministrazione di Commerce per impostazione predefinita, utilizzando **[!UICONTROL Admin URL (Unified Shell UI)]**. L’interfaccia classica rimane supportata, quindi puoi continuare a utilizzare flussi di lavoro familiari durante l’adattamento alla nuova esperienza. Per utilizzare l&#39;interfaccia classica, aprire il pannello dei dettagli dell&#39;istanza e selezionare **[!UICONTROL Admin URL (Classic UI)]**. Gli URL amministratore e i segnalibri esistenti continuano ad aprire l’interfaccia classica.
 
-Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Unified Experience](https://experienceleague.adobe.com/it/docs/commerce-admin/start/admin/admin-unified-experience).
+Ulteriori informazioni sono disponibili in [Amministratore Commerce in Adobe Unified Experience](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience).
 
-## Dicembre 2026 - #2 sulla versione {#latest}
+## Gennaio 2027 - #1 sulla versione {#latest}
+
+[!BADGE Sandbox]{type=Caution tooltip="Gli elementi elencati sono attualmente disponibili solo negli ambienti Sandbox. Adobe rende disponibili le nuove versioni negli ambienti Sandbox per fornire il tempo di testare le modifiche imminenti prima che la versione sia disponibile negli ambienti di produzione."}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+I seguenti elementi sono stati rilasciati negli ambienti Sandbox il 5 gennaio 2027.
+
+>[!BEGINSHADEBOX]
+
+
+### Aggiungi le chiavi pubbliche per le visualizzazioni del catalogo privato
+
+La nuova pagina **[!UICONTROL Public Access Keys]** consente di aggiungere la propria chiave pubblica e di assegnarla a una visualizzazione catalogo, in modo da poter utilizzare una coppia di chiavi RSA che si genera e si gestisce all&#39;esterno di Commerce per accedere a [visualizzazioni catalogo privato](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/restricted-access-keys). <!-- COMOPT-2946 -->
+
+### Consenti prodotti esauriti negli elenchi dei desideri
+
+La nuova impostazione **[!UICONTROL Allow Out-of-Stock Products in Wish Lists]** consente agli acquirenti di salvare i prodotti esauriti nelle liste dei desideri senza mostrare i prodotti esauriti altrove nel negozio. <!-- ACCS-2409 -->
+
+Per abilitare questa impostazione, passare a [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Wish List] > [!UICONTROL General Options] e impostare **[!UICONTROL Allow Out-of-Stock Products in Wish Lists]** su **Sì**.
+
+### Annulla gli articoli ordine selezionati dalla vetrina
+
+La nuova mutazione GraphQL `cancelOrderItems` consente ai clienti che hanno effettuato l&#39;accesso di annullare gli elementi selezionati in base ai propri ordini: <!-- ACCS-2447 -->
+
+Questa mutazione richiede di abilitare [l&#39;annullamento dell&#39;ordine](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/shopper-tools/cancel-allow) per l&#39;archivio.
+
+### Crea fatture non pagate e registra i pagamenti esterni
+
+È ora possibile creare una fattura nello stato **In sospeso** senza acquisire il pagamento, quindi registrare il pagamento dopo averlo raccolto fuori da Commerce. <!-- ACCS-2227 -->
+
+* Per creare una fattura non pagata, impostare `deferred_payment` su `true` in una richiesta `POST /V1/order/:orderId/invoice`. Questa impostazione sostituisce `capture: true`.
+
+  ```json
+  {
+    "capture": true,
+    "arguments": {
+      "extension_attributes": {
+        "deferred_payment": true
+      }
+    }
+  }
+  ```
+
+* Dopo aver incassato il pagamento, invia una richiesta `POST /V1/invoices/:invoiceId/capture` senza un importo. Commerce registra il pagamento per l&#39;intero importo della fattura e aggiorna i totali della fattura, dell&#39;ordine e del pagamento senza contattare un provider di pagamenti.
+
+### Identificare l’utente amministratore in base agli eventi
+
+Le sottoscrizioni agli eventi possono ora includere il nome utente e l’e-mail dell’utente amministratore che ha apportato una modifica. Utilizza `context_admin_user.get_username` e `context_admin_user.get_email` come [origini campo di contesto](https://developer.adobe.com/commerce/extensibility/events/context-fields), ad esempio nelle sottoscrizioni `observer.sales_order_save_after` e `observer.sales_order_status_history_save_after`. <!-- ACCS-1889 -->
+
+### Recuperare le catene di modifica degli ordini tramite GraphQL
+
+La query GraphQL `customer.order_chains` restituisce le catene di modifica degli ordini di un cliente. Una catena è un ordine originale e ogni ordine modificato da esso. <!-- ACCS-2226 -->
+
+`OrderChain` contiene quanto segue:
+
+* `anchor_number`, `order_count` e `order_numbers` identificano l&#39;ordine originale ed elencano gli ordini nella catena.
+* `items` consolida gli articoli linea in ogni ordine della catena, con le quantità ordinate, fatturate, spedite e rimborsate. <!-- ACCS-2248 -->
+* `current_order_number` e `current_order` restituiscono l&#39;ordine più recente della catena, `original_order` restituisce l&#39;ordine originale e `orders` restituisce ogni ordine della catena, prima il più vecchio. <!-- ACCS-2318 -->
+* `totals` restituisce i totali delle vendite aggregati in ogni ordine della catena. <!-- ACCS-2226 -->
+
+Per gli utenti aziendali B2B, `order_chains` e `chain_totals` seguono le stesse regole di visibilità degli ordini aziendali della query `customer.orders`. <!-- ACCS-2318, ACCS-2362 -->
+
+>[!IMPORTANT]
+>
+>Questa funzione è disabilitata per impostazione predefinita. Per abilitarlo, contatta il tuo Customer Success Manager Adobe Commerce o crea un ticket di supporto.
+
+### Salva l&#39;altro motivo di restituzione tramite REST
+
+Gli endpoint REST `POST /V1/returns` e `PUT /V1/returns/:id` ora accettano e restituiscono `reason_other` per gli elementi restituiti. In questo campo viene memorizzato il testo che spiega il ritorno quando il motivo dell&#39;elemento è **Altro**. <!-- ACCS-2348 -->
+
+### Inviare gli acquirenti alla pagina di accesso corretta dagli agenti di IA
+
+[!DNL Commerce Shopper MCP Server] ora riceve l&#39;URL di accesso di ogni visualizzazione dello store, pertanto gli agenti di IA inviano gli acquirenti alla pagina di accesso del sito Web in cui esiste il loro account. Vedere [Configurare le impostazioni della vetrina](/help/shopper-mcp/authentication.md#storefront-settings). <!-- AGENTCOM-2780 -->
+
+### Impostare le quantità definite dall&#39;utente per le opzioni della casella di controllo e del bundle a selezione multipla
+
+In [!DNL Commerce Admin], è ora possibile selezionare **[!UICONTROL User Defined]** per le selezioni nelle opzioni bundle **[!UICONTROL Checkbox]** e **[!UICONTROL Multiple Select]**. Gli acquirenti possono quindi impostare la quantità di ciascun prodotto selezionato quando aggiungono il bundle al carrello con la mutazione GraphQL `addProductsToCart`. <!-- ACCS-2500 -->
+
+>[!IMPORTANT]
+>
+>Questa funzione è disabilitata per impostazione predefinita. Per abilitarlo, contatta il tuo Customer Success Manager Adobe Commerce o crea un ticket di supporto.
+
+### Mostra gli attributi personalizzati della nota di credito nelle griglie di amministrazione
+
+[!DNL Admin UI SDK] app possono ora utilizzare [colonne griglia attributi personalizzati nota di credito](https://developer.adobe.com/commerce/extensibility/admin-ui-sdk/extension-points/v2/credit-memo/custom-attribute-grid-columns) per visualizzare gli attributi personalizzati della nota di credito nella griglia della nota di credito. <!-- ACCS-2157 -->
+
+Il filtraggio di queste colonne richiede il filtraggio degli attributi personalizzati della nota di credito, che è disabilitato per impostazione predefinita. Per abilitarlo, contatta il tuo Customer Success Manager Adobe Commerce o crea un ticket di supporto.
+
+### Iscriviti agli eventi di abbonamento alle newsletter
+
+È ora possibile iscriversi all&#39;evento `observer.newsletter_subscriber_save_after` per ricevere le modifiche degli abbonati alle newsletter. Il payload dell&#39;evento include `subscriber_id`, `store_id`, `customer_id`, `subscriber_email`, `subscriber_status` e `change_status_at`. <!-- ACCS-2186 -->
+
+I valori riservati nei payload degli eventi, come password e token, sono [mascherati](https://developer.adobe.com/commerce/extensibility/events/module-development#mask-sensitive-data-in-event-payloads) allo stesso modo di [!DNL Adobe Commerce] nell&#39;infrastruttura cloud e on-premise.
+
+### Cambia la valuta del carrello per gli ordini amministratore
+
+Il nuovo endpoint REST di amministrazione di `PUT /V1/carts/:cartId/currency` passa un carrello a un&#39;altra valuta consentita per il relativo archivio, come il selettore di valuta nella pagina di amministrazione di **[!UICONTROL Create New Order]**. <!-- ACCS-2316 -->
+
+```json
+{
+  "currencyCode": "EUR"
+}
+```
+
+### Aggiorna attributi personalizzati articolo ordine
+
+Il nuovo endpoint REST `POST /V1/orders/items/:itemId/customAttributes` aggiunge, aggiorna o rimuove attributi personalizzati su un elemento dell&#39;ordine esistente. <!-- ACCS-2304 -->
+
+* Inviare gli attributi in un array `customAttributes`. Gli attributi corrispondono a `attribute_code` e gli attributi che non sono presenti nella richiesta vengono mantenuti.
+* Invia un valore vuoto per rimuovere un attributo.
+
+### Miglioramenti e correzioni di bug
+
+In questa versione sono inclusi i miglioramenti, le ottimizzazioni e le correzioni di bug seguenti:
+
+* Il tipo di GraphQL `ProductReview` ora include `product_sku`, `product_name` e `product_url_key`. <!-- ACCS-2291 -->
+
+* Le mutazioni di GraphQL `subscribeProductAlertStock` e `subscribeProductAlertPrice` ora restituiscono un errore quando gli avvisi di back-in-stock o di prezzo sono disabilitati per l&#39;archivio. <!-- ACCS-2450 -->
+
+* Sono state migliorate le prestazioni delle query ordine di GraphQL, ad esempio `customer.orders` e `guestOrder`, che restituiscono molti ordini o elementi. <!-- ACCS-2531 -->
+
+* È stato risolto un problema relativo al salvataggio di nomi di visualizzazioni di siti Web, store e store contenenti caratteri speciali. <!-- ACCS-2558 -->
+
+* L’aggiunta di un prodotto a un carrello tramite l’API REST ora non riesce se il prodotto non è assegnato ad alcun sito web.
+
+* È stato risolto un problema a causa del quale la modifica della categoria principale di un archivio restituiva un errore. <!-- PR #2196 (no ticket) -->
+
+* È stato risolto un problema che impediva il salvataggio di un prodotto bundle con molte opzioni e selezioni. <!-- ACCS-2553 -->
+
+* È stato risolto un problema che causava l’eliminazione di un prodotto configurabile e poteva causare il blocco del pagamento da parte dei carrelli con elementi nascosti e quantità e totali non corretti. <!-- ACCS-2585, AC-20513 -->
+
+* È stata migliorata l&#39;eliminazione di un prodotto incluso nei preventivi negoziabili. <!-- ACCS-2585, AC-20514 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## Dicembre 2026 - #2 sulla versione
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
@@ -134,14 +272,14 @@ I nuovi [endpoint REST per amministratori](https://developer.adobe.com/commerce/
 
 Le mutazioni GraphQL `createCompareList`, `addProductsToCompareList` e `assignCompareListToCustomer` registrano ora i prodotti confrontati di recente per i clienti connessi, pertanto questi prodotti vengono visualizzati anche nell&#39;ordine di creazione dell&#39;amministratore. <!-- ACCS-2333 -->
 
-Questa funzionalità richiede l&#39;attivazione di [report](https://experienceleague.adobe.com/it/docs/commerce-admin/config/general/reports). Passa a [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] e controlla le seguenti impostazioni:
+Questa funzionalità richiede l&#39;attivazione di [report](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/reports). Passa a [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] e controlla le seguenti impostazioni:
 
 * Imposta **[!UICONTROL Enable Reports]** su **[!UICONTROL Yes]**
 * Imposta **[!UICONTROL Enable "Add Product To Compare List" Report]** su **[!UICONTROL Yes]**
 
 ### Imposta date di scadenza per i singoli coupon
 
-Le regole di prezzo del carrello che utilizzano un coupon specifico ora possono impostare una [data di scadenza per ogni codice coupon](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#coupon-expiration-dates). <!-- CCSAAS-5883 -->
+Le regole di prezzo del carrello che utilizzano un coupon specifico ora possono impostare una [data di scadenza per ogni codice coupon](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#coupon-expiration-dates). <!-- CCSAAS-5883 -->
 
 Per utilizzare le date di scadenza del coupon, attivare **[!UICONTROL Use individual coupon expiration dates]** nella regola prezzo carrello. Questa opzione è disponibile per le regole [!UICONTROL Specific Coupon] che non generano automaticamente i codici coupon.
 
@@ -268,7 +406,7 @@ I seguenti elementi sono stati rilasciati negli ambienti di produzione il 18 nov
 
 ### Recensioni prodotto
 
-[Le recensioni dei prodotti](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews) sono ora disponibili per [!DNL Adobe Commerce as a Cloud Service]. <!-- ACCS-2277, ACCS-432 -->
+[Le recensioni dei prodotti](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews) sono ora disponibili per [!DNL Adobe Commerce as a Cloud Service]. <!-- ACCS-2277, ACCS-432 -->
 
 Le recensioni dei prodotti sono disabilitate per impostazione predefinita. Per abilitare le revisioni, passare a [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL Catalog] > [!UICONTROL Catalog] > [!UICONTROL Product Reviews], deselezionare la casella di controllo [!UICONTROL Use System Value] e impostare [!UICONTROL Enabled] su **Sì**.
 
@@ -373,7 +511,7 @@ Il tipo di GraphQL [`InvoiceItemInterface`](https://developer.adobe.com/commerce
 
 In questa versione sono inclusi i miglioramenti, le ottimizzazioni e le correzioni di bug seguenti:
 
-* È stato risolto un problema a causa del quale venivano restituite [!DNL AEM Assets] immagini di prodotto senza ruoli immagine nelle query di prodotto di GraphQL. Per ripristinare i ruoli immagine per i prodotti esportati prima di questa correzione, [risincronizza il feed dati prodotto](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports). <!-- ACCS-2180 -->
+* È stato risolto un problema a causa del quale venivano restituite [!DNL AEM Assets] immagini di prodotto senza ruoli immagine nelle query di prodotto di GraphQL. Per ripristinare i ruoli immagine per i prodotti esportati prima di questa correzione, [risincronizza il feed dati prodotto](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports). <!-- ACCS-2180 -->
 
 * È stato risolto un problema a causa del quale le opzioni di prodotto configurabili, ad esempio colore o dimensione, mancavano da `selected_options` nelle risposte degli ordini di GraphQL quando l&#39;elemento dell&#39;ordine aveva anche opzioni personalizzate. <!-- CCSAAS-5722 -->
 
@@ -419,7 +557,7 @@ Il `observer.email_order_comment_set_template_vars_before` [webhook](https://dev
 
 L&#39;endpoint REST [`POST /V1/creditmemo/refund`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/store-credit) ora accetta un campo `extension_attributes.refund_to_store_credit_amount` facoltativo che rimborsa tutta o parte di una nota di credito al credito dell&#39;archivio del cliente.<!-- ACCS-2068 -->
 
-Due [nuove autorizzazioni per ruolo amministratore](https://experienceleague.adobe.com/it/docs/commerce-admin/customers/customer-accounts/store-credit/store-credit-using#store-credit-role-resources) controllano l&#39;accesso per archiviare il credito: <!-- ACCS-1961 -->
+Due [nuove autorizzazioni per ruolo amministratore](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/store-credit/store-credit-using#store-credit-role-resources) controllano l&#39;accesso per archiviare il credito: <!-- ACCS-1961 -->
 
 * [!UICONTROL Customers] > [!UICONTROL All Customers] > [!UICONTROL Manage Store Credit Balances]
 * [!UICONTROL Sales] > [!UICONTROL Operations] > [!UICONTROL Orders] > [!UICONTROL Actions] > [!UICONTROL Create] > [!UICONTROL Can Spend Store Credit]
@@ -517,7 +655,7 @@ I feed di prodotto ora esportano le impostazioni relative alla quantità di inve
 
 <!-- needs link pending COMDOX-1862 -->
 
-Poiché questi endpoint esterni sono stati modificati, è necessario [risincronizzare manualmente il feed di dati](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports).
+Poiché questi endpoint esterni sono stati modificati, è necessario [risincronizzare manualmente il feed di dati](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports).
 
 
 ### Miglioramenti e correzioni di bug
@@ -584,7 +722,7 @@ Il payload del webhook `plugin.out_of_process_shipping_methods.api.shipping_rate
 
 ### Gestire le regole del prezzo di catalogo in REST
 
-I nuovi [endpoint REST API](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/catalog-price-rules) consentono alle integrazioni di gestire ed eseguire ricerche in [regole prezzo catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog) a livello di programmazione. <!-- ACCS-1621 -->
+I nuovi [endpoint REST API](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/catalog-price-rules) consentono alle integrazioni di gestire ed eseguire ricerche in [regole prezzo catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog) a livello di programmazione. <!-- ACCS-1621 -->
 
 I seguenti endpoint sono protetti dall&#39;autorizzazione `Magento_CatalogRule::promo_catalog`, che protegge anche la schermata Regola prezzo catalogo amministratore. Per utilizzare questo endpoint è necessario l’accesso amministratore o a livello di integrazione.
 
@@ -629,7 +767,7 @@ Per abilitare questa funzione, contatta il tuo Customer Success Manager Adobe Co
 
 ### Pianifica regole prezzo catalogo per data e ora
 
-Ora puoi impostare l&#39;ora del giorno per una [regola del prezzo di catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog) per iniziare o terminare in [!DNL Commerce Admin]. <!-- ACCS-1762 -->
+Ora puoi impostare l&#39;ora del giorno per una [regola del prezzo di catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog) per iniziare o terminare in [!DNL Commerce Admin]. <!-- ACCS-1762 -->
 
 ### Applicare sconti di spedizione personalizzati tramite l’API REST per l’amministrazione
 
@@ -671,7 +809,7 @@ I nuovi eventi consentono di inviare e-mail transazionali da una piattaforma e-m
 
 ### Limiti API in blocco
 
-L&#39;API [Bulk](https://developer.adobe.com/commerce/webapi/rest/use-rest/bulk-endpoints) ora applica un numero massimo di entità per richiesta. Le richieste che superano il limite restituiscono un errore. Il campo non configurabile [!UICONTROL Maximum Entities Per Bulk Request] nel [Riferimento configurazione](https://experienceleague.adobe.com/it/docs/commerce-admin/config/general/bulk-api) mostra il limite. Per ulteriori informazioni, vedere [Protezione API](https://developer.adobe.com/commerce/webapi/get-started/api-security#input-limit-for-rest-endpoints). <!-- ACCS-703 -->
+L&#39;API [Bulk](https://developer.adobe.com/commerce/webapi/rest/use-rest/bulk-endpoints) ora applica un numero massimo di entità per richiesta. Le richieste che superano il limite restituiscono un errore. Il campo non configurabile [!UICONTROL Maximum Entities Per Bulk Request] nel [Riferimento configurazione](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/bulk-api) mostra il limite. Per ulteriori informazioni, vedere [Protezione API](https://developer.adobe.com/commerce/webapi/get-started/api-security#input-limit-for-rest-endpoints). <!-- ACCS-703 -->
 
 ### Miglioramenti e correzioni di bug
 
@@ -731,7 +869,7 @@ I clienti ora possono caricare file e immagini durante l&#39;invio di una richie
 
 ### Controlla l&#39;aspetto dell&#39;origine dell&#39;inventario
 
-Ogni origine inventario ora include un interruttore [!UICONTROL **Visibile su Storefront**] nella [pagina di modifica origine](https://experienceleague.adobe.com/it/docs/commerce-admin/inventory/sources/sources-add) in [!DNL Commerce Admin] ([!UICONTROL **Archivi**] > [!UICONTROL **Inventario**] > [!UICONTROL **Origini**]). La query GraphQL [`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) restituisce informazioni sulle scorte solo per le origini contrassegnate come visibili. Le origini sono nascoste per impostazione predefinita. <!-- ACCS-1645 -->
+Ogni origine inventario ora include un interruttore [!UICONTROL **Visibile su Storefront**] nella [pagina di modifica origine](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/sources/sources-add) in [!DNL Commerce Admin] ([!UICONTROL **Archivi**] > [!UICONTROL **Inventario**] > [!UICONTROL **Origini**]). La query GraphQL [`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) restituisce informazioni sulle scorte solo per le origini contrassegnate come visibili. Le origini sono nascoste per impostazione predefinita. <!-- ACCS-1645 -->
 
 ### Guida alle spedizioni multi-source
 
@@ -799,7 +937,7 @@ I seguenti elementi sono stati pubblicati in Produzione l’8 settembre 2026.
 
 [!DNL Adobe Commerce as a Cloud Service] contiene ora tutte le modifiche dalla versione 2.4.9 di [!DNL Adobe Commerce].
 
-Per ulteriori informazioni, consultare le [note sulla versione di Adobe Commerce 2.4.9](https://experienceleague.adobe.com/it/docs/commerce-operations/release/notes/adobe-commerce/2-4-9).
+Per ulteriori informazioni, consultare le [note sulla versione di Adobe Commerce 2.4.9](https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/adobe-commerce/2-4-9).
 
 ### Sincronizzare le configurazioni sandbox e di produzione tramite l’API REST
 
@@ -816,7 +954,7 @@ Questi endpoint consentono agli amministratori di sincronizzare la configurazion
 
 Una nuova query di GraphQL [`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) restituisce la disponibilità delle scorte per origine per uno o più SKU, pertanto i punti vendita, come le pagine di prodotti e categorie, possono visualizzare informazioni accurate sulle scorte per ogni origine inventario.
 
-[Attiva **Disponibilità Per Source**](https://experienceleague.adobe.com/it/docs/commerce-admin/inventory/configuration/global-options). <!-- ACCS-933 -->
+[Attiva **Disponibilità Per Source**](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/global-options). <!-- ACCS-933 -->
 
 ### Lettura delle impostazioni persistenti per la condivisione degli account e della lista dei desideri tramite GraphQL
 
@@ -871,18 +1009,18 @@ L&#39;integrazione di [!DNL AEM Assets] ora supporta un parametro `hiddenStoreVi
 
 ### Onboarding dei conti PayPal nell&#39;ambito del sito Web
 
-Gli esercenti possono ora eseguire in autonomia l&#39;onboarding di un altro conto PayPal nell&#39;ambito del sito Web direttamente da [!DNL Commerce Admin]. La Home di Payment Services ora include un **Collega un altro conto PayPal per un sito Web** che reindirizza alla pagina di configurazione dell&#39;amministratore per i metodi di pagamento. Per ulteriori informazioni, consulta [Collegare un altro conto PayPal per un sito Web](https://experienceleague.adobe.com/it/docs/commerce/payment-services/configure/connect-website-account). <!-- PAY-6961 -->
+Gli esercenti possono ora eseguire in autonomia l&#39;onboarding di un altro conto PayPal nell&#39;ambito del sito Web direttamente da [!DNL Commerce Admin]. La Home di Payment Services ora include un **Collega un altro conto PayPal per un sito Web** che reindirizza alla pagina di configurazione dell&#39;amministratore per i metodi di pagamento. Per ulteriori informazioni, consulta [Collegare un altro conto PayPal per un sito Web](https://experienceleague.adobe.com/en/docs/commerce/payment-services/configure/connect-website-account). <!-- PAY-6961 -->
 
 ### Regole di prezzo del carrello omaggio
 
-La regola del prezzo del carrello [**Regalo gratuito**](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-free-gift) è ora disponibile in [!DNL Commerce Admin] per gli store front.
+La regola del prezzo del carrello [**Regalo gratuito**](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-free-gift) è ora disponibile in [!DNL Commerce Admin] per gli store front.
 <!-- AC-17678 -->
 
 Questa regola ti consente di aggiungere al carrello un prodotto omaggio gratuito quando vengono soddisfatte le condizioni della regola. Quando una regola richiede una scelta, gli acquirenti possono selezionare uno SKU regalo utilizzando la nuova mutazione di GraphQL [`selectFreeGiftForCart`](https://developer.adobe.com/commerce/webapi/graphql/schema/cart/mutations/select-free-gift), che supporta prodotti regalo configurabili e raggruppabili.
 
 ### Pianifica regole prezzo carrello per data e ora
 
-Ora puoi impostare l&#39;ora del giorno in cui vuoi che una [regola prezzo carrello](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-create#rule-information) inizi o termini in [!DNL Commerce Admin]. Nella griglia delle regole di prezzo del carrello vengono visualizzati gli orari pianificati e l&#39;API REST rispetta un orario inviato il `from_date` e il `to_date` invece di impostare la regola su mezzanotte. <!-- ACCS-970 -->
+Ora puoi impostare l&#39;ora del giorno in cui vuoi che una [regola prezzo carrello](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-create#rule-information) inizi o termini in [!DNL Commerce Admin]. Nella griglia delle regole di prezzo del carrello vengono visualizzati gli orari pianificati e l&#39;API REST rispetta un orario inviato il `from_date` e il `to_date` invece di impostare la regola su mezzanotte. <!-- ACCS-970 -->
 
 <!-- commenting this out until the B2B compatibility package version is live. -->
 
@@ -995,7 +1133,7 @@ I seguenti nuovi endpoint REST API consentono alle integrazioni di elencare, rec
 
 Utilizza un ID modello restituito con l&#39;endpoint `POST /V1/custom-email/send` invece di cercare l&#39;ID manualmente.
 
-Tutti gli endpoint `custom-email` richiedono l&#39;accesso alla `Marketing > Communications > Email template` [risorsa ruolo](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/user-accounts/permissions-user-roles#step-2assign-resources). <!-- CCSAAS-5089, CCSAAS-5090 -->
+Tutti gli endpoint `custom-email` richiedono l&#39;accesso alla `Marketing > Communications > Email template` [risorsa ruolo](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles#step-2assign-resources). <!-- CCSAAS-5089, CCSAAS-5090 -->
 
 ### Gestire l’intera sequenza degli ordini tramite l’API REST
 
@@ -1036,7 +1174,7 @@ Un nuovo evento `observer.reminder_matched_carts` viene emesso dopo che le regol
 
 ### Eliminare le e-mail transazionali per area o modello
 
-Una nuova configurazione di [Email Suppression](https://experienceleague.adobe.com/it/docs/commerce-admin/config/services/email-suppression) ([!UICONTROL **Stores**] > [!UICONTROL **Configuration**] > [!UICONTROL **Adobe Services**] > [!UICONTROL **Email Suppression**]) consente agli amministratori di interrompere selettivamente l&#39;invio di e-mail transazionali a [!DNL Commerce]. È possibile eliminare le e-mail per area funzionale (Account cliente, Order Management, Restituzioni, Pagamento, Marketing o B2B) o per un elenco esatto di identificatori modello.<!-- ACCS-1025 -->
+Una nuova configurazione di [Email Suppression](https://experienceleague.adobe.com/en/docs/commerce-admin/config/services/email-suppression) ([!UICONTROL **Stores**] > [!UICONTROL **Configuration**] > [!UICONTROL **Adobe Services**] > [!UICONTROL **Email Suppression**]) consente agli amministratori di interrompere selettivamente l&#39;invio di e-mail transazionali a [!DNL Commerce]. È possibile eliminare le e-mail per area funzionale (Account cliente, Order Management, Restituzioni, Pagamento, Marketing o B2B) o per un elenco esatto di identificatori modello.<!-- ACCS-1025 -->
 
 ### Visualizzare la cronologia delle modifiche degli ordini nell’amministratore
 
@@ -1098,7 +1236,7 @@ I seguenti elementi sono stati rilasciati negli ambienti di produzione il 4 giug
 
 ### Aggiungere e modificare i codici coupon personalizzati in Amministrazione
 
-Gli esercenti ora possono [creare e modificare codici coupon personalizzati](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#method-3-custom-coupon-codes) direttamente da [!DNL Commerce Admin] sulle regole del prezzo del carrello manuale. Un nuovo pulsante [!UICONTROL **Aggiungi coupon personalizzato**] è disponibile nella sezione [!UICONTROL **Gestisci codici coupon**] quando si modifica una regola del prezzo del carrello. <!-- CCSAAS-4508 -->
+Gli esercenti ora possono [creare e modificare codici coupon personalizzati](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#method-3-custom-coupon-codes) direttamente da [!DNL Commerce Admin] sulle regole del prezzo del carrello manuale. Un nuovo pulsante [!UICONTROL **Aggiungi coupon personalizzato**] è disponibile nella sezione [!UICONTROL **Gestisci codici coupon**] quando si modifica una regola del prezzo del carrello. <!-- CCSAAS-4508 -->
 
 ### Tracciare le spedizioni utilizzando vettori predefiniti e personalizzati
 
@@ -1152,7 +1290,7 @@ I seguenti elementi sono stati rilasciati negli ambienti di produzione il 7 magg
 
 ### Ignora reCAPTCHA per l’autenticazione OTP programmatica
 
-Una nuova opzione di configurazione consente di ignorare la convalida reCAPTCHA per la mutazione GraphQL [`exchangeOtpForCustomerToken`](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/exchange-otp-customer-token). Questo abilita i flussi di lavoro di punchout B2B. Lo scambio di password monouso (OTP) viene avviato a livello di programmazione senza una voce del modulo, rendendo superflua la convalida reCAPTCHA. Questa funzionalità si basa sulla funzionalità [accesso al codice una tantum](https://experienceleague.adobe.com/it/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer){target="_blank"} introdotta nella versione di marzo 2026. La mutazione `exchangeOtpForCustomerToken` continua a richiedere reCAPTCHA per impostazione predefinita quando reCAPTCHA è abilitato per l&#39;accesso del cliente. Contatta il tuo Customer Success Manager Adobe Commerce per abilitare questa opzione. <!-- ACCS-850 -->
+Una nuova opzione di configurazione consente di ignorare la convalida reCAPTCHA per la mutazione GraphQL [`exchangeOtpForCustomerToken`](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/exchange-otp-customer-token). Questo abilita i flussi di lavoro di punchout B2B. Lo scambio di password monouso (OTP) viene avviato a livello di programmazione senza una voce del modulo, rendendo superflua la convalida reCAPTCHA. Questa funzionalità si basa sulla funzionalità [accesso al codice una tantum](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer){target="_blank"} introdotta nella versione di marzo 2026. La mutazione `exchangeOtpForCustomerToken` continua a richiedere reCAPTCHA per impostazione predefinita quando reCAPTCHA è abilitato per l&#39;accesso del cliente. Contatta il tuo Customer Success Manager Adobe Commerce per abilitare questa opzione. <!-- ACCS-850 -->
 
 ### Modifica ordini parzialmente fatturati
 
@@ -1232,13 +1370,13 @@ Il `plugin.magento.out_of_process_totals_collector.api.get_total_modifications.e
 >
 >Questa funzione è sperimentale e deve essere abilitata contattando il Customer Success Manager di Adobe Commerce o creando un ticket di supporto.
 
-[Le regole di promemoria e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules#rule-repeatability) ora supportano un&#39;impostazione facoltativa di riutilizzabilità delle regole che consente di applicare nuovamente la stessa regola a un cliente dopo la cessazione della condizione di attivazione originale.
+[Le regole di promemoria e-mail](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules#rule-repeatability) ora supportano un&#39;impostazione facoltativa di riutilizzabilità delle regole che consente di applicare nuovamente la stessa regola a un cliente dopo la cessazione della condizione di attivazione originale.
 
 Ad esempio, se un cliente abbandona un carrello, completa l’acquisto e successivamente abbandona un nuovo carrello, la regola può essere nuovamente attivata. Senza questa impostazione, un cliente che cancella il trigger originale viene escluso in modo permanente dalle corrispondenze future della stessa regola.
 
 ### Visualizzare il report Transazioni di servizi di pagamento
 
-Se hai abilitato [[!DNL Payment Services]](https://experienceleague.adobe.com/it/docs/commerce/payment-services/get-started/production), la [Interfaccia utente dashboard](../payment-services/payments-home.md) è ora disponibile in [!DNL Commerce Admin], fornendo l&#39;accesso al report [Transazioni](../payment-services/reporting.md#transactions-report-view) per la visualizzazione e la gestione delle transazioni di pagamento. <!-- PAY-6510 -->
+Se hai abilitato [[!DNL Payment Services]](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/production), la [Interfaccia utente dashboard](../payment-services/payments-home.md) è ora disponibile in [!DNL Commerce Admin], fornendo l&#39;accesso al report [Transazioni](../payment-services/reporting.md#transactions-report-view) per la visualizzazione e la gestione delle transazioni di pagamento. <!-- PAY-6510 -->
 
 ### Miglioramenti e correzioni di bug
 
@@ -1268,7 +1406,7 @@ Le nuove query GraphQL, [`isSubscribedProductAlertStock`](https://developer.adob
 
 ### Creare attributi di prodotto numerici che supportano valori negativi
 
-Un nuovo tipo di input dell&#39;attributo di prodotto `numeric` [&#128279;](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/attributes-input-types) consente ai commercianti di creare attributi decimali che supportano valori negativi. <!-- ACCS-600 -->
+Un nuovo tipo di input dell&#39;attributo di prodotto `numeric` [](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/attributes-input-types) consente ai commercianti di creare attributi decimali che supportano valori negativi. <!-- ACCS-600 -->
 
 ### Eseguire una query sulla configurazione reCAPTCHA per più moduli in una richiesta GraphQL
 
@@ -1302,7 +1440,7 @@ I seguenti elementi sono stati rilasciati negli ambienti di produzione il 24 mar
 
 ### Accedi come cliente utilizzando codici occasionali
 
-Gli amministratori ora possono generare [codici occasionali](https://experienceleague.adobe.com/it/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer) per la rappresentazione del cliente tramite l&#39;API [!DNL Commerce Admin] e REST. Il codice una tantum può essere scambiato con un token di accesso del cliente tramite le mutazioni GraphQL `generateCustomerToken` o `exchangeOtpForCustomerToken`, abilitando flussi &quot;Accedi come cliente&quot; senza password per scenari di acquisto assistito dal venditore. <!-- ACCS-404 -->
+Gli amministratori ora possono generare [codici occasionali](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer) per la rappresentazione del cliente tramite l&#39;API [!DNL Commerce Admin] e REST. Il codice una tantum può essere scambiato con un token di accesso del cliente tramite le mutazioni GraphQL `generateCustomerToken` o `exchangeOtpForCustomerToken`, abilitando flussi &quot;Accedi come cliente&quot; senza password per scenari di acquisto assistito dal venditore. <!-- ACCS-404 -->
 
 Per istruzioni sull&#39;implementazione di questa funzionalità tramite API, consulta la documentazione [REST API](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/login-as-customer/) e [GraphQL](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/generate-token).
 
@@ -1320,7 +1458,7 @@ Il webhook `plugin.out_of_process_shipping_methods.api.shipping_rate_repository.
 
 ### Caricare PDF e altri file tramite gli attributi del prodotto
 
-Un nuovo &quot;file&quot; [Tipo di input attributo](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/product-attributes/attributes-input-types) consente di creare set di attributi in cui è possibile caricare file, ad esempio PDF, in singoli prodotti. Puoi configurare le estensioni di file consentite e la dimensione massima del file passando a [!UICONTROL **Archivi**] > [!UICONTROL **Configurazione**] > [!UICONTROL _Catalogo_] > [!UICONTROL **Attributi del file di prodotto**]. <!-- ACCS-535, ACCS-565 -->
+Un nuovo &quot;file&quot; [Tipo di input attributo](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/attributes-input-types) consente di creare set di attributi in cui è possibile caricare file, ad esempio PDF, in singoli prodotti. Puoi configurare le estensioni di file consentite e la dimensione massima del file passando a [!UICONTROL **Archivi**] > [!UICONTROL **Configurazione**] > [!UICONTROL _Catalogo_] > [!UICONTROL **Attributi del file di prodotto**]. <!-- ACCS-535, ACCS-565 -->
 
 ### Configurare gli attributi personalizzati della società
 
@@ -1331,7 +1469,7 @@ Per configurare gli attributi personalizzati della società, passa a [!UICONTROL
 
 ### Iscriviti agli avvisi su prezzi e azioni tramite GraphQL
 
-Gli storefront EDS ora funzionano con [avvisi di prezzo e scorte](https://experienceleague.adobe.com/it/docs/commerce-admin/inventory/configuration/product-alerts/alert-setup). <!-- ACCS-334 -->
+Gli storefront EDS ora funzionano con [avvisi di prezzo e scorte](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/product-alerts/alert-setup). <!-- ACCS-334 -->
 
 Inoltre, esistono diverse nuove mutazioni di GraphQL per abbonarsi e annullare l’abbonamento agli avvisi sui prezzi e sulle azioni:
 
@@ -1448,7 +1586,7 @@ I seguenti elementi sono stati rilasciati negli ambienti di produzione di [!DNL 
 
 ### Richiedi modifica limite creazione entità
 
-In precedenza, il limite del numero di siti web, store e visualizzazioni dello store era limitato a 50. È ora possibile inviare una [richiesta di supporto](https://experienceleague.adobe.com/home?lang=it&support-tab=home#support) per modificare questi limiti, se necessario. <!-- ACCS-398 -->
+In precedenza, il limite del numero di siti web, store e visualizzazioni dello store era limitato a 50. È ora possibile inviare una [richiesta di supporto](https://experienceleague.adobe.com/home?support-tab=home#support) per modificare questi limiti, se necessario. <!-- ACCS-398 -->
 
 ### Personalizzare i messaggi di autenticazione della vetrina con codici di errore strutturati
 
@@ -1456,7 +1594,7 @@ La mutazione di GraphQL [`generateCustomerToken`](https://developer.adobe.com/co
 
 ### Inviare promemoria e-mail automatizzati per l’inattività del carrello e della lista dei desideri
 
-Il modulo [Promemoria e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules) (`Magento_Reminder`) è ora attivo in [!DNL Adobe Commerce as a Cloud Service]. Consente ai commercianti di creare regole di promemoria automatizzate che attivano le e-mail ai clienti in base all’inattività del carrello e della lista dei desideri. <!-- CCSAAS-4597 -->
+Il modulo [Promemoria e-mail](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules) (`Magento_Reminder`) è ora attivo in [!DNL Adobe Commerce as a Cloud Service]. Consente ai commercianti di creare regole di promemoria automatizzate che attivano le e-mail ai clienti in base all’inattività del carrello e della lista dei desideri. <!-- CCSAAS-4597 -->
 
 ### Webhook eventi di eliminazione categoria per iscrizione
 
@@ -1464,7 +1602,7 @@ Il webhook `observer.catalog_category_delete_before` è ora disponibile in [!DNL
 
 ### Tracciare gli ordini degli ospiti inviati tramite e-mail registrata
 
-Una nuova configurazione facoltativa a livello di negozio consente ai clienti di [tenere traccia degli ordini dei clienti](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-guest#allow-guest-order-access-for-registered-emails) che hanno effettuato. Ciò si applica se l’ordine è stato effettuato utilizzando un indirizzo e-mail che corrisponde a un account cliente registrato. <!-- ACCS-289 -->
+Una nuova configurazione facoltativa a livello di negozio consente ai clienti di [tenere traccia degli ordini dei clienti](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-guest#allow-guest-order-access-for-registered-emails) che hanno effettuato. Ciò si applica se l’ordine è stato effettuato utilizzando un indirizzo e-mail che corrisponde a un account cliente registrato. <!-- ACCS-289 -->
 
 ### Miglioramenti e correzioni di bug
 
@@ -1518,15 +1656,15 @@ Sono stati apportati i seguenti miglioramenti a [!DNL Commerce Admin]:
 
 * Sono stati migliorati [i payload del webhook di spedizione](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/shipping-use-cases#payload) out-of-process per includere gli attributi personalizzati dell&#39;indirizzo di spedizione. Questa modifica consente ai commercianti di implementare metodi di spedizione personalizzati. <!-- ACCS-235 -->
 
-* È stato aggiunto l&#39;accesso ai report dell&#39;amministratore, inclusi i report per [Clienti](https://experienceleague.adobe.com/it/docs/commerce-admin/start/reporting/customer-reports), [Marketing](https://experienceleague.adobe.com/it/docs/commerce-admin/start/reporting/marketing-reports), [Prodotti](https://experienceleague.adobe.com/it/docs/commerce-admin/start/reporting/product-reports) e [Vendite](https://experienceleague.adobe.com/it/docs/commerce-admin/start/reporting/sales-reports). <!-- CCSAAS-3085 -->
+* È stato aggiunto l&#39;accesso ai report dell&#39;amministratore, inclusi i report per [Clienti](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/customer-reports), [Marketing](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/marketing-reports), [Prodotti](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/product-reports) e [Vendite](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/sales-reports). <!-- CCSAAS-3085 -->
 
 >[!NOTE]
 >
->I report non disponibili in [!DNL Adobe Commerce as a Cloud Service] sono etichettati solo come PaaS ([!BADGE Solo PaaS]{type=Informative url="https://experienceleague.adobe.com/it/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}).
+>I report non disponibili in [!DNL Adobe Commerce as a Cloud Service] sono etichettati solo come PaaS ([!BADGE Solo PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applicabile solo ai progetti Adobe Commerce on Cloud (infrastruttura PaaS gestita da Adobe) e ai progetti on-premise."}).
 
 ### Acquisire gli importi delle fatture personalizzate tramite API REST
 
-L&#39;API Fattura ora supporta [importi di acquisizione personalizzati](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts) utilizzando gli attributi di estensione. <!-- ACCS-186, ACCS-197, ACCS-143 -->
+L&#39;API Fattura ora supporta [importi di acquisizione personalizzati](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts) utilizzando gli attributi di estensione. <!-- ACCS-186, ACCS-197, ACCS-143 -->
 
 >[!NOTE]
 >
@@ -1582,11 +1720,11 @@ Sono state apportate le seguenti modifiche ai componenti di rilascio B2B:
 
 ### Collegamenti cliccabili ai tracker di spedizione esterni
 
-Trasforma i numeri di tracciamento della spedizione inclusi nelle e-mail dei clienti da testo normale in collegamenti cliccabili [abilitando gli URL di tracciamento personalizzati](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/delivery/shipping-settings#shipment-tracking-urls). Questa funzionalità è supportata per USPS, UPS, FedEx e DHL. <!-- See PR #716 in commerce-admin -->
+Trasforma i numeri di tracciamento della spedizione inclusi nelle e-mail dei clienti da testo normale in collegamenti cliccabili [abilitando gli URL di tracciamento personalizzati](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/shipping-settings#shipment-tracking-urls). Questa funzionalità è supportata per USPS, UPS, FedEx e DHL. <!-- See PR #716 in commerce-admin -->
 
 ### Supporto di Google reCAPTCHA Enterprise
 
-[!DNL Adobe Commerce as a Cloud Service] storefront ora supportano [reCAPTCHA Enterprise](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/security/captcha/security-google-recaptcha-enterprise). Questa funzione offre una protezione avanzata dei bot utilizzando l’analisi adattiva dei rischi e l’apprendimento automatico per distinguere con precisione gli utenti umani dai bot automatizzati. Rafforza la sicurezza del sito, impedisce le attività fraudolente e riduce lo spam e gli abusi per mantenere un’esperienza di acquisto affidabile. <!-- CCSAAS-4242 -->
+[!DNL Adobe Commerce as a Cloud Service] storefront ora supportano [reCAPTCHA Enterprise](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/security/captcha/security-google-recaptcha-enterprise). Questa funzione offre una protezione avanzata dei bot utilizzando l’analisi adattiva dei rischi e l’apprendimento automatico per distinguere con precisione gli utenti umani dai bot automatizzati. Rafforza la sicurezza del sito, impedisce le attività fraudolente e riduce lo spam e gli abusi per mantenere un’esperienza di acquisto affidabile. <!-- CCSAAS-4242 -->
 
 ### Accesso amministratore specifico per istanza
 
@@ -1603,7 +1741,7 @@ Utilizzando [!DNL App Builder], è possibile ottenere una visibilità più appro
 
 ### Determinazione prezzi a livello per le regole di prezzo catalogo
 
-È ora possibile combinare gli sconti per prezzi su più livelli con gli sconti delle regole di catalogo utilizzando [regole di prezzo catalogo](https://experienceleague.adobe.com/it/docs/commerce-admin/catalog/products/pricing/product-price-tier#enable-tier-pricing-for-catalog-price-rules). Questo miglioramento consente di creare strategie di prezzo più dinamiche e competitive, premiando gli acquisti in blocco e applicando contemporaneamente sconti promozionali. Il risultato è una maggiore flessibilità per attrarre clienti, aumentare il valore dell&#39;ordine e favorire le conversioni.<!-- See PR #708 in commerce-admin -->
+È ora possibile combinare gli sconti per prezzi su più livelli con gli sconti delle regole di catalogo utilizzando [regole di prezzo catalogo](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/pricing/product-price-tier#enable-tier-pricing-for-catalog-price-rules). Questo miglioramento consente di creare strategie di prezzo più dinamiche e competitive, premiando gli acquisti in blocco e applicando contemporaneamente sconti promozionali. Il risultato è una maggiore flessibilità per attrarre clienti, aumentare il valore dell&#39;ordine e favorire le conversioni.<!-- See PR #708 in commerce-admin -->
 
 ### Miglioramenti e correzioni di bug
 
@@ -1648,6 +1786,6 @@ In questa versione sono inclusi i miglioramenti, le ottimizzazioni e le correzio
 
 #### Attributi ordine personalizzati
 
-* Gli utenti amministratori ora possono visualizzare e modificare [attributi dell&#39;ordine personalizzati](https://experienceleague.adobe.com/it/docs/commerce-admin/stores-sales/order-management/orders/order-processing#custom-order-attributes) direttamente dalle schermate Visualizzazione ordine, Modifica e Crea nel pannello Amministratore. Questo miglioramento migliora la gestione dei dati degli ordini personalizzati creati tramite GraphQL. <!-- CEXT-5044 -->
+* Gli utenti amministratori ora possono visualizzare e modificare [attributi dell&#39;ordine personalizzati](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/order-processing#custom-order-attributes) direttamente dalle schermate Visualizzazione ordine, Modifica e Crea nel pannello Amministratore. Questo miglioramento migliora la gestione dei dati degli ordini personalizzati creati tramite GraphQL. <!-- CEXT-5044 -->
 
 >[!ENDSHADEBOX]
